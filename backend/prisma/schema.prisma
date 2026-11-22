@@ -1,0 +1,872 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+
+}
+
+enum GuardianRelationship {
+  FATHER
+  MOTHER
+  PATERNAL_UNCLE
+  PATERNAL_AUNT
+  MATERNAL_UNCLE
+  MATERNAL_AUNT
+  GRANDFATHER
+  GRANDMOTHER
+  OTHER
+}
+
+enum EducationLevel {
+  PRIMARY_1
+  PRIMARY_2
+  PRIMARY_3
+  PRIMARY_4
+  PRIMARY_5
+  MIDDLE_1
+  MIDDLE_2
+  MIDDLE_3
+  MIDDLE_4
+  SECONDARY_1
+  SECONDARY_2
+  SECONDARY_3
+  UNIVERSITY
+  EMPLOYEE
+}
+
+enum DiscoverySource {
+  FRIEND
+  FACEBOOK
+  INSTAGRAM
+  GOOGLE
+  ADVERTISEMENT
+  ACADEMY_EVENT
+  OTHER
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  SUSPENDED
+}
+
+// PRESENT/CANCELLED are used today (daily check-in + admin correction).
+// ABSENT/LATE/EXCUSED are kept for future manual-marking workflows.
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+  CANCELLED
+}
+
+enum CourseSessionStatus {
+  SCHEDULED
+  CANCELLED
+}
+
+// ADMIN / SUPER_ADMIN are back-office staff. The remaining values are teacher
+// accounts (User 1—1 Teacher): TEACHER is a plain teacher, the other four are
+// teachers who additionally hold a pedagogical-monitoring role.
+// What a course belongs to, for specialization-scoped follow-up: ROBOTICS_MANAGER
+// sees ROBOTICS courses, CODING_MANAGER sees CODING, LANGUAGES_MANAGER sees LANGUAGES.
+// A course can carry several (Course.specializations); one with none is visible
+// to SUPER_ADMIN and PEDAGOGIES only.
+enum Specialization {
+  CODING
+  ROBOTICS
+  LANGUAGES
+}
+
+// DRAFT → SUBMITTED → REVIEWED, or SUBMITTED → RETURNED → RESUBMITTED → REVIEWED.
+// "Late" is not a state: it is WeeklyReport.isLate, fixed at the first submission.
+enum WeeklyReportStatus {
+  DRAFT
+  SUBMITTED
+  RETURNED
+  RESUBMITTED
+  REVIEWED
+}
+
+enum WeeklyReportEventType {
+  SUBMITTED
+  RETURNED
+  RESUBMITTED
+  REVIEWED
+}
+
+// LEGACY — the Google Sheets integration was removed. This type and the
+// WeeklyReport.sheetSync* columns are no longer read or written by the
+// application; they stay only because dropping them is a destructive migration.
+enum SheetSyncStatus {
+  NOT_SYNCED
+  PENDING
+  SYNCING
+  SYNCED
+  FAILED
+}
+
+// PENDING: waiting for the worker (also while retrying). SENDING: claimed.
+// FAILED: gave up after the configured attempts. SKIPPED: deliberately not sent
+// (no recipient address, email not configured, or no longer relevant).
+enum NotificationStatus {
+  PENDING
+  SENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+enum UserRole {
+  ADMIN
+  SUPER_ADMIN
+  TEACHER
+  PEDAGOGIES
+  ROBOTICS_MANAGER
+  CODING_MANAGER
+  LANGUAGES_MANAGER
+}
+
+// ---------------------------------------------------------------------------
+// Branches
+// ---------------------------------------------------------------------------
+
+model Branch {
+  id      String @id @default(uuid())
+  name    String @unique
+  address String
+  phone   String?
+  code    String  @unique
+  studentSequence  Int @default(0)
+  isActive Boolean @default(true)
+
+  isDeleted Boolean @default(false)
+
+
+  users    User[]
+  students Student[]
+  teachers Teacher[]
+  rooms    Room[]
+  groups   Group[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Admin users
+// ---------------------------------------------------------------------------
+// SUPER_ADMIN: branchId is null -> sees / manages every branch.
+// ADMIN: branchId is required -> scoped to a single branch.
+// The nullability rule above is the important part; Prisma cannot express a
+// conditional NOT NULL constraint directly, so also add this check constraint
+// via a raw SQL migration (see migration.sql notes at the end of this file):
+//
+//   ALTER TABLE "User" ADD CONSTRAINT "User_role_branch_check"
+//     CHECK (role = 'SUPER_ADMIN' OR "branchId" IS NOT NULL);
+
+model User {
+  id           String   @id @default(uuid())
+
+  firstName    String
+  lastName     String
+  email        String   @unique
+  passwordHash String
+
+  role         UserRole @default(ADMIN)
+
+  isDeleted Boolean @default(false)
+
+  tokenVersion Int @default(0)
+  refreshToken  RefreshToken[]
+  branchId     String?
+  branch       Branch?  @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+
+  cancelledAttendances Attendance[]
+
+  // Set only for teacher accounts — see Teacher.userId.
+  teacher      Teacher?
+
+  reviewedWeeklyReports WeeklyReport[]      @relation("WeeklyReportReviewer")
+  weeklyReportEvents    WeeklyReportEvent[]
+  notifications         Notification[]
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([branchId])
+  @@index([role])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // كل سلسلة تدوير لها familyId واحد — لكشف السرقة
+  familyId  String
+  tokenHash String    @unique      // sha256 للتوكن الخام، لا نخزّن الخام أبداً
+
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  ip        String?
+  userAgent String?
+
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([familyId])
+  @@index([expiresAt])
+}
+
+model Student {
+  id               String           @id @default(uuid())
+  studentCode      String           @unique
+
+  branchId         String
+  branch           Branch           @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  firstName        String
+  lastName         String
+  dateOfBirth      DateTime
+  address          String
+
+  studentPhone     String?
+  guardianPhone    String?
+
+  medicalCondition String?
+  discoverySource  DiscoverySource?
+
+  educationLevel EducationLevel
+
+  note              String?
+  frenchFirstName   String?
+  frenchLastName    String?
+  hasKit            Boolean          @default(false)
+  testAnglais       Boolean          @default(false)
+  carte             Boolean          @default(false)
+
+  isDeleted Boolean @default(false)
+
+  guardians        StudentGuardian[]
+  enrollments      Enrollment[]
+  attendances      Attendance[]
+
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([lastName, firstName])
+  @@index([branchId])
+}
+
+model Guardian {
+  id        String            @id @default(uuid())
+
+  firstName String
+  lastName  String
+  phone     String
+  email     String?
+
+  isDeleted Boolean @default(false)
+
+  students  StudentGuardian[]
+
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@index([phone])
+}
+
+model StudentGuardian {
+  studentId    String
+  guardianId   String
+  relationship GuardianRelationship
+  isPrimary    Boolean           @default(false)
+
+  isDeleted    Boolean @default(false)
+
+  student      Student           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  guardian     Guardian          @relation(fields: [guardianId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, guardianId])
+  @@index([guardianId])
+}
+
+// Shared catalog: courses, terms and subjects are NOT branch-scoped.
+// Head office defines the curriculum once; each branch opens its own Group
+// inside a CourseTerm to actually run it. A course is considered "available"
+// in a branch implicitly, by having at least one active Group there — there
+// is no separate branch-availability whitelist (see CourseTerm/Group below).
+
+model Course {
+  id          String          @id @default(uuid())
+  name        String          @unique
+  description String?
+  isActive    Boolean         @default(true)
+
+  isDeleted   Boolean @default(false)
+
+  // Set by SUPER_ADMIN. Drives which specialization managers follow the
+  // course's groups, observations and weekly reports: a course marked CODING
+  // and ROBOTICS is followed by both. A PostgreSQL enum array rather than a
+  // join table: the values are a fixed enum, the link carries no data of its
+  // own, and it is read and replaced as one value with the course.
+  specializations Specialization[] @default([])
+
+  // LEGACY — superseded by `specializations` (its value was copied there by the
+  // course_specializations migration). No longer read or written; kept only
+  // because dropping a column is a destructive migration.
+  specialization Specialization?
+
+  terms       CourseTerm[]
+  subjects    CourseSubject[]
+  teachers    CourseTeacher[]
+  enrollments Enrollment[]
+
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+// Reusable subject catalog (e.g. "Grammar", "Speaking"), shared across
+// courses via CourseSubject — a subject is not duplicated per course.
+model Subject {
+  id                   String               @id @default(uuid())
+
+  name                 String               @unique
+  description          String?
+  isActive             Boolean              @default(true)
+
+  isDeleted Boolean @default(false)
+
+  courses              CourseSubject[]
+  teachingAssignments  TeachingAssignment[]
+  teachers             TeacherSubject[]
+  weeklyReports        WeeklyReport[]
+
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+}
+
+model CourseSubject {
+  courseId  String
+  subjectId String
+
+  course    Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@id([courseId, subjectId])
+  @@index([subjectId])
+}
+
+// Teacher's course roster: "this teacher is qualified/assigned to teach this
+// course" — distinct from TeachingAssignment, which assigns a teacher to a
+// specific Group + Subject for actual scheduling.
+model CourseTeacher {
+  courseId  String
+  teacherId String
+
+  course    Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  teacher   Teacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@id([courseId, teacherId])
+  @@index([teacherId])
+}
+
+// Subjects a teacher is qualified/registered to teach, independent of any
+// specific Group — this is what drives the Teacher-edit checkbox list and the
+// Group form's teacher→subject filter. Distinct from TeachingAssignment,
+// which additionally requires a Group and represents an actual scheduling
+// assignment.
+model TeacherSubject {
+  teacherId String
+  subjectId String
+
+  teacher   Teacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@id([teacherId, subjectId])
+  @@index([subjectId])
+}
+
+// A CourseTerm is a time-boxed offering of a Course (e.g. "Fall 2026"),
+// opened per branch via Group. This is what used to be called CourseSession
+// before CourseSession was redefined below as a single dated class occurrence.
+model CourseTerm {
+  id          String          @id @default(uuid())
+  courseId    String
+
+  name        String
+  startDate   DateTime
+  endDate     DateTime
+  isActive    Boolean         @default(true)
+
+  isDeleted   Boolean @default(false)
+
+  course      Course          @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  groups      Group[]
+  enrollments Enrollment[]
+
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([courseId])
+  @@index([startDate, endDate])
+}
+
+model Group {
+  id                   String                @id @default(uuid())
+  courseTermId         String
+
+  branchId             String
+  branch               Branch                @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  name                 String
+  capacity             Int?
+  isActive              Boolean               @default(true)
+
+  courseTerm           CourseTerm            @relation(fields: [courseTermId], references: [id], onDelete: Restrict)
+
+  isDeleted            Boolean @default(false)
+
+  enrollments          Enrollment[]
+  schedules             Schedule[]
+  teachingAssignments  TeachingAssignment[]
+  courseSessions       CourseSession[]
+  observations         Observation[]
+  weeklyReports        WeeklyReport[]
+
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+
+  // Uniqueness is scoped per branch: two branches can each have a
+  // "Group A" inside the same CourseTerm.
+  @@unique([courseTermId, branchId, name])
+  @@index([courseTermId])
+  @@index([branchId])
+}
+
+// One active enrollment per Student per Course is enforced at the DB level
+// via a partial unique index added by raw SQL (Prisma's schema DSL has no
+// `where` clause for @@unique), since a Course can have several concurrent
+// CourseTerms and the business rule is expressed at the Course level, not
+// the CourseTerm level:
+//
+//   CREATE UNIQUE INDEX "Enrollment_active_student_course_key"
+//     ON "Enrollment" ("studentId", "courseId")
+//     WHERE "status" = 'ACTIVE' AND "isDeleted" = false;
+//
+// courseId is intentionally denormalized from courseTerm.courseId to make
+// that index possible without a cross-table constraint.
+model Enrollment {
+  id              String           @id @default(uuid())
+
+  studentId       String
+  courseId        String
+  courseTermId    String
+  groupId         String
+
+  status          EnrollmentStatus @default(ACTIVE)
+  enrolledAt      DateTime         @default(now())
+
+  student         Student          @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  course          Course           @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  courseTerm      CourseTerm       @relation(fields: [courseTermId], references: [id], onDelete: Restrict)
+  group           Group            @relation(fields: [groupId], references: [id], onDelete: Restrict)
+
+  isDeleted       Boolean @default(false)
+
+  attendances     Attendance[]
+
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([studentId])
+  @@index([courseId])
+  @@index([courseTermId])
+  @@index([groupId])
+}
+
+model Teacher {
+  id                   String               @id @default(uuid())
+
+  branchId             String
+  branch               Branch               @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  firstName            String
+  lastName             String
+  phone                String?
+  email                String?
+  isActive             Boolean              @default(true)
+
+  // Login account. Optional: a teacher registered by an admin has no account
+  // until SUPER_ADMIN creates one. Credentials and role live on User only —
+  // `email` above stays a plain contact address.
+  userId               String?              @unique
+  user                 User?                @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  rankId               String?
+  rank                 TeacherRank?         @relation(fields: [rankId], references: [id], onDelete: Restrict)
+
+  // Set by SUPER_ADMIN. The allowed range is a configurable business rule
+  // (TEACHER_SCORE_MIN / TEACHER_SCORE_MAX, default 0–100) checked by
+  // TeachersService — deliberately not a CHECK constraint.
+  score                Int?
+
+  isDeleted Boolean @default(false)
+
+  courses              CourseTeacher[]
+  teachingAssignments  TeachingAssignment[]
+  subjects             TeacherSubject[]
+  observations         Observation[]
+  weeklyReports        WeeklyReport[]
+
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  @@index([lastName, firstName])
+  @@index([branchId])
+  @@index([rankId])
+}
+
+// Rank catalog managed by SUPER_ADMIN at runtime, so the rank list can change
+// without a schema migration.
+model TeacherRank {
+  id        String    @id @default(uuid())
+
+  name      String    @unique
+  sortOrder Int       @default(0)
+  isActive  Boolean   @default(true)
+
+  teachers  Teacher[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model TeachingAssignment {
+  id          String       @id @default(uuid())
+
+  teacherId   String
+  subjectId   String
+  groupId     String
+
+  teacher     Teacher      @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+  subject     Subject      @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  group       Group        @relation(fields: [groupId], references: [id], onDelete: Restrict)
+
+  isDeleted   Boolean @default(false)
+
+  schedules       Schedule[]
+  courseSessions  CourseSession[]
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@unique([teacherId, subjectId, groupId])
+  @@index([teacherId])
+  @@index([subjectId])
+  @@index([groupId])
+}
+
+model Room {
+  id         String      @id @default(uuid())
+
+  branchId   String
+  branch     Branch      @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  name       String
+  capacity   Int?
+  isActive   Boolean     @default(true)
+
+  isDeleted  Boolean @default(false)
+
+  schedules       Schedule[]
+  courseSessions  CourseSession[]
+
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  // Uniqueness scoped per branch: "Room 1" can exist in every branch.
+  @@unique([branchId, name])
+  @@index([branchId])
+}
+
+// Recurring weekly timetable pattern — not an actual dated occurrence.
+// e.g. "Group A has English every Monday from 09:00 to 10:30."
+model Schedule {
+  id                   String              @id @default(uuid())
+
+  groupId              String
+  teachingAssignmentId String
+  roomId               String
+
+  dayOfWeek            Int
+  startTime            String
+  endTime              String
+
+  isDeleted            Boolean @default(false)
+
+  group                Group               @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  teachingAssignment   TeachingAssignment  @relation(fields: [teachingAssignmentId], references: [id], onDelete: Restrict)
+  room                 Room                @relation(fields: [roomId], references: [id], onDelete: Restrict)
+
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  @@index([groupId])
+  @@index([teachingAssignmentId])
+  @@index([roomId])
+  // Speeds up room-conflict checks (same room, same day, overlapping time).
+  @@index([roomId, dayOfWeek, startTime])
+}
+
+// A single, actually-dated class occurrence — distinct from Schedule (the
+// recurring pattern). e.g. "Group A actually has English on Sept 10, 2026,
+// 09:00-10:30, in Room 101." Attendance is recorded against this, not Schedule.
+model CourseSession {
+  id                   String   @id @default(uuid())
+
+  groupId              String
+  group                Group    @relation(fields: [groupId], references: [id], onDelete: Restrict)
+
+  teachingAssignmentId String
+  teachingAssignment   TeachingAssignment @relation(fields: [teachingAssignmentId], references: [id], onDelete: Restrict)
+
+  roomId               String
+  room                 Room     @relation(fields: [roomId], references: [id], onDelete: Restrict)
+
+  date                 DateTime @db.Date
+  startTime            String
+  endTime              String
+
+  status               CourseSessionStatus @default(SCHEDULED)
+  isDeleted            Boolean  @default(false)
+
+  attendances          Attendance[]
+  observations         Observation[]
+
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([groupId, date])
+  @@index([roomId, date])
+  @@index([teachingAssignmentId, date])
+  @@index([date])
+}
+
+// One record per Student + CourseSession (enforced below). Created by the
+// daily barcode check-in (status PRESENT) and never hard-deleted; an ADMIN
+// correction moves status to CANCELLED instead, preserving history.
+model Attendance {
+  id                 String           @id @default(uuid())
+
+  studentId          String
+  student            Student          @relation(fields: [studentId], references: [id], onDelete: Restrict)
+
+  enrollmentId       String
+  enrollment         Enrollment       @relation(fields: [enrollmentId], references: [id], onDelete: Restrict)
+
+  courseSessionId    String
+  courseSession      CourseSession    @relation(fields: [courseSessionId], references: [id], onDelete: Restrict)
+
+  status             AttendanceStatus @default(PRESENT)
+  note               String?
+
+  cancelledAt        DateTime?
+  cancelledById      String?
+  cancelledBy        User?            @relation(fields: [cancelledById], references: [id], onDelete: SetNull)
+  cancellationReason String?
+
+  isDeleted          Boolean @default(false)
+
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@unique([studentId, courseSessionId])
+  @@index([studentId])
+  @@index([enrollmentId])
+  @@index([courseSessionId])
+}
+
+// A teacher's report on one teaching session of one of their groups.
+// courseSessionId is optional because CourseSessions are created manually by
+// admins: a teacher can report on a date that has no CourseSession row yet.
+// `date` is therefore kept here rather than derived from the session.
+// progress is a percentage, 0–100 (CHECK constraint in the migration).
+model Observation {
+  id              String         @id @default(uuid())
+
+  teacherId       String
+  teacher         Teacher        @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+
+  groupId         String
+  group           Group          @relation(fields: [groupId], references: [id], onDelete: Restrict)
+
+  courseSessionId String?
+  courseSession   CourseSession? @relation(fields: [courseSessionId], references: [id], onDelete: SetNull)
+
+  date            DateTime       @db.Date
+  goals           String
+  content         String
+  problems        String?
+  progress        Int
+
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  // "One report per teacher per session" is a configurable business rule
+  // (OBSERVATION_ONE_PER_SESSION), enforced by ObservationsService inside a
+  // Serializable transaction — deliberately not a unique index, so the rule can
+  // be switched off without a migration. This index serves that lookup.
+  @@index([teacherId, courseSessionId])
+  @@index([teacherId, date])
+  @@index([groupId, date])
+  @@index([courseSessionId])
+}
+
+// A teacher's weekly report for one teaching assignment (teacher + group + subject):
+// what was taught in the previous session and what is planned for the next one.
+// One report per assignment per academy week — a teacher with several groups
+// writes one per group. Content can only change while DRAFT or RETURNED; every
+// submission, return, resubmission and review is kept in WeeklyReportEvent.
+model WeeklyReport {
+  id String @id @default(uuid())
+
+  teacherId String
+  teacher   Teacher @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+  groupId   String
+  group     Group   @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  subjectId String
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+
+  // First day of the academy week (ACADEMY_WEEK_START_DAY) the report is for.
+  weekStart DateTime @db.Date
+
+  status WeeklyReportStatus @default(DRAFT)
+  // True when the first submission came after that week's deadline.
+  isLate Boolean            @default(false)
+
+  // --- previous session ---
+  previousSessionDate DateTime? @db.Date
+  previousContent     String?
+  previousGoals       String?
+  previousProgress    Int?
+  previousProblems    String?
+  previousNotes       String?
+
+  // --- upcoming session ---
+  nextSessionDate DateTime? @db.Date
+  nextContent     String?
+  nextGoals       String?
+  nextMaterials   String?
+
+  firstSubmittedAt DateTime?
+  submittedAt      DateTime?
+
+  reviewedAt   DateTime?
+  reviewedById String?
+  reviewedBy   User?     @relation("WeeklyReportReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  // The reviewer's latest note: the reason for a return, or a remark on approval.
+  reviewNote   String?
+
+  // --- LEGACY, unused: columns of the removed Google Sheets integration ---
+  sheetSyncStatus        SheetSyncStatus @default(NOT_SYNCED)
+  sheetSyncAttempts      Int             @default(0)
+  sheetSyncError         String?
+  sheetSyncNextAttemptAt DateTime?
+  sheetSyncClaimedAt     DateTime?
+  sheetSyncedAt          DateTime?
+
+  events        WeeklyReportEvent[]
+  notifications Notification[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([teacherId, groupId, subjectId, weekStart])
+  @@index([weekStart, status])
+  @@index([groupId, weekStart])
+  @@index([teacherId, weekStart])
+  @@index([sheetSyncStatus, sheetSyncNextAttemptAt])
+}
+
+// Append-only history of a report's workflow. `snapshot` is the report content
+// as it stood at that moment, so a resubmission never erases what was reviewed.
+model WeeklyReportEvent {
+  id String @id @default(uuid())
+
+  reportId String
+  report   WeeklyReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  type     WeeklyReportEventType
+  actorId  String?
+  actor    User?                 @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  note     String?
+  snapshot Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([reportId, createdAt])
+}
+
+// Email outbox. A row is written in the same transaction as the event that
+// causes it and delivered afterwards by the background worker, so a slow or
+// failing provider never fails the request. `dedupeKey` makes enqueueing
+// idempotent: the same reminder can never be queued twice.
+model Notification {
+  id String @id @default(uuid())
+
+  type      String
+  dedupeKey String @unique
+
+  recipientEmail String?
+  recipientName  String?
+  recipientId    String?
+  recipient      User?   @relation(fields: [recipientId], references: [id], onDelete: SetNull)
+
+  // Template input, rendered at send time. Never contains credentials.
+  data Json
+
+  reportId String?
+  report   WeeklyReport? @relation(fields: [reportId], references: [id], onDelete: SetNull)
+
+  status        NotificationStatus @default(PENDING)
+  attempts      Int                @default(0)
+  lastError     String?
+  nextAttemptAt DateTime?
+  claimedAt     DateTime?
+  sentAt        DateTime?
+  // The id the email provider returned when it accepted the message — what to
+  // look up in the provider's dashboard to see delivered / bounced.
+  providerMessageId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, nextAttemptAt])
+  @@index([reportId])
+  @@index([type, createdAt])
+}

@@ -1,0 +1,31 @@
+{
+  "extends": [
+    "development"
+  ],
+  "hints": {
+    "compat-api/css": [
+      "default",
+      {
+        "ignore": [
+          "-webkit-text-size-adjust",
+          "backdrop-filter"
+        ]
+      }
+    ],
+    "no-inline-styles": "off"
+  },
+  "browserslist": [
+    "defaults",
+    "not ie 11",
+    "not ios_saf <= 26",
+    "not safari <= 26",
+    "not chrome <= 112",
+    "not samsung <= 28",
+    "not and_chr <= 141",
+    "not and_ff <= 143",
+    "not chrome <= 141",
+    "not edge <= 141",
+    "not firefox <= 144",
+    "not opera <= 122"
+  ]
+}
