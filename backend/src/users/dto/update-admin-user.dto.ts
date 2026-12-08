@@ -7,8 +7,8 @@ import {
   MaxLength,
 } from 'class-validator';
 
-// لا password هنا — تغيير كلمة المرور عبر POST /users/:id/reset-password
-// فقط، ليبقى مسار "تعيين كلمة مرور جديدة" واضحاً ومنفصلاً عن تعديل الملف.
+// No password here: password changes go through POST /users/:id/reset-password
+// only, keeping password reset distinct from profile editing.
 export class UpdateAdminUserDto {
   @ApiPropertyOptional({ description: "Admin's first name.", maxLength: 100 })
   @IsOptional()

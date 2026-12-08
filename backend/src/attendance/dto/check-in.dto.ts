@@ -5,7 +5,7 @@ export class CheckInDto {
   @ApiProperty({
     description:
       "Student's barcode-scannable code (Student.studentCode), not the internal id.",
-    example: 'STU_CHL_0001',
+    example: 'STU_WAW_0001',
   })
   @IsString()
   studentCode!: string;

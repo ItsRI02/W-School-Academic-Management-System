@@ -8,6 +8,7 @@ import {
   Patch,
   Post,
   Query,
+  SetMetadata,
 } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
@@ -98,6 +99,7 @@ export class UsersController {
   }
 
   @Post('me/change-password')
+  @SetMetadata('allowTemporaryPassword', true)
   @Roles(...ALL_ROLES)
   @ApiOperation({
     summary: 'Change your own password',

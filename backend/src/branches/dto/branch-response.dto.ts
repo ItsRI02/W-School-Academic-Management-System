@@ -6,13 +6,13 @@ export class BranchResponseDto {
 
   @ApiProperty({
     description: 'Branch display name (unique across the academy).',
-    example: 'Chlef Branch',
+    example: 'Warsaw Branch',
   })
   name!: string;
 
   @ApiProperty({
     description: 'Physical address of the branch.',
-    example: 'Chlef, Algeria',
+    example: 'Warsaw, Poland',
   })
   address!: string;
 
@@ -25,7 +25,7 @@ export class BranchResponseDto {
 
   @ApiProperty({
     description:
-      'Short unique branch code, used as part of generated student codes (e.g. STU_CHL_0001).',
+      'Short unique branch code, used as part of generated student codes (e.g. STU_WAW_0001).',
     example: 'CHL',
   })
   code!: string;

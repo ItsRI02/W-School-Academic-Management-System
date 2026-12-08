@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>W School — Student Platform</title>
+    <link rel="icon" href="../assets/imges/school_logo.png" type="image/png" />
+    <link rel="stylesheet" href="../assets/styles/student.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside id="sidebar" class="sidebar" aria-label="Student navigation">
+        <div class="brand">
+          <img src="../assets/imges/school_logo.png" alt="W School" />
+          <div><strong>W School</strong><small>STUDENT PLATFORM</small></div>
+        </div>
+        <div class="identity">
+          <span class="avatar" id="avatar">S</span>
+          <div>
+            <strong id="sidebarName">Student</strong
+            ><small id="sidebarBranch">W School</small>
+          </div>
+        </div>
+        <nav id="navigation">
+          <p>ACADEMIC</p>
+          <button data-page="dashboard" aria-current="page">
+            <span aria-hidden="true">⌂</span> Dashboard
+          </button>
+          <button data-page="courses">
+            <span aria-hidden="true">▤</span> My courses
+          </button>
+          <button data-page="teachers">
+            <span aria-hidden="true">♙</span> My teachers
+          </button>
+          <button data-page="groups">
+            <span aria-hidden="true">▦</span> My groups
+          </button>
+          <button data-page="schedule">
+            <span aria-hidden="true">▣</span> Schedule
+          </button>
+          <button data-page="attendance">
+            <span aria-hidden="true">✓</span> Attendance
+          </button>
+          <p>ACCOUNT</p>
+          <button data-page="card">
+            <span aria-hidden="true">▭</span> Student card
+          </button>
+          <button data-page="profile">
+            <span aria-hidden="true">◉</span> My profile
+          </button>
+          <button data-page="settings">
+            <span aria-hidden="true">⚙</span> Settings
+          </button>
+        </nav>
+        <button id="logout" class="signout">Sign out</button>
+      </aside>
+      <button
+        id="backdrop"
+        class="backdrop"
+        aria-label="Close navigation"
+        hidden
+      ></button>
+      <main id="main">
+        <header class="topbar">
+          <div class="top-left">
+            <button
+              id="menu"
+              class="menu"
+              aria-label="Open navigation"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
+            <div>
+              <h1 id="pageTitle">Dashboard</h1>
+              <p id="pageSubtitle">Your academic overview</p>
+            </div>
+          </div>
+          <div class="top-actions">
+            <span id="clock"></span
+            ><button
+              id="theme"
+              class="secondary"
+              aria-label="Toggle dark mode"
+              aria-pressed="false"
+            >
+              ◐</button
+            ><button id="refresh" class="secondary">Refresh</button>
+          </div>
+        </header>
+        <div class="content">
+          <div id="status" class="notice" role="status" aria-live="polite">
+            Loading your academic information…
+          </div>
+          <section id="page" aria-label="Student information" hidden></section>
+        </div>
+        <footer>W School · Academic Management System · Warsaw, Poland</footer>
+      </main>
+    </div>
+    <script src="../assets/scripts/student-barcode.js" defer></script>
+    <script src="../assets/scripts/student.js" defer></script>
+  </body>
+</html>

@@ -1,5 +1,5 @@
-import { execFileSync } from 'child_process';
-import { existsSync, mkdtempSync, writeFileSync } from 'fs';
+import { execFileSync, spawnSync } from 'child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 
@@ -68,14 +68,28 @@ const mediaBoxes = (pdf: Buffer) => [
   ...new Set(pdf.toString('latin1').match(/\/MediaBox \[[^\]]*\]/g) ?? []),
 ];
 
-const poppler = ['/usr/bin/pdftotext', '/usr/local/bin/pdftotext'].find(
-  existsSync,
-);
+const poppler = [process.env.PDFTOTEXT_PATH, 'pdftotext']
+  .filter((value): value is string => !!value)
+  .find(
+    (command) => spawnSync(command, ['-v'], { windowsHide: true }).status === 0,
+  );
+if (!poppler && process.env.REQUIRE_PDF_TEXT_TESTS === '1') {
+  throw new Error(
+    'Poppler pdftotext is required. Install it or set PDFTOTEXT_PATH to its executable.',
+  );
+}
 /** The document's text as a PDF reader extracts it (needs poppler; skipped where it is not installed). */
 function extractText(pdf: Buffer): string {
-  const file = join(mkdtempSync(join(tmpdir(), 'daradjat-pdf-')), 'doc.pdf');
-  writeFileSync(file, pdf);
-  return execFileSync(poppler!, ['-enc', 'UTF-8', file, '-']).toString('utf8');
+  const dir = mkdtempSync(join(tmpdir(), 'w-school-pdf-'));
+  try {
+    const file = join(dir, 'doc.pdf');
+    writeFileSync(file, pdf);
+    return execFileSync(poppler!, ['-enc', 'UTF-8', file, '-'], {
+      windowsHide: true,
+    }).toString('utf8');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 /** Bidi control characters a text extractor adds around right-to-left runs. */
 const plain = (text: string) => text.replace(/[‎‏‪-‮⁦-⁩]/g, '');
@@ -221,22 +235,22 @@ describe('RecordsPdfService', () => {
    * verified by eye on the rasterised pages.
    */
   itWithPoppler(
-    'contains the record in Arabic, readable by a PDF reader, with both halves and the review',
+    'contains English labels and the original record data, with both halves and the review',
     async () => {
       const text = plain(
         extractText(await service.weeklyReports([report()], 'ar')),
       );
       for (const expected of [
-        'أكاديمية درجات',
-        'المجموعة',
-        'الدورة',
-        'المادة',
-        'التخصص',
-        'الحصة السابقة',
-        'الحصة القادمة',
-        'المراجعة',
+        'W School',
+        'Group',
+        'Course',
+        'Subject',
+        'Specialization',
+        'Previous session',
+        'Upcoming session',
+        'Review',
         'بوزيد',
-        'متأخر',
+        'Late',
       ]) {
         expect(text).toContain(expected);
       }

@@ -1,12 +1,18 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daradjat Academy — Teacher Platform</title>
-  <link rel="icon" href="../assets/imges/logo.jpeg">
+  <title>W School — Teacher Platform</title>
+  <link rel="icon" href="../assets/imges/school_logo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="../assets/styles/style_teacher.css">
+  <link rel="stylesheet" href="../assets/styles/w-school-theme.css">
+
+<style id="w-school-english-layout">
+html[dir="ltr"] #groupAttendanceHistoryModal .att-history-table th:nth-child(1),html[dir="ltr"] #groupAttendanceHistoryModal .att-history-table td:nth-child(1){right:auto;left:0;}
+html[dir="ltr"] #groupAttendanceHistoryModal .att-history-table th:nth-child(2),html[dir="ltr"] #groupAttendanceHistoryModal .att-history-table td:nth-child(2){right:auto;left:190px;}
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -14,9 +20,9 @@
 
     <aside class="sidebar" id="teacherSidebar">
       <div class="brand-block">
-        <img src="../assets/imges/logo.jpeg" class="brand-logo" alt="Daradjat Academy">
+        <img src="../assets/imges/school_logo.png" class="brand-logo" alt="W School">
         <div class="brand-copy">
-          <strong>Daradjat Academy</strong>
+          <strong>W School</strong>
           <span>Teacher Platform</span>
         </div>
       </div>
@@ -30,43 +36,43 @@
       </div>
 
       <nav class="nav-list">
-        <div class="nav-label">الرئيسية</div>
+        <div class="nav-label">Main</div>
         <button class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
-          <i class="fa-solid fa-grid-2"></i><span>لوحة التحكم</span>
+          <i class="fa-solid fa-grid-2"></i><span>Dashboard</span>
         </button>
         <button class="nav-item" data-page="groups" onclick="navigate('groups')">
-          <i class="fa-solid fa-users-rectangle"></i><span>مجموعاتي</span>
+          <i class="fa-solid fa-users-rectangle"></i><span>My Groups</span>
         </button>
         <button class="nav-item" data-page="observations" onclick="navigate('observations')">
-          <i class="fa-solid fa-clipboard-check"></i><span>الملاحظات والتقدم</span>
+          <i class="fa-solid fa-clipboard-check"></i><span>Observations and Progress</span>
         </button>
         <button class="nav-item teacher-only-nav" data-page="weekly-report" onclick="navigate('weekly-report')">
-          <i class="fa-solid fa-file-pen"></i><span id="navWeeklyText">التقرير الأسبوعي</span>
+          <i class="fa-solid fa-file-pen"></i><span id="navWeeklyText">Weekly report</span>
         </button>
         <button class="nav-item" data-page="schedule" onclick="navigate('schedule')">
-          <i class="fa-solid fa-calendar-days"></i><span>البرنامج</span>
+          <i class="fa-solid fa-calendar-days"></i><span>Course</span>
         </button>
 
-        <div class="nav-label manager-only-nav">المتابعة البيداغوجية</div>
+        <div class="nav-label manager-only-nav">Academic Monitoring</div>
         <button class="nav-item manager-only-nav" data-page="all-observations" onclick="navigate('all-observations')">
-          <i class="fa-solid fa-chart-line"></i><span>متابعة الأساتذة</span>
+          <i class="fa-solid fa-chart-line"></i><span>Teacher Monitoring</span>
         </button>
         <button class="nav-item manager-only-nav" data-page="reports-monitor" onclick="navigate('reports-monitor')">
-          <i class="fa-solid fa-file-circle-check"></i><span id="navMonitorText">التقارير الأسبوعية</span>
+          <i class="fa-solid fa-file-circle-check"></i><span id="navMonitorText">Weekly reports</span>
         </button>
 
-        <div class="nav-label">الحساب</div>
+        <div class="nav-label">Account</div>
         <button class="nav-item" data-page="profile" onclick="navigate('profile')">
-          <i class="fa-solid fa-user-circle"></i><span>ملفي</span>
+          <i class="fa-solid fa-user-circle"></i><span>My Profile</span>
         </button>
         <button class="nav-item" data-page="settings" onclick="navigate('settings')">
-          <i class="fa-solid fa-gear"></i><span>الإعدادات</span>
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
         </button>
       </nav>
 
       <div class="sidebar-bottom">
         <button class="logout-btn" onclick="logout()">
-          <i class="fa-solid fa-right-from-bracket"></i><span>تسجيل الخروج</span>
+          <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
         </button>
       </div>
     </aside>
@@ -76,13 +82,13 @@
         <div class="topbar-start">
           <button class="icon-btn mobile-menu" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
           <div>
-            <h1 id="pageTitle">لوحة التحكم</h1>
-            <p id="pageSubtitle">منصة الأستاذ — Daradjat Academy</p>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle">Teacher Platform — W School</p>
           </div>
         </div>
         <div class="topbar-actions">
-          <button class="icon-btn" id="themeToggle" title="الوضع الليلي" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
-          <button class="language-btn" onclick="toggleLanguage()"><span id="langMain">AR</span><span class="language-divider">/</span><span id="langAlt">EN</span></button>
+          <button class="icon-btn" id="themeToggle" title="Dark mode" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+          
           <div class="top-user">
             <div class="avatar small" id="topAvatar"></div>
             <div class="top-user-copy"><strong id="topTeacherName"></strong><span id="topTeacherRole"></span></div>
@@ -95,69 +101,69 @@
         <section class="page active" id="page-dashboard">
           <div class="welcome-row">
             <div>
-              <span class="eyebrow">DARADJAT ACADEMY</span>
-              <h2>مرحباً بك، <span id="welcomeName"></span> 👋</h2>
-              <p>تابع مجموعاتك، حصصك، وسجّل تقدم كل جلسة من مكان واحد.</p>
+              <span class="eyebrow">W School</span>
+              <h2>Welcome, <span id="welcomeName"></span> 👋</h2>
+              <p>Manage your groups and sessions and record progress in one place.</p>
             </div>
-            <button class="primary-btn" onclick="navigate('observations'); focusObservationForm();"><i class="fa-solid fa-plus"></i> إضافة ملاحظة حصة</button>
+            <button class="primary-btn" onclick="navigate('observations'); focusObservationForm();"><i class="fa-solid fa-plus"></i> Add Session Observation</button>
           </div>
 
           <div class="weekly-banner" id="weeklyReportBanner" style="display:none"></div>
 
           <div class="stats-grid">
-            <article class="stat-card"><div class="stat-icon teal"><i class="fa-solid fa-users"></i></div><div><span>مجموعاتي</span><strong id="statGroups">—</strong><small id="statGroupsNote">مجموعات نشطة</small></div></article>
-            <article class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-calendar-check"></i></div><div><span>حصص هذا الأسبوع</span><strong id="statSessions">—</strong><small id="statSessionsNote">حصص اليوم</small></div></article>
-            <article class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-file-pen"></i></div><div><span>ملاحظاتي</span><strong id="statObservations">—</strong><small id="statObservationsNote"></small></div></article>
-            <article class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-chart-simple"></i></div><div><span>متوسط التقدم</span><strong id="statProgress">—</strong><small>حسب الملاحظات المسجلة</small></div></article>
+            <article class="stat-card"><div class="stat-icon teal"><i class="fa-solid fa-users"></i></div><div><span>My Groups</span><strong id="statGroups">—</strong><small id="statGroupsNote">Active groups</small></div></article>
+            <article class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-calendar-check"></i></div><div><span>Sessions this week</span><strong id="statSessions">—</strong><small id="statSessionsNote">Sessions today</small></div></article>
+            <article class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-file-pen"></i></div><div><span>My observations</span><strong id="statObservations">—</strong><small id="statObservationsNote"></small></div></article>
+            <article class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-chart-simple"></i></div><div><span>Average progress</span><strong id="statProgress">—</strong><small>Based on recorded observations</small></div></article>
           </div>
 
           <div class="dashboard-grid">
             <article class="panel next-session-panel">
-              <div class="panel-header"><div><span class="panel-kicker">NEXT SESSION</span><h3>الحصة القادمة</h3></div><span class="status-pill live" id="nextSessionPill" style="display:none"><i class="fa-solid fa-circle"></i> اليوم</span></div>
+              <div class="panel-header"><div><span class="panel-kicker">NEXT SESSION</span><h3>Upcoming session</h3></div><span class="status-pill live" id="nextSessionPill" style="display:none"><i class="fa-solid fa-circle"></i> Today</span></div>
               <div class="next-session-body" id="nextSessionBody"></div>
             </article>
 
             <article class="panel progress-panel">
-              <div class="panel-header"><div><span class="panel-kicker">MY PROGRESS</span><h3>تقدم المجموعات</h3></div><button class="text-btn" onclick="navigate('groups')">عرض الكل</button></div>
+              <div class="panel-header"><div><span class="panel-kicker">MY PROGRESS</span><h3>Group progress</h3></div><button class="text-btn" onclick="navigate('groups')">View all</button></div>
               <div class="progress-list" id="groupProgressList"></div>
             </article>
           </div>
 
-          <div class="section-heading"><div><span class="panel-kicker">RECENT</span><h3>آخر الملاحظات</h3></div><button class="text-btn" onclick="navigate('observations')">كل الملاحظات</button></div>
+          <div class="section-heading"><div><span class="panel-kicker">RECENT</span><h3>Recent observations</h3></div><button class="text-btn" onclick="navigate('observations')">All observations</button></div>
           <div class="observation-preview-grid" id="recentObservationCards"></div>
         </section>
 
         <!-- Groups -->
         <section class="page" id="page-groups">
-          <div class="page-intro"><div><span class="eyebrow">MY GROUPS</span><h2>مجموعاتي</h2><p>هنا تظهر فقط المجموعات التي تقوم بتدريسها.</p></div><div class="search-box"><i class="fa-solid fa-search"></i><input id="groupSearch" oninput="renderGroups()" placeholder="ابحث عن مجموعة..."></div></div>
+          <div class="page-intro"><div><span class="eyebrow">MY GROUPS</span><h2>My Groups</h2><p>Only groups you teach are shown here.</p></div><div class="search-box"><i class="fa-solid fa-search"></i><input id="groupSearch" oninput="renderGroups()" placeholder="Search for a group..."></div></div>
           <div class="group-grid" id="groupsGrid"></div>
         </section>
 
         <!-- Observations -->
         <section class="page" id="page-observations">
-          <div class="page-intro"><div><span class="eyebrow">SESSION OBSERVATION</span><h2>الملاحظات والتقدم</h2><p>سجّل ما تم إنجازه في كل حصة وما يحتاج إلى متابعة.</p></div><button class="primary-btn" onclick="focusObservationForm()"><i class="fa-solid fa-plus"></i> ملاحظة جديدة</button></div>
+          <div class="page-intro"><div><span class="eyebrow">SESSION OBSERVATION</span><h2>Observations and Progress</h2><p>Record what was achieved in each session and what needs follow-up.</p></div><button class="primary-btn" onclick="focusObservationForm()"><i class="fa-solid fa-plus"></i> New observation</button></div>
           <div class="observation-layout">
             <article class="panel observation-form-panel" id="observationFormPanel">
-              <div class="panel-header"><div><span class="panel-kicker">SESSION REPORT</span><h3 id="observationFormTitle">تسجيل تقدم الحصة</h3></div><span class="required-note">* حقول مطلوبة</span></div>
+              <div class="panel-header"><div><span class="panel-kicker">SESSION REPORT</span><h3 id="observationFormTitle">Record session progress</h3></div><span class="required-note">* Required fields</span></div>
               <form id="observationForm" onsubmit="submitObservation(event)">
                 <div class="form-grid two">
-                  <label class="field"><span>تاريخ الحصة <em>*</em></span><input type="date" id="obsDate" required></label>
-                  <label class="field"><span>المجموعة <em>*</em></span><select id="obsGroup" required></select></label>
+                  <label class="field"><span>Session date <em>*</em></span><input type="date" id="obsDate" required></label>
+                  <label class="field"><span>Group <em>*</em></span><select id="obsGroup" required></select></label>
                 </div>
-                <label class="field"><span>أهداف الحصة <em>*</em></span><textarea id="obsGoals" rows="3" required placeholder="ما هي الأهداف التي كان من المفترض تحقيقها؟"></textarea></label>
-                <label class="field"><span>محتوى الحصة <em>*</em></span><textarea id="obsContent" rows="4" required placeholder="اكتب باختصار ما تم شرحه والأنشطة التي تم تنفيذها..."></textarea></label>
-                <label class="field"><span>مشاكل أو ملاحظات</span><textarea id="obsProblems" rows="3" placeholder="أي صعوبات، ملاحظات على الطلاب، الوقت، المعدات..."></textarea></label>
-                <div class="progress-input-box"><div class="progress-input-head"><div><span>نسبة إنجاز أهداف الحصة <em>*</em></span><small>هل تم تحقيق جميع أهداف الجلسة؟</small></div><strong id="progressValue">80%</strong></div><input type="range" id="obsProgress" min="0" max="100" step="5" value="80" oninput="updateProgressValue(this.value)"><div class="range-labels"><span>0%</span><span>50%</span><span>100%</span></div></div>
-                <div class="form-actions"><button type="button" class="secondary-btn" onclick="resetObservationForm()">إلغاء</button><button class="primary-btn" type="submit"><i class="fa-solid fa-check"></i> حفظ الملاحظة</button></div>
+                <label class="field"><span>Session goals <em>*</em></span><textarea id="obsGoals" rows="3" required placeholder="What objectives were expected to be achieved?"></textarea></label>
+                <label class="field"><span>Session content <em>*</em></span><textarea id="obsContent" rows="4" required placeholder="Briefly describe the material covered and activities completed..."></textarea></label>
+                <label class="field"><span>Problems / remarks</span><textarea id="obsProblems" rows="3" placeholder="Any difficulties or remarks about students, time, or equipment..."></textarea></label>
+                <div class="progress-input-box"><div class="progress-input-head"><div><span>Session objectives achieved <em>*</em></span><small>Were all session objectives achieved?</small></div><strong id="progressValue">80%</strong></div><input type="range" id="obsProgress" min="0" max="100" step="5" value="80" oninput="updateProgressValue(this.value)"><div class="range-labels"><span>0%</span><span>50%</span><span>100%</span></div></div>
+                <div class="form-actions"><button type="button" class="secondary-btn" onclick="resetObservationForm()">Cancel</button><button class="primary-btn" type="submit"><i class="fa-solid fa-check"></i> Save note</button></div>
               </form>
             </article>
-            <aside class="panel observations-list-panel"><div class="panel-header"><div><span class="panel-kicker">HISTORY</span><h3>ملاحظاتي السابقة</h3></div><span class="count-badge" id="myObservationCount">0</span></div><div class="mini-filters"><select id="observationGroupFilter" onchange="reloadObservations()"><option value="all">كل المجموعات</option></select><select id="observationYearFilter" onchange="reloadObservations()"><option value="all">كل السنوات</option></select></div><div class="observation-list" id="observationList"></div></aside>
+            <aside class="panel observations-list-panel"><div class="panel-header"><div><span class="panel-kicker">HISTORY</span><h3>My previous observations</h3></div><span class="count-badge" id="myObservationCount">0</span></div><div class="mini-filters"><select id="observationGroupFilter" onchange="reloadObservations()"><option value="all">All groups</option></select><select id="observationYearFilter" onchange="reloadObservations()"><option value="all">All years</option></select></div><div class="observation-list" id="observationList"></div></aside>
           </div>
         </section>
 
         <!-- Weekly report: previous session + upcoming session, per group, due before the weekly deadline -->
         <section class="page" id="page-weekly-report">
-          <div class="page-intro"><div><span class="eyebrow">WEEKLY REPORT</span><h2 id="weeklyIntroTitle">التقرير الأسبوعي</h2><p id="weeklyIntroText"></p></div></div>
+          <div class="page-intro"><div><span class="eyebrow">WEEKLY REPORT</span><h2 id="weeklyIntroTitle">Weekly report</h2><p id="weeklyIntroText"></p></div></div>
           <div class="weekly-week" id="weeklyWeekInfo"></div>
           <div class="weekly-confirmation" id="weeklyConfirmation" style="display:none"></div>
           <div class="weekly-items" id="weeklyItems"></div>
@@ -167,65 +173,65 @@
             <div class="pdf-bar" id="weeklyFormPdf"></div>
             <div class="weekly-return-note" id="weeklyReturnNote" style="display:none"></div>
             <form id="weeklyForm" onsubmit="event.preventDefault(); saveWeekly(true);" novalidate>
-              <h4 class="weekly-heading"><i class="fa-solid fa-clock-rotate-left"></i> <span id="wkPrevHeading">الحصة السابقة</span></h4>
+              <h4 class="weekly-heading"><i class="fa-solid fa-clock-rotate-left"></i> <span id="wkPrevHeading">Previous session</span></h4>
               <div class="form-grid two">
-                <label class="field"><span id="lblWkPrevDate">تاريخ الحصة</span><input type="date" id="wkPrevDate"></label>
-                <div class="progress-input-box"><div class="progress-input-head"><div><span id="lblWkPrevProgress">نسبة التقدم المحقق</span></div><strong id="wkPrevProgressValue">80%</strong></div><input type="range" id="wkPrevProgress" min="0" max="100" step="5" value="80" oninput="document.getElementById('wkPrevProgressValue').textContent = this.value + '%'"></div>
+                <label class="field"><span id="lblWkPrevDate">Session date</span><input type="date" id="wkPrevDate"></label>
+                <div class="progress-input-box"><div class="progress-input-head"><div><span id="lblWkPrevProgress">Progress achieved</span></div><strong id="wkPrevProgressValue">80%</strong></div><input type="range" id="wkPrevProgress" min="0" max="100" step="5" value="80" oninput="document.getElementById('wkPrevProgressValue').textContent = this.value + '%'"></div>
               </div>
-              <label class="field"><span id="lblWkPrevContent">ما تم تدريسه فعلاً</span><textarea id="wkPrevContent" rows="4" maxlength="5000"></textarea></label>
-              <label class="field"><span id="lblWkPrevGoals">أهداف الحصة</span><textarea id="wkPrevGoals" rows="3" maxlength="5000"></textarea></label>
-              <label class="field"><span id="lblWkPrevProblems">مشاكل، ملاحظات أو صعوبات</span><textarea id="wkPrevProblems" rows="3" maxlength="5000"></textarea></label>
-              <label class="field"><span id="lblWkPrevNotes">ملاحظات إضافية</span><textarea id="wkPrevNotes" rows="2" maxlength="5000"></textarea></label>
+              <label class="field"><span id="lblWkPrevContent">What was actually taught</span><textarea id="wkPrevContent" rows="4" maxlength="5000"></textarea></label>
+              <label class="field"><span id="lblWkPrevGoals">Session goals</span><textarea id="wkPrevGoals" rows="3" maxlength="5000"></textarea></label>
+              <label class="field"><span id="lblWkPrevProblems">Problems, remarks or difficulties</span><textarea id="wkPrevProblems" rows="3" maxlength="5000"></textarea></label>
+              <label class="field"><span id="lblWkPrevNotes">Additional notes</span><textarea id="wkPrevNotes" rows="2" maxlength="5000"></textarea></label>
 
-              <h4 class="weekly-heading"><i class="fa-solid fa-forward"></i> <span id="wkNextHeading">الحصة القادمة</span></h4>
-              <label class="field"><span id="lblWkNextDate">التاريخ المبرمج</span><input type="date" id="wkNextDate"></label>
-              <label class="field"><span id="lblWkNextContent">ما تنوي تدريسه</span><textarea id="wkNextContent" rows="4" maxlength="5000"></textarea></label>
-              <label class="field"><span id="lblWkNextGoals">الأهداف المسطّرة</span><textarea id="wkNextGoals" rows="3" maxlength="5000"></textarea></label>
-              <label class="field"><span id="lblWkNextMaterials">الوسائل وملاحظات التحضير</span><textarea id="wkNextMaterials" rows="2" maxlength="5000"></textarea></label>
+              <h4 class="weekly-heading"><i class="fa-solid fa-forward"></i> <span id="wkNextHeading">Upcoming session</span></h4>
+              <label class="field"><span id="lblWkNextDate">Planned date</span><input type="date" id="wkNextDate"></label>
+              <label class="field"><span id="lblWkNextContent">What you plan to teach</span><textarea id="wkNextContent" rows="4" maxlength="5000"></textarea></label>
+              <label class="field"><span id="lblWkNextGoals">Planned objectives</span><textarea id="wkNextGoals" rows="3" maxlength="5000"></textarea></label>
+              <label class="field"><span id="lblWkNextMaterials">Materials and preparation notes</span><textarea id="wkNextMaterials" rows="2" maxlength="5000"></textarea></label>
 
               <div class="weekly-form-error" id="weeklyFormError" role="alert"></div>
               <div class="form-actions" id="weeklyFormActions"><button type="button" class="secondary-btn" id="wkDraftBtn" onclick="saveWeekly(false)"></button><button class="primary-btn" type="submit" id="wkSubmitBtn"></button></div>
             </form>
             <div class="weekly-form-history" id="weeklyFormHistory"></div>
-            <div class="form-actions"><button type="button" class="secondary-btn" id="wkCloseBtn" onclick="closeWeeklyForm()">إغلاق</button></div>
+            <div class="form-actions"><button type="button" class="secondary-btn" id="wkCloseBtn" onclick="closeWeeklyForm()">Close</button></div>
           </article>
 
-          <article class="panel observations-list-panel"><div class="panel-header"><div><span class="panel-kicker">HISTORY</span><h3 id="weeklyHistoryTitle">تقاريري السابقة</h3></div><span class="count-badge" id="weeklyHistoryCount">0</span></div><div class="observation-list" id="weeklyHistory"></div></article>
+          <article class="panel observations-list-panel"><div class="panel-header"><div><span class="panel-kicker">HISTORY</span><h3 id="weeklyHistoryTitle">My previous reports</h3></div><span class="count-badge" id="weeklyHistoryCount">0</span></div><div class="observation-list" id="weeklyHistory"></div></article>
         </section>
 
         <!-- Weekly reports follow-up: manager roles and SUPER_ADMIN, each inside the scope the server gives them -->
         <section class="page" id="page-reports-monitor">
-          <div class="page-intro"><div><span class="eyebrow">WEEKLY REPORTS</span><h2 id="monitorTitle">متابعة التقارير الأسبوعية</h2><p id="monitorScope"></p></div><div class="role-access"><i class="fa-solid fa-shield-halved"></i> صلاحية متابعة</div></div>
+          <div class="page-intro"><div><span class="eyebrow">WEEKLY REPORTS</span><h2 id="monitorTitle">Weekly reports follow-up</h2><p id="monitorScope"></p></div><div class="role-access"><i class="fa-solid fa-shield-halved"></i> Monitoring access</div></div>
           <div class="weekly-week" id="monitorWeek"></div>
           <div class="stats-grid" id="monitorStats"></div>
           <div class="panel manager-table-panel"><div class="panel-header"><div><span class="panel-kicker">SUBMITTED REPORTS</span></div><div class="table-tools"><select id="monitorStatus" onchange="loadMonitorReports()"></select></div></div><div class="table-wrap"><table><thead><tr id="monitorHead"></tr></thead><tbody id="monitorTable"></tbody></table></div></div>
-          <article class="panel"><div class="panel-header"><div><span class="panel-kicker">MISSING</span><h3 id="monitorMissingTitle">تقارير لم تُرسَل بعد</h3></div></div><div class="observation-list" id="monitorMissing"></div></article>
+          <article class="panel"><div class="panel-header"><div><span class="panel-kicker">MISSING</span><h3 id="monitorMissingTitle">Reports not submitted yet</h3></div></div><div class="observation-list" id="monitorMissing"></div></article>
         </section>
 
         <!-- Schedule -->
         <section class="page" id="page-schedule">
-          <div class="page-intro"><div><span class="eyebrow">WEEKLY SCHEDULE</span><h2>البرنامج</h2><p>نظرة سريعة على حصصك المبرمجة.</p></div></div>
+          <div class="page-intro"><div><span class="eyebrow">WEEKLY SCHEDULE</span><h2>Course</h2><p>An overview of your scheduled sessions.</p></div></div>
           <div class="week-grid" id="weekGrid"></div>
         </section>
 
         <!-- Manager view -->
         <section class="page" id="page-all-observations">
-          <div class="page-intro"><div><span class="eyebrow">PEDAGOGICAL MONITORING</span><h2>متابعة الأساتذة</h2><p>هذه الصفحة تظهر فقط للأدوار المصرح لها بمتابعة ملاحظات الحصص.</p></div><div class="role-access"><i class="fa-solid fa-shield-halved"></i> صلاحية متابعة</div></div>
-          <div class="manager-stats stats-grid"><article class="stat-card"><div class="stat-icon teal"><i class="fa-solid fa-chalkboard-user"></i></div><div><span>الأساتذة النشطون</span><strong id="managerStatTeachers">—</strong><small>ضمن نطاق صلاحيتك</small></div></article><article class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-clipboard-list"></i></div><div><span>ملاحظات هذا الشهر</span><strong id="managerStatMonth">—</strong><small>الشهر الحالي</small></div></article><article class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-chart-line"></i></div><div><span>متوسط الإنجاز</span><strong id="managerStatProgress">—</strong><small>كل المجموعات</small></div></article></div>
-          <div class="panel manager-table-panel"><div class="panel-header"><div><span class="panel-kicker">ALL OBSERVATIONS</span><h3>ملاحظات الحصص</h3></div><div class="table-tools"><input id="managerSearch" oninput="renderManagerObservations()" placeholder="ابحث باسم الأستاذ أو المجموعة..."></div></div><div class="table-wrap"><table><thead><tr><th>الأستاذ</th><th>المجموعة</th><th>التاريخ</th><th>التقدم</th><th>آخر تحديث</th><th></th></tr></thead><tbody id="managerObservationTable"></tbody></table></div></div>
+          <div class="page-intro"><div><span class="eyebrow">PEDAGOGICAL MONITORING</span><h2>Teacher Monitoring</h2><p>This page is available only to roles authorized to monitor session observations.</p></div><div class="role-access"><i class="fa-solid fa-shield-halved"></i> Monitoring access</div></div>
+          <div class="manager-stats stats-grid"><article class="stat-card"><div class="stat-icon teal"><i class="fa-solid fa-chalkboard-user"></i></div><div><span>Active teachers</span><strong id="managerStatTeachers">—</strong><small>Within your access scope</small></div></article><article class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-clipboard-list"></i></div><div><span>Observations this month</span><strong id="managerStatMonth">—</strong><small>Current month</small></div></article><article class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-chart-line"></i></div><div><span>Average achievement</span><strong id="managerStatProgress">—</strong><small>All groups</small></div></article></div>
+          <div class="panel manager-table-panel"><div class="panel-header"><div><span class="panel-kicker">ALL OBSERVATIONS</span><h3>Session observations</h3></div><div class="table-tools"><input id="managerSearch" oninput="renderManagerObservations()" placeholder="Search teacher or group..."></div></div><div class="table-wrap"><table><thead><tr><th>Teacher</th><th>Group</th><th>Date</th><th>Progress</th><th>Last updated</th><th></th></tr></thead><tbody id="managerObservationTable"></tbody></table></div></div>
         </section>
 
         <!-- Profile -->
         <section class="page" id="page-profile">
-          <div class="page-intro"><div><span class="eyebrow">MY PROFILE</span><h2>ملفي</h2><p>المعلومات المهنية الظاهرة داخل منصة الأستاذ.</p></div></div>
-          <div class="profile-layout"><article class="panel profile-card-large"><div class="profile-hero"><div class="avatar huge" id="profileAvatar"></div><div><h2 id="profileName"></h2><p id="profileHeadline"></p><span class="rank-badge" id="profileRank" style="display:none"></span></div></div><div class="profile-info-grid"><div><span>البريد الإلكتروني</span><strong id="profileEmail">—</strong></div><div><span>الفرع</span><strong id="profileBranch">—</strong></div><div><span>التخصص</span><strong id="profileSpecialization">—</strong></div><div><span>الدور</span><strong id="profileRole"></strong></div><div><span>Score</span><strong class="score-value" id="profileScore">—</strong></div><div><span>الحالة</span><strong id="profileStatus"></strong></div></div></article><article class="panel score-panel"><div class="panel-header"><div><span class="panel-kicker">TEACHER SCORE</span><h3>نقاط الأستاذ</h3></div><i class="fa-solid fa-star score-star"></i></div><div class="score-ring"><div><strong id="scoreRingValue">—</strong><span id="scoreRingMax"></span></div></div><p>يتم احتساب النقاط وفق المعايير التي تعتمدها الإدارة.</p></article></div>
+          <div class="page-intro"><div><span class="eyebrow">MY PROFILE</span><h2>My Profile</h2><p>Professional information displayed on the teacher platform.</p></div></div>
+          <div class="profile-layout"><article class="panel profile-card-large"><div class="profile-hero"><div class="avatar huge" id="profileAvatar"></div><div><h2 id="profileName"></h2><p id="profileHeadline"></p><span class="rank-badge" id="profileRank" style="display:none"></span></div></div><div class="profile-info-grid"><div><span>Email</span><strong id="profileEmail">—</strong></div><div><span>Branch</span><strong id="profileBranch">—</strong></div><div><span>Specialization</span><strong id="profileSpecialization">—</strong></div><div><span>Role</span><strong id="profileRole"></strong></div><div><span>Score</span><strong class="score-value" id="profileScore">—</strong></div><div><span>Status</span><strong id="profileStatus"></strong></div></div></article><article class="panel score-panel"><div class="panel-header"><div><span class="panel-kicker">TEACHER SCORE</span><h3>Teacher points</h3></div><i class="fa-solid fa-star score-star"></i></div><div class="score-ring"><div><strong id="scoreRingValue">—</strong><span id="scoreRingMax"></span></div></div><p>Points are calculated according to the criteria set by administration.</p></article></div>
         </section>
 
         <!-- Settings -->
         <section class="page" id="page-settings">
-          <div class="page-intro"><div><span class="eyebrow">SETTINGS</span><h2>الإعدادات</h2><p>إعدادات العرض والحساب.</p></div></div>
-          <div class="settings-grid"><article class="panel settings-card"><div class="settings-icon"><i class="fa-solid fa-palette"></i></div><div><h3>المظهر</h3><p>استخدم الوضع الليلي عند الحاجة.</p></div><button class="toggle-switch" id="settingsThemeToggle" onclick="toggleTheme()"><span></span></button></article><article class="panel settings-card"><div class="settings-icon"><i class="fa-solid fa-language"></i></div><div><h3>اللغة</h3><p>العربية / English</p></div><button class="secondary-btn small" onclick="toggleLanguage()">تغيير اللغة</button></article><article class="panel settings-card"><div class="settings-icon"><i class="fa-solid fa-lock"></i></div><div><h3>كلمة المرور</h3><p>بعد التغيير سيُطلب منك تسجيل الدخول من جديد.</p></div><button class="secondary-btn small" onclick="togglePasswordForm()">تغيير</button></article></div>
-          <article class="panel" id="passwordPanel" style="display:none"><div class="panel-header"><div><span class="panel-kicker">SECURITY</span><h3>تغيير كلمة المرور</h3></div></div><form onsubmit="changePassword(event)" autocomplete="off"><label class="field"><span>كلمة المرور الحالية <em>*</em></span><input type="password" id="pwdCurrent" required autocomplete="current-password"></label><div class="form-grid two"><label class="field"><span>كلمة المرور الجديدة <em>*</em></span><input type="password" id="pwdNew" required minlength="8" autocomplete="new-password"></label><label class="field"><span>تأكيد كلمة المرور <em>*</em></span><input type="password" id="pwdConfirm" required minlength="8" autocomplete="new-password"></label></div><div class="form-actions"><button type="button" class="secondary-btn" onclick="togglePasswordForm()">إلغاء</button><button class="primary-btn" type="submit"><i class="fa-solid fa-check"></i> حفظ</button></div></form></article>
+          <div class="page-intro"><div><span class="eyebrow">SETTINGS</span><h2>Settings</h2><p>Display and account settings.</p></div></div>
+          <div class="settings-grid"><article class="panel settings-card"><div class="settings-icon"><i class="fa-solid fa-palette"></i></div><div><h3>Appearance</h3><p>Use dark mode when needed.</p></div><button class="toggle-switch" id="settingsThemeToggle" onclick="toggleTheme()"><span></span></button></article><article class="panel settings-card"><div class="settings-icon"><i class="fa-solid fa-lock"></i></div><div><h3>Password</h3><p>You will need to sign in again after the change.</p></div><button class="secondary-btn small" onclick="togglePasswordForm()">Change</button></article></div>
+          <article class="panel" id="passwordPanel" style="display:none"><div class="panel-header"><div><span class="panel-kicker">SECURITY</span><h3>Change password</h3></div></div><form onsubmit="changePassword(event)" autocomplete="off"><label class="field"><span>Current password <em>*</em></span><input type="password" id="pwdCurrent" required autocomplete="current-password"></label><div class="form-grid two"><label class="field"><span>New password <em>*</em></span><input type="password" id="pwdNew" required minlength="8" autocomplete="new-password"></label><label class="field"><span>Confirm password <em>*</em></span><input type="password" id="pwdConfirm" required minlength="8" autocomplete="new-password"></label></div><div class="form-actions"><button type="button" class="secondary-btn" onclick="togglePasswordForm()">Cancel</button><button class="primary-btn" type="submit"><i class="fa-solid fa-check"></i> Save</button></div></form></article>
         </section>
       </div>
     </main>
@@ -243,17 +249,17 @@
     const USER_KEY = 'daradjat_auth_user';
     const LOGIN_PAGE = '../index.html';
 
-    const ROLE_LABELS = { TEACHER:'Teacher', PEDAGOGIES:'PedagogieS', ROBOTICS_MANAGER:'Robotic Manager', CODING_MANAGER:'Coding Manager', LANGUAGES_MANAGER:'Languages Manager', SUPER_ADMIN:'Super Admin' };
+    const ROLE_LABELS = { TEACHER:'Teacher', PEDAGOGIES:'Academic Manager', ROBOTICS_MANAGER:'Robotics Manager', CODING_MANAGER:'Coding Manager', LANGUAGES_MANAGER:'Languages Manager', SUPER_ADMIN:'Super Admin' };
     /* Schedule.dayOfWeek: 0 = Sunday .. 6 = Saturday. The first day of the week and the score scale
        are academy rules served by the API (dashboard.weekStartDay, profile.scoreRange) — the values
        below are only what is shown until those responses arrive. */
-    const DAY_NAMES = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     const DEFAULT_WEEK_START_DAY = 6;
-    const MONTH_NAMES = ['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     const SLOT_TONES = ['', 'orange', 'blue'];
 
     const state = { teacher:null, role:null, canMonitor:false, groups:[], observations:[], schedule:[], dashboard:null, managerObservations:[], editingId:null, weekly:{ current:null, history:[], form:null } };
-    let currentLang = 'ar';
+    let currentLang = 'en';
     const $ = id => document.getElementById(id);
 
     /* ---------------- session ---------------- */
@@ -282,7 +288,7 @@
       },
       expire(){
         Auth.clear();
-        toast('انتهت الجلسة، يرجى تسجيل الدخول مرة أخرى.');
+        toast('Session expired, please sign in again.');
         setTimeout(() => { window.location.href = LOGIN_PAGE; }, 1200);
       }
     };
@@ -318,9 +324,9 @@
 
     function errorText(e, fallback){
       if (!e) return fallback;
-      if (e.status === 0) return 'تعذر الاتصال بالخادم. يرجى التحقق من الاتصال.';
-      if (e.status === 429) return 'طلبات كثيرة. يرجى المحاولة بعد قليل.';
-      if (e.status === 403) return 'ليست لديك صلاحية لهذه العملية.';
+      if (e.status === 0) return 'Could not connect to the server. Please check your connection.';
+      if (e.status === 429) return 'Too many requests. Please try again shortly.';
+      if (e.status === 403) return 'You do not have permission for this action.';
       return fallback;
     }
 
@@ -330,7 +336,7 @@
     function pct(v){ return v === null || v === undefined ? '—' : v + '%'; }
     function fullName(p){ return ((p && p.firstName || '') + ' ' + (p && p.lastName || '')).trim(); }
     function initialsOf(p){ return (((p && p.firstName || '')[0] || '') + ((p && p.lastName || '')[0] || '')).toUpperCase() || '—'; }
-    function localToday(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+    function localToday(){ return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date()); }
     function today(){ return (state.dashboard && state.dashboard.today) || localToday(); }
     function addDays(ymd, n){ const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); }
     function weekStartDay(){ const d = state.dashboard && state.dashboard.weekStartDay; return Number.isInteger(d) ? d : DEFAULT_WEEK_START_DAY; }
@@ -351,7 +357,7 @@
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       const target = $('page-' + page); if (target) target.classList.add('active');
       document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
-      const titles = { dashboard:['لوحة التحكم','منصة الأستاذ — Daradjat Academy'], groups:['مجموعاتي','المجموعات التي تقوم بتدريسها'], observations:['الملاحظات والتقدم','تسجيل ومتابعة تقدم الحصص'], schedule:['البرنامج','برنامج حصصك الأسبوعي'], 'all-observations':['متابعة الأساتذة','المتابعة البيداغوجية'], 'weekly-report':[tr('التقرير الأسبوعي','Weekly report'), tr('الحصة السابقة وخطة الحصة القادمة','Previous session and next session plan')], 'reports-monitor':[tr('التقارير الأسبوعية','Weekly reports'), tr('متابعة تقارير الأساتذة','Follow-up of teacher reports')], profile:['ملفي','المعلومات المهنية الخاصة بك'], settings:['الإعدادات','إعدادات العرض والحساب'] };
+      const titles = { dashboard:['Dashboard','Teacher Platform — W School'], groups:['My Groups','Groups you teach'], observations:['Observations and Progress','Record and monitor session progress'], schedule:['Course','Your weekly session schedule'], 'all-observations':['Teacher Monitoring','Academic Monitoring'], 'weekly-report':['Weekly report', 'Previous session and next session plan'], 'reports-monitor':['Weekly reports', 'Follow-up of teacher reports'], profile:['My Profile','Your professional information'], settings:['Settings','Display and account settings'] };
       if (titles[page]) { $('pageTitle').textContent = titles[page][0]; $('pageSubtitle').textContent = titles[page][1]; }
       if (page === 'groups') renderGroups();
       if (page === 'observations') renderObservations();
@@ -396,7 +402,7 @@
       setText('scoreRingValue', hasScore ? t.score : '—');
       setText('scoreRingMax', scoreMax === null ? '' : `/ ${scoreMax}`);
       const active = !t || t.isActive;
-      $('profileStatus').innerHTML = active ? '<i class="online-dot"></i> نشط' : 'غير نشط';
+      $('profileStatus').innerHTML = active ? '<i class="online-dot"></i> Active' : 'Inactive';
     }
 
     /* ---------------- data loading ---------------- */
@@ -414,36 +420,36 @@
       if ((!groupId || groupId === 'all') && (!year || year === 'all')) populateYearFilter();
       renderObservations();
     }
-    function reloadObservations(){ loadObservations().catch(e => { if (e.status !== 401) toast(errorText(e, 'تعذر تحميل الملاحظات.')); }); }
+    function reloadObservations(){ loadObservations().catch(e => { if (e.status !== 401) toast(errorText(e, 'Could not load observations.')); }); }
 
     /* ---------------- dashboard ---------------- */
     function renderDashboard(){
       const d = state.dashboard; if (!d) return;
       setText('statGroups', d.groupCount);
-      setText('statGroupsNote', `${d.activeGroupCount} مجموعات نشطة`);
+      setText('statGroupsNote', `${d.activeGroupCount} Active groups`);
       setText('statSessions', d.sessionsThisWeek);
-      setText('statSessionsNote', `${d.sessionsToday} حصص اليوم`);
+      setText('statSessionsNote', `${d.sessionsToday} Sessions today`);
       setText('statObservations', d.observationCount);
       const latest = d.recentObservations[0];
-      setText('statObservationsNote', latest ? `آخر ملاحظة ${fmt(latest.date)}` : 'لا توجد ملاحظات بعد');
+      setText('statObservationsNote', latest ? `Latest observation ${fmt(latest.date)}` : 'No observations yet');
       setText('statProgress', pct(d.averageProgress));
 
       const body = $('nextSessionBody'), pill = $('nextSessionPill'), s = d.nextSession;
       pill.style.display = s && s.isToday ? '' : 'none';
       if (!s) {
-        body.innerHTML = '<div class="empty-state"><i class="fa-regular fa-calendar-xmark"></i>لا توجد حصة مبرمجة قادمة.</div>';
+        body.innerHTML = '<div class="empty-state"><i class="fa-regular fa-calendar-xmark"></i>No upcoming scheduled session.</div>';
       } else {
         const [, m, day] = s.date.split('-');
-        body.innerHTML = `<div class="session-date"><strong>${esc(day)}</strong><span>${esc(MONTH_NAMES[Number(m) - 1])}</span></div><div class="session-info"><h4>${esc(s.course.name)} — ${esc(s.group.name)}</h4><p><i class="fa-regular fa-clock"></i> ${esc(s.startTime)} — ${esc(s.endTime)}</p><p><i class="fa-solid fa-location-dot"></i> ${esc(s.room.name)} · ${esc(s.branch.name)}</p></div><button class="outline-btn" onclick="navigate('groups')">عرض المجموعة</button>`;
+        body.innerHTML = `<div class="session-date"><strong>${esc(day)}</strong><span>${esc(MONTH_NAMES[Number(m) - 1])}</span></div><div class="session-info"><h4>${esc(s.course.name)} — ${esc(s.group.name)}</h4><p><i class="fa-regular fa-clock"></i> ${esc(s.startTime)} — ${esc(s.endTime)}</p><p><i class="fa-solid fa-location-dot"></i> ${esc(s.room.name)} · ${esc(s.branch.name)}</p></div><button class="outline-btn" onclick="navigate('groups')">View group</button>`;
       }
 
       $('groupProgressList').innerHTML = d.groupProgress.length
         ? d.groupProgress.map(g => `<div class="progress-row"><div class="progress-title"><span>${esc(g.name)}</span><strong>${g.progress}%</strong></div><div class="progress-track"><i style="width:${Number(g.progress)}%"></i></div></div>`).join('')
-        : '<div class="empty-state"><i class="fa-regular fa-clipboard"></i>يظهر التقدم بعد تسجيل أول ملاحظة.</div>';
+        : '<div class="empty-state"><i class="fa-regular fa-clipboard"></i>Progress appears after the first observation is recorded.</div>';
 
       $('recentObservationCards').innerHTML = d.recentObservations.length
-        ? d.recentObservations.map(o => `<article class="observation-mini"><div class="obs-mini-top"><strong>${esc(o.group.name)}</strong><span class="obs-date">${fmt(o.date)}</span></div><p class="obs-mini-content">${esc(o.content)}</p><span class="progress-chip">${o.progress}% إنجاز</span></article>`).join('')
-        : '<div class="empty-state"><i class="fa-regular fa-clipboard"></i>لا توجد ملاحظات بعد.</div>';
+        ? d.recentObservations.map(o => `<article class="observation-mini"><div class="obs-mini-top"><strong>${esc(o.group.name)}</strong><span class="obs-date">${fmt(o.date)}</span></div><p class="obs-mini-content">${esc(o.content)}</p><span class="progress-chip">${o.progress}% Achievement</span></article>`).join('')
+        : '<div class="empty-state"><i class="fa-regular fa-clipboard"></i>No observations yet.</div>';
     }
 
     /* ---------------- groups ---------------- */
@@ -457,8 +463,8 @@
       const q = ($('groupSearch')?.value || '').toLowerCase().trim();
       const rows = state.groups.filter(g => !q || g.name.toLowerCase().includes(q) || g.course.name.toLowerCase().includes(q));
       const grid = $('groupsGrid');
-      if (!rows.length) { grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-users-slash"></i>لا توجد مجموعات مطابقة.</div>'; return; }
-      grid.innerHTML = rows.map(g => { const s = groupSlots(g); return `<article class="group-card"><div class="group-card-top"><div class="group-icon"><i class="fa-solid fa-users"></i></div><span class="group-status">${g.isActive ? 'نشطة' : 'غير نشطة'}</span></div><h3>${esc(g.name)}</h3><div class="course">${esc(g.course.name)}</div><div class="group-meta"><div class="meta-box"><span>الطلاب</span><strong>${Number(g.studentCount)} طالب</strong></div><div class="meta-box"><span>التقدم</span><strong>${esc(pct(g.progress))}</strong></div><div class="meta-box"><span>الحصة</span><strong>${esc(s.day)}</strong></div><div class="meta-box"><span>التوقيت</span><strong>${esc(s.time)}</strong></div></div><div class="group-footer"><span class="student-count"><i class="fa-solid fa-location-dot"></i> ${esc(s.room)}</span><button class="text-btn" onclick="openGroup('${esc(g.id)}')">التفاصيل <i class="fa-solid fa-arrow-left"></i></button></div><div class="group-pdf"><span>${tr('سجل تقدم المجموعة','Group progress record')}</span>${pdfActions('/teachers/me/groups/' + encodeURIComponent(g.id) + '/progress/pdf', 'group-progress')}</div></article>`; }).join('');
+      if (!rows.length) { grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-users-slash"></i>No matching groups.</div>'; return; }
+      grid.innerHTML = rows.map(g => { const s = groupSlots(g); return `<article class="group-card"><div class="group-card-top"><div class="group-icon"><i class="fa-solid fa-users"></i></div><span class="group-status">${g.isActive ? 'Active' : 'Inactive'}</span></div><h3>${esc(g.name)}</h3><div class="course">${esc(g.course.name)}</div><div class="group-meta"><div class="meta-box"><span>Students</span><strong>${Number(g.studentCount)} Student</strong></div><div class="meta-box"><span>Progress</span><strong>${esc(pct(g.progress))}</strong></div><div class="meta-box"><span>Session</span><strong>${esc(s.day)}</strong></div><div class="meta-box"><span>Time</span><strong>${esc(s.time)}</strong></div></div><div class="group-footer"><span class="student-count"><i class="fa-solid fa-location-dot"></i> ${esc(s.room)}</span><button class="text-btn" onclick="openGroup('${esc(g.id)}')">Details <i class="fa-solid fa-arrow-left"></i></button></div><div class="group-pdf"><span>${'Group progress record'}</span>${pdfActions('/teachers/me/groups/' + encodeURIComponent(g.id) + '/progress/pdf', 'group-progress')}</div></article>`; }).join('');
     }
     /* Opens the group's observation history — the detail this platform actually has for a group. */
     function openGroup(id){
@@ -473,8 +479,8 @@
       const select = $('obsGroup'), filter = $('observationGroupFilter');
       const options = state.groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
       const keepSelect = select.value, keepFilter = filter.value;
-      select.innerHTML = '<option value="">اختر المجموعة</option>' + options;
-      filter.innerHTML = '<option value="all">كل المجموعات</option>' + options;
+      select.innerHTML = '<option value="">Select group</option>' + options;
+      filter.innerHTML = '<option value="all">All groups</option>' + options;
       if (keepSelect) select.value = keepSelect;
       if (keepFilter) filter.value = keepFilter;
     }
@@ -482,14 +488,14 @@
       const filter = $('observationYearFilter');
       const years = new Set(state.observations.map(o => o.date.slice(0,4)));
       years.add(today().slice(0,4));
-      filter.innerHTML = '<option value="all">كل السنوات</option>' + [...years].sort().reverse().map(y => `<option value="${esc(y)}">${esc(y)}</option>`).join('');
+      filter.innerHTML = '<option value="all">All years</option>' + [...years].sort().reverse().map(y => `<option value="${esc(y)}">${esc(y)}</option>`).join('');
     }
     function updateProgressValue(v){ $('progressValue').textContent = v + '%'; }
 
     async function submitObservation(e){
       e.preventDefault();
       const groupId = $('obsGroup').value;
-      if (!groupId) { toast('اختر المجموعة أولاً'); return; }
+      if (!groupId) { toast('Select a group first'); return; }
       const problems = $('obsProblems').value.trim();
       /* No teacher id is ever sent: the server takes the teacher from the session. */
       const body = { date: $('obsDate').value, goals: $('obsGoals').value.trim(), content: $('obsContent').value.trim(), problems, progress: Number($('obsProgress').value) };
@@ -499,15 +505,15 @@
       try {
         if (editing) await api('/teachers/me/observations/' + encodeURIComponent(editing), { method:'PATCH', body });
         else { if (!problems) delete body.problems; await api('/teachers/me/observations', { method:'POST', body: Object.assign({ groupId }, body) }); }
-        toast(editing ? 'تم تحديث الملاحظة.' : 'تم حفظ الملاحظة.');
+        toast(editing ? 'Observation updated.' : 'Note saved.');
         resetObservationForm(false);
         await Promise.all([loadObservations(), loadDashboard(), loadGroups()]);
       } catch (err) {
         if (err.status === 401) return;
-        if (err.status === 409) toast('سجّلت ملاحظة لهذه الحصة من قبل — يمكنك تعديلها من القائمة.');
-        else if (err.status === 403) toast('لا يمكنك تسجيل ملاحظة لمجموعة لا تدرّسها.');
-        else if (err.status === 400) toast('تحقق من الحقول المطلوبة ثم أعد المحاولة.');
-        else toast(errorText(err, 'تعذر حفظ الملاحظة.'));
+        if (err.status === 409) toast('You already recorded an observation for this session — You can edit it from the list.');
+        else if (err.status === 403) toast('You cannot record an observation for a group you do not teach.');
+        else if (err.status === 400) toast('Check the required fields and try again.');
+        else toast(errorText(err, 'Could not save observation.'));
       } finally { button.disabled = false; }
     }
     function editObservation(id){
@@ -516,7 +522,7 @@
       $('obsDate').value = o.date; $('obsGroup').value = o.group.id; $('obsGroup').disabled = true;
       $('obsGoals').value = o.goals; $('obsContent').value = o.content; $('obsProblems').value = o.problems || '';
       $('obsProgress').value = o.progress; updateProgressValue(o.progress);
-      $('observationFormTitle').textContent = 'تعديل ملاحظة الحصة';
+      $('observationFormTitle').textContent = 'Edit session observation';
       focusObservationForm();
     }
     function resetObservationForm(show = true){
@@ -524,16 +530,16 @@
       $('observationForm').reset();
       $('obsGroup').disabled = false;
       $('obsDate').value = today(); $('obsProgress').value = 80; updateProgressValue(80);
-      $('observationFormTitle').textContent = 'تسجيل تقدم الحصة';
-      if (show) toast('تم إلغاء النموذج.');
+      $('observationFormTitle').textContent = 'Record session progress';
+      if (show) toast('Form cancelled.');
     }
     function focusObservationForm(){ navigate('observations'); setTimeout(() => $('observationFormPanel')?.scrollIntoView({ behavior:'smooth', block:'start' }), 80); }
     function renderObservations(){
       const rows = state.observations;
       $('myObservationCount').textContent = state.observationTotal ?? rows.length;
       const list = $('observationList');
-      if (!rows.length) { list.innerHTML = '<div class="empty-state"><i class="fa-regular fa-clipboard"></i>لا توجد ملاحظات بعد.</div>'; return; }
-      list.innerHTML = rows.map(o => `<div class="observation-item"><div class="obs-item-head"><strong>${esc(o.group.name)}</strong><span>${fmt(o.date)}</span></div><div class="obs-item-text">${esc(o.content)}</div><div class="obs-item-bottom"><span class="progress-mini">إنجاز الأهداف: ${o.progress}%</span><span class="progress-chip">${o.progress >= 90 ? 'مكتمل تقريباً' : o.progress >= 75 ? 'جيد' : 'يحتاج متابعة'}</span><button class="text-btn" onclick="editObservation('${esc(o.id)}')">تعديل</button>${pdfActions('/teachers/me/observations/' + encodeURIComponent(o.id) + '/pdf', 'observation')}</div></div>`).join('');
+      if (!rows.length) { list.innerHTML = '<div class="empty-state"><i class="fa-regular fa-clipboard"></i>No observations yet.</div>'; return; }
+      list.innerHTML = rows.map(o => `<div class="observation-item"><div class="obs-item-head"><strong>${esc(o.group.name)}</strong><span>${fmt(o.date)}</span></div><div class="obs-item-text">${esc(o.content)}</div><div class="obs-item-bottom"><span class="progress-mini">Objectives achieved: ${o.progress}%</span><span class="progress-chip">${o.progress >= 90 ? 'Almost complete' : o.progress >= 75 ? 'Good' : 'Needs follow-up'}</span><button class="text-btn" onclick="editObservation('${esc(o.id)}')">Edit</button>${pdfActions('/teachers/me/observations/' + encodeURIComponent(o.id) + '/pdf', 'observation')}</div></div>`).join('');
     }
 
     /* ---------------- schedule ---------------- */
@@ -544,7 +550,7 @@
       $('weekGrid').innerHTML = weekOrder().map((dow, i) => {
         const items = state.schedule.filter(s => s.dayOfWeek === dow);
         const date = addDays(start, i).slice(8);
-        return `<div class="day-column"><div class="day-head"><span>${DAY_NAMES[dow]}</span><strong>${esc(date)}</strong></div>${items.length ? items.map(s => `<div class="schedule-item ${toneByGroup.get(s.group.id)}"><strong>${esc(s.group.name)}</strong><span>${esc(s.startTime)} — ${esc(s.endTime)}</span></div>`).join('') : '<div class="empty-state" style="padding:35px 5px"><i class="fa-regular fa-calendar-xmark"></i>لا توجد حصة</div>'}</div>`;
+        return `<div class="day-column"><div class="day-head"><span>${DAY_NAMES[dow]}</span><strong>${esc(date)}</strong></div>${items.length ? items.map(s => `<div class="schedule-item ${toneByGroup.get(s.group.id)}"><strong>${esc(s.group.name)}</strong><span>${esc(s.startTime)} — ${esc(s.endTime)}</span></div>`).join('') : '<div class="empty-state" style="padding:35px 5px"><i class="fa-regular fa-calendar-xmark"></i>No session</div>'}</div>`;
       }).join('');
     }
 
@@ -560,12 +566,12 @@
         const res = await api('/observations?' + params.toString());
         state.managerObservations = res.data;
         paintManagerObservations();
-      } catch (e) { if (e.status !== 401) toast(errorText(e, 'تعذر تحميل ملاحظات الأساتذة.')); }
+      } catch (e) { if (e.status !== 401) toast(errorText(e, 'Could not load teacher observations.')); }
     }
     function paintManagerObservations(){
       const rows = state.managerObservations, table = $('managerObservationTable');
-      if (!rows.length) { table.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fa-regular fa-clipboard"></i>لا توجد ملاحظات مطابقة.</div></td></tr>'; return; }
-      table.innerHTML = rows.map(o => `<tr><td><strong>${esc(fullName(o.teacher))}</strong></td><td>${esc(o.group.name)}</td><td>${fmt(o.date)}</td><td><span class="progress-chip">${o.progress}%</span></td><td>${fmt(o.updatedAt)}</td><td><button class="text-btn" onclick="toggleManagerDetail('${esc(o.id)}')">عرض</button></td></tr><tr id="detail-${esc(o.id)}" style="display:none"><td colspan="6"><div class="obs-item-text"><strong>الأهداف:</strong> ${esc(o.goals)}</div><div class="obs-item-text"><strong>المحتوى:</strong> ${esc(o.content)}</div><div class="obs-item-text"><strong>مشاكل أو ملاحظات:</strong> ${esc(o.problems || '—')}</div><div class="pdf-bar">${pdfActions('/observations/export/pdf?ids=' + encodeURIComponent(o.id), 'observation')}<span class="pdf-sep">${tr('سجل تقدم المجموعة','Group progress record')}:</span>${pdfActions('/observations/groups/' + encodeURIComponent(o.group.id) + '/progress/pdf', 'group-progress')}</div></td></tr>`).join('');
+      if (!rows.length) { table.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fa-regular fa-clipboard"></i>No matching observations.</div></td></tr>'; return; }
+      table.innerHTML = rows.map(o => `<tr><td><strong>${esc(fullName(o.teacher))}</strong></td><td>${esc(o.group.name)}</td><td>${fmt(o.date)}</td><td><span class="progress-chip">${o.progress}%</span></td><td>${fmt(o.updatedAt)}</td><td><button class="text-btn" onclick="toggleManagerDetail('${esc(o.id)}')">Showing </button></td></tr><tr id="detail-${esc(o.id)}" style="display:none"><td colspan="6"><div class="obs-item-text"><strong>Goals:</strong> ${esc(o.goals)}</div><div class="obs-item-text"><strong>Content:</strong> ${esc(o.content)}</div><div class="obs-item-text"><strong>Problems / remarks:</strong> ${esc(o.problems || '—')}</div><div class="pdf-bar">${pdfActions('/observations/export/pdf?ids=' + encodeURIComponent(o.id), 'observation')}<span class="pdf-sep">${'Group progress record'}:</span>${pdfActions('/observations/groups/' + encodeURIComponent(o.group.id) + '/progress/pdf', 'group-progress')}</div></td></tr>`).join('');
     }
     function toggleManagerDetail(id){ const row = $('detail-' + id); if (row) row.style.display = row.style.display === 'none' ? '' : 'none'; }
     async function loadManager(){
@@ -584,21 +590,21 @@
        server allows, the follow-up view (/weekly-reports). No teacher id is ever sent: the
        server takes the teacher from the session and checks every group and report against it.
        tr() gives this section both languages; it is re-rendered when the language changes. */
-    function tr(ar, en){ return currentLang === 'ar' ? ar : (en || ar); }
+    function tr(ar, en){ return ((en || ar)); }
     const WEEKLY_STATUS = {
-      DRAFT: ['مسودة', 'Draft', ''], SUBMITTED: ['مُرسَل', 'Submitted', 'ok'], RESUBMITTED: ['أُعيد إرساله', 'Resubmitted', 'ok'],
-      RETURNED: ['أُعيد للتصحيح', 'Returned for correction', 'warn'], REVIEWED: ['تمت مراجعته', 'Reviewed', 'ok']
+      DRAFT: ['Draft', 'Draft', ''], SUBMITTED: ['Submitted', 'Submitted', 'ok'], RESUBMITTED: ['Resubmitted', 'Resubmitted', 'ok'],
+      RETURNED: ['Returned', 'Returned for correction', 'warn'], REVIEWED: ['Reviewed', 'Reviewed', 'ok']
     };
-    const SPECIALIZATIONS = { CODING:['البرمجة','Coding'], ROBOTICS:['الروبوتيك','Robotics'], LANGUAGES:['اللغات','Languages'] };
+    const SPECIALIZATIONS = { CODING:['Coding','Coding'], ROBOTICS:['Robotics','Robotics'], LANGUAGES:['Languages','Languages'] };
     const WEEKLY_FIELDS = ['wkPrevDate','wkPrevContent','wkPrevGoals','wkPrevProgress','wkPrevProblems','wkPrevNotes','wkNextDate','wkNextContent','wkNextGoals','wkNextMaterials'];
     function weeklyStatusChip(r){
-      if (!r) return `<span class="report-chip missing">${tr('لم يُكتب بعد','Not started')}</span>`;
+      if (!r) return `<span class="report-chip missing">${'Not started'}</span>`;
       const s = WEEKLY_STATUS[r.status] || [r.status, r.status, ''];
-      return `<span class="report-chip ${s[2]}">${esc(tr(s[0], s[1]))}</span>${r.isLate ? ` <span class="report-chip late">${tr('متأخر','Late')}</span>` : ''}`;
+      return `<span class="report-chip ${s[2]}">${esc(tr(s[0], s[1]))}</span>${r.isLate ? ` <span class="report-chip late">${'Late'}</span>` : ''}`;
     }
-    function specializationText(s){ const l = SPECIALIZATIONS[s]; return l ? tr(l[0], l[1]) : tr('بدون تخصص','No specialization'); }
+    function specializationText(s){ const l = SPECIALIZATIONS[s]; return l ? tr(l[0], l[1]) : 'No specialization'; }
     /* A course can carry several specializations; none is shown as "no specialization". */
-    function specializationsText(list){ return list && list.length ? list.map(specializationText).join(tr('، ', ', ')) : tr('بدون تخصص','No specialization'); }
+    function specializationsText(list){ return list && list.length ? list.map(specializationText).join(', ') : 'No specialization'; }
 
     /* ---------------- PDF download & print ----------------
        Every PDF is made by the server (A4, Arabic-capable font) for a record this account may
@@ -618,7 +624,7 @@
     async function runPdf(button, work){
       if (button) { if (button.disabled) return; button.disabled = true; }
       try { await work(await fetchPdf(button.dataset.pdf)); }
-      catch (e) { if (e.status !== 401) toast(e.status === 404 || e.status === 403 ? tr('هذا السجل غير متاح لحسابك.','This record is not available to your account.') : errorText(e, tr('تعذر إنشاء ملف PDF.','Could not create the PDF.'))); }
+      catch (e) { if (e.status !== 401) toast(e.status === 404 || e.status === 403 ? 'This record is not available to your account.' : errorText(e, 'Could not create the PDF.')); }
       finally { if (button) button.disabled = false; }
     }
     function downloadPdf(button){
@@ -641,9 +647,9 @@
     }
     /* The two labelled actions for one record. `path` is always built from an id the server gave us. */
     function pdfActions(path, kind){
-      return `<span class="pdf-actions" data-pdf-kind="${esc(kind || '')}"><button type="button" class="text-btn pdf-download" data-pdf="${esc(path)}" onclick="downloadPdf(this)"><i class="fa-solid fa-file-pdf"></i> ${tr('تحميل PDF','Download PDF')}</button><button type="button" class="text-btn pdf-print" data-pdf="${esc(path)}" onclick="printPdf(this)"><i class="fa-solid fa-print"></i> ${tr('طباعة','Print')}</button></span>`;
+      return `<span class="pdf-actions" data-pdf-kind="${esc(kind || '')}"><button type="button" class="text-btn pdf-download" data-pdf="${esc(path)}" onclick="downloadPdf(this)"><i class="fa-solid fa-file-pdf"></i> ${'Download PDF'}</button><button type="button" class="text-btn pdf-print" data-pdf="${esc(path)}" onclick="printPdf(this)"><i class="fa-solid fa-print"></i> ${'Print'}</button></span>`;
     }
-    function fmtInstant(iso){ if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString(currentLang === 'ar' ? 'ar-DZ' : 'en-GB', { dateStyle:'medium', timeStyle:'short' }); }
+    function fmtInstant(iso){ if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('en-GB', { timeZone: 'Europe/Warsaw', dateStyle:'medium', timeStyle:'short', hourCycle:'h23' }); }
     function weeklyEditable(r){ return !r || r.status === 'DRAFT' || r.status === 'RETURNED'; }
 
     async function loadWeekly(){
@@ -651,7 +657,7 @@
       state.weekly.current = current; state.weekly.history = history.data;
       renderWeekly();
     }
-    function reloadWeekly(){ return loadWeekly().catch(e => { if (e.status !== 401) toast(errorText(e, tr('تعذر تحميل التقارير الأسبوعية.','Could not load the weekly reports.'))); }); }
+    function reloadWeekly(){ return loadWeekly().catch(e => { if (e.status !== 401) toast(errorText(e, 'Could not load the weekly reports.')); }); }
 
     function weeklyDeadlineText(week){ return `${fmt(week.deadlineDate)} ${week.deadlineTime} (${week.timezone})`; }
     function renderWeeklyBanner(){
@@ -660,26 +666,26 @@
       box.style.display = '';
       const tone = c.needsCorrection ? 'warn' : c.missing ? (c.week.isPastDeadline ? 'late' : 'warn') : 'ok';
       box.className = 'weekly-banner ' + tone;
-      const text = c.needsCorrection ? tr(`لديك ${c.needsCorrection} تقرير أُعيد للتصحيح.`, `${c.needsCorrection} report(s) returned for correction.`)
-        : c.missing ? (c.week.isPastDeadline ? tr(`انقضى الأجل: ${c.missing} تقرير أسبوعي لم يُرسَل بعد.`, `Deadline passed: ${c.missing} weekly report(s) still not submitted.`) : tr(`بقي ${c.missing} تقرير أسبوعي للإرسال — آخر أجل ${weeklyDeadlineText(c.week)}.`, `${c.missing} weekly report(s) to submit — due by ${weeklyDeadlineText(c.week)}.`))
-        : tr('أرسلت كل تقاريرك الأسبوعية لهذا الأسبوع.', 'All your weekly reports for this week are submitted.');
-      box.innerHTML = `<div><strong><i class="fa-solid fa-file-pen"></i> ${tr('التقرير الأسبوعي','Weekly report')}</strong><span id="weeklyBannerText">${esc(text)}</span></div><button class="outline-btn" onclick="navigate('weekly-report')">${tr('فتح التقارير','Open reports')}</button>`;
+      const text = c.needsCorrection ? tr(`You have ${c.needsCorrection} report returned for correction.`, `${c.needsCorrection} report(s) returned for correction.`)
+        : c.missing ? (c.week.isPastDeadline ? tr(`Deadline passed: ${c.missing} weekly report not yet submitted.`, `Deadline passed: ${c.missing} weekly report(s) still not submitted.`) : tr(`Remaining: ${c.missing} weekly report to submit — Deadline ${weeklyDeadlineText(c.week)}.`, `${c.missing} weekly report(s) to submit — due by ${weeklyDeadlineText(c.week)}.`))
+        : 'All your weekly reports for this week are submitted.';
+      box.innerHTML = `<div><strong><i class="fa-solid fa-file-pen"></i> ${'Weekly report'}</strong><span id="weeklyBannerText">${esc(text)}</span></div><button class="outline-btn" onclick="navigate('weekly-report')">${'Open reports'}</button>`;
     }
     function renderWeekly(){
       renderWeeklyBanner();
       const c = state.weekly.current; if (!c || !$('weeklyItems')) return;
-      setText('navWeeklyText', tr('التقرير الأسبوعي','Weekly report'));
-      setText('weeklyIntroTitle', tr('التقرير الأسبوعي','Weekly report'));
-      setText('weeklyIntroText', tr('تقرير عن الحصة السابقة وخطة الحصة القادمة لكل مجموعة تدرّسها، يُرسَل قبل الأجل كل أسبوع.','A report on the previous session and the plan for the next one, for each group you teach — due before the deadline every week.'));
-      $('weeklyWeekInfo').innerHTML = `<span><i class="fa-regular fa-calendar"></i> ${tr('أسبوع','Week')} ${fmt(c.week.weekStart)} → ${fmt(c.week.weekEnd)}</span><span id="weeklyDeadline"><i class="fa-regular fa-clock"></i> ${tr('آخر أجل','Deadline')}: ${esc(weeklyDeadlineText(c.week))}${c.week.isPastDeadline ? ` <span class="report-chip late">${tr('انقضى','passed')}</span>` : ''}</span><span id="weeklyCounts">${tr('أُرسل','Submitted')} ${c.submitted} / ${c.expected}</span>`;
+      setText('navWeeklyText', 'Weekly report');
+      setText('weeklyIntroTitle', 'Weekly report');
+      setText('weeklyIntroText', 'A report on the previous session and the plan for the next one, for each group you teach — due before the deadline every week.');
+      $('weeklyWeekInfo').innerHTML = `<span><i class="fa-regular fa-calendar"></i> ${'Week'} ${fmt(c.week.weekStart)} → ${fmt(c.week.weekEnd)}</span><span id="weeklyDeadline"><i class="fa-regular fa-clock"></i> ${'Deadline'}: ${esc(weeklyDeadlineText(c.week))}${c.week.isPastDeadline ? ` <span class="report-chip late">${'passed'}</span>` : ''}</span><span id="weeklyCounts">${'Submitted'} ${c.submitted} / ${c.expected}</span>`;
       $('weeklyItems').innerHTML = c.items.length ? c.items.map(it => {
         const r = it.report, key = `'${esc(it.group.id)}','${esc(it.subject.id)}'`;
-        const action = !r ? tr('كتابة التقرير','Write report') : r.status === 'DRAFT' ? tr('متابعة المسودة','Continue draft') : r.status === 'RETURNED' ? tr('تصحيح وإعادة الإرسال','Correct & resubmit') : tr('عرض التقرير','View report');
+        const action = !r ? 'Write report' : r.status === 'DRAFT' ? 'Continue draft' : r.status === 'RETURNED' ? 'Correct & resubmit' : 'View report';
         return `<article class="weekly-item" data-weekly-group="${esc(it.group.id)}"><div><h4>${esc(it.group.name)}</h4><p>${esc(it.subject.name)} · ${esc(it.course.name)} · ${esc(specializationsText(it.specializations))}</p>${r && r.status === 'RETURNED' && r.reviewNote ? `<p class="weekly-note"><i class="fa-solid fa-comment"></i> ${esc(r.reviewNote)}</p>` : ''}</div><div class="weekly-item-side">${weeklyStatusChip(r)}<button class="${weeklyEditable(r) ? 'primary-btn' : 'outline-btn'} weekly-open" onclick="openWeeklyForm(${key})">${action}</button></div></article>`;
-      }).join('') : `<div class="empty-state"><i class="fa-regular fa-clipboard"></i>${tr('لا توجد مجموعات نشطة تستوجب تقريراً هذا الأسبوع.','No active group needs a report this week.')}</div>`;
-      $('weeklyHistory').innerHTML = state.weekly.history.length ? state.weekly.history.map(r => `<div class="observation-item"><div class="obs-item-head"><strong>${esc(r.group.name)} · ${esc(r.subject.name)}</strong><span>${tr('أسبوع','Week')} ${fmt(r.weekStart)}</span></div><div class="obs-item-bottom"><span>${weeklyStatusChip(r)}</span><span class="progress-mini">${r.submittedAt ? esc(fmtInstant(r.submittedAt)) : '—'}</span><button class="text-btn" onclick="openWeeklyById('${esc(r.id)}')">${tr('عرض','View')}</button>${pdfActions('/teachers/me/weekly-reports/' + encodeURIComponent(r.id) + '/pdf', 'weekly-report')}</div></div>`).join('') : `<div class="empty-state"><i class="fa-regular fa-clipboard"></i>${tr('لا توجد تقارير سابقة بعد.','No previous reports yet.')}</div>`;
+      }).join('') : `<div class="empty-state"><i class="fa-regular fa-clipboard"></i>${'No active group needs a report this week.'}</div>`;
+      $('weeklyHistory').innerHTML = state.weekly.history.length ? state.weekly.history.map(r => `<div class="observation-item"><div class="obs-item-head"><strong>${esc(r.group.name)} · ${esc(r.subject.name)}</strong><span>${'Week'} ${fmt(r.weekStart)}</span></div><div class="obs-item-bottom"><span>${weeklyStatusChip(r)}</span><span class="progress-mini">${r.submittedAt ? esc(fmtInstant(r.submittedAt)) : '—'}</span><button class="text-btn" onclick="openWeeklyById('${esc(r.id)}')">${'View'}</button>${pdfActions('/teachers/me/weekly-reports/' + encodeURIComponent(r.id) + '/pdf', 'weekly-report')}</div></div>`).join('') : `<div class="empty-state"><i class="fa-regular fa-clipboard"></i>${'No previous reports yet.'}</div>`;
       setText('weeklyHistoryCount', state.weekly.history.length);
-      setText('weeklyHistoryTitle', tr('تقاريري السابقة','My previous reports'));
+      setText('weeklyHistoryTitle', 'My previous reports');
       if (state.weekly.form) paintWeeklyForm();
     }
 
@@ -694,13 +700,13 @@
     async function openWeeklyForm(groupId, subjectId){
       const c = state.weekly.current; const item = c && c.items.find(i => i.group.id === groupId && i.subject.id === subjectId); if (!item) return;
       let report = item.report;
-      if (report) { try { report = await api('/teachers/me/weekly-reports/' + encodeURIComponent(report.id)); } catch (e) { if (e.status !== 401) toast(errorText(e, tr('تعذر فتح التقرير.','Could not open the report.'))); return; } }
+      if (report) { try { report = await api('/teachers/me/weekly-reports/' + encodeURIComponent(report.id)); } catch (e) { if (e.status !== 401) toast(errorText(e, 'Could not open the report.')); return; } }
       state.weekly.form = { group: item.group, subject: item.subject, report, lastSession: item.lastSession, nextSession: item.nextSession, weekStart: c.week.weekStart };
       fillWeeklyForm(); $('weeklyFormPanel').style.display = ''; $('weeklyFormPanel').scrollIntoView({ behavior:'smooth', block:'start' });
     }
     /* A report from the history — possibly of an earlier week. */
     async function openWeeklyById(id){
-      let report; try { report = await api('/teachers/me/weekly-reports/' + encodeURIComponent(id)); } catch (e) { if (e.status !== 401) toast(errorText(e, tr('تعذر فتح التقرير.','Could not open the report.'))); return; }
+      let report; try { report = await api('/teachers/me/weekly-reports/' + encodeURIComponent(id)); } catch (e) { if (e.status !== 401) toast(errorText(e, 'Could not open the report.')); return; }
       state.weekly.form = { group: report.group, subject: report.subject, report, lastSession: null, nextSession: null, weekStart: report.weekStart };
       fillWeeklyForm(); $('weeklyFormPanel').style.display = ''; $('weeklyFormPanel').scrollIntoView({ behavior:'smooth', block:'start' });
     }
@@ -720,24 +726,24 @@
       const f = state.weekly.form; if (!f) return; const r = f.report, editable = weeklyEditable(r);
       const L = (id, ar, en, required) => { const el = $(id); if (el) el.innerHTML = esc(tr(ar, en)) + (required ? ' <em>*</em>' : ''); };
       $('weeklyFormTitle').textContent = `${f.group.name} · ${f.subject.name}`;
-      $('weeklyFormMeta').innerHTML = `${tr('أسبوع','Week')} ${fmt(f.weekStart)} · ${weeklyStatusChip(r)}`;
-      L('wkPrevHeading', 'الحصة السابقة', 'Previous session'); L('wkNextHeading', 'الحصة القادمة', 'Upcoming session');
-      L('lblWkPrevDate', 'تاريخ الحصة', 'Session date', true); L('lblWkPrevContent', 'ما تم تدريسه فعلاً', 'What was actually taught', true);
-      L('lblWkPrevGoals', 'أهداف الحصة', 'Session goals', true); L('lblWkPrevProgress', 'نسبة التقدم المحقق', 'Progress achieved', true);
-      L('lblWkPrevProblems', 'مشاكل، ملاحظات أو صعوبات', 'Problems, remarks or difficulties'); L('lblWkPrevNotes', 'ملاحظات إضافية', 'Additional notes');
-      L('lblWkNextDate', 'التاريخ المبرمج', 'Planned date'); L('lblWkNextContent', 'ما تنوي تدريسه', 'What you intend to teach', true);
-      L('lblWkNextGoals', 'الأهداف المسطّرة', 'Planned objectives', true); L('lblWkNextMaterials', 'الوسائل وملاحظات التحضير', 'Materials / preparation notes');
+      $('weeklyFormMeta').innerHTML = `${'Week'} ${fmt(f.weekStart)} · ${weeklyStatusChip(r)}`;
+      L('wkPrevHeading', 'Previous session', 'Previous session'); L('wkNextHeading', 'Upcoming session', 'Upcoming session');
+      L('lblWkPrevDate', 'Session date', 'Session date', true); L('lblWkPrevContent', 'What was actually taught', 'What was actually taught', true);
+      L('lblWkPrevGoals', 'Session goals', 'Session goals', true); L('lblWkPrevProgress', 'Progress achieved', 'Progress achieved', true);
+      L('lblWkPrevProblems', 'Problems, remarks or difficulties', 'Problems, remarks or difficulties'); L('lblWkPrevNotes', 'Additional notes', 'Additional notes');
+      L('lblWkNextDate', 'Planned date', 'Planned date'); L('lblWkNextContent', 'What you plan to teach', 'What you intend to teach', true);
+      L('lblWkNextGoals', 'Planned objectives', 'Planned objectives', true); L('lblWkNextMaterials', 'Materials and preparation notes', 'Materials / preparation notes');
       $('weeklyFormPdf').innerHTML = r ? pdfActions('/teachers/me/weekly-reports/' + encodeURIComponent(r.id) + '/pdf', 'weekly-report') : '';
       const note = $('weeklyReturnNote');
       note.style.display = r && r.reviewNote ? '' : 'none';
-      note.innerHTML = r && r.reviewNote ? `<strong>${tr('ملاحظة المراجِع','Reviewer note')}:</strong> ${esc(r.reviewNote)}` : '';
+      note.innerHTML = r && r.reviewNote ? `<strong>${'Reviewer note'}:</strong> ${esc(r.reviewNote)}` : '';
       WEEKLY_FIELDS.forEach(id => { $(id).disabled = !editable; });
       $('weeklyFormActions').style.display = editable ? '' : 'none';
-      $('wkDraftBtn').innerHTML = `<i class="fa-regular fa-floppy-disk"></i> ${tr('حفظ كمسودة','Save draft')}`;
-      $('wkSubmitBtn').innerHTML = `<i class="fa-solid fa-paper-plane"></i> ${r && r.status === 'RETURNED' ? tr('إعادة إرسال التقرير','Resubmit report') : tr('إرسال التقرير','Submit report')}`;
-      $('wkCloseBtn').textContent = tr('إغلاق','Close');
-      const events = { SUBMITTED: tr('أُرسل','Submitted'), RESUBMITTED: tr('أُعيد إرساله','Resubmitted'), RETURNED: tr('أُعيد للتصحيح','Returned for correction'), REVIEWED: tr('تمت مراجعته','Reviewed') };
-      $('weeklyFormHistory').innerHTML = r && r.events && r.events.length ? `<strong>${tr('السجل','History')}</strong><ul>${r.events.map(e => `<li>${esc(events[e.type] || e.type)} — ${esc(fmtInstant(e.createdAt))}${e.actorName ? ' — ' + esc(e.actorName) : ''}${e.note ? `<small>${esc(e.note)}</small>` : ''}</li>`).join('')}</ul>` : '';
+      $('wkDraftBtn').innerHTML = `<i class="fa-regular fa-floppy-disk"></i> ${'Save draft'}`;
+      $('wkSubmitBtn').innerHTML = `<i class="fa-solid fa-paper-plane"></i> ${r && r.status === 'RETURNED' ? 'Resubmit report' : 'Submit report'}`;
+      $('wkCloseBtn').textContent = 'Close';
+      const events = { SUBMITTED: 'Submitted', RESUBMITTED: 'Resubmitted', RETURNED: 'Returned for correction', REVIEWED: 'Reviewed' };
+      $('weeklyFormHistory').innerHTML = r && r.events && r.events.length ? `<strong>${'History'}</strong><ul>${r.events.map(e => `<li>${esc(events[e.type] || e.type)} — ${esc(fmtInstant(e.createdAt))}${e.actorName ? ' — ' + esc(e.actorName) : ''}${e.note ? `<small>${esc(e.note)}</small>` : ''}</li>`).join('')}</ul>` : '';
     }
     function closeWeeklyForm(){ state.weekly.form = null; $('weeklyFormPanel').style.display = 'none'; }
     function weeklyFormBody(){
@@ -752,7 +758,7 @@
       const f = state.weekly.form; if (!f || !weeklyEditable(f.report)) return;
       clearWeeklyErrors();
       if (submit) {
-        const required = [['wkPrevDate', tr('أدخل تاريخ الحصة السابقة.','Enter the date of the previous session.')], ['wkPrevContent', tr('اكتب ما تم تدريسه.','Describe what was taught.')], ['wkPrevGoals', tr('اكتب أهداف الحصة.','Enter the session goals.')], ['wkNextContent', tr('اكتب ما تنوي تدريسه في الحصة القادمة.','Describe what you intend to teach next.')], ['wkNextGoals', tr('اكتب أهداف الحصة القادمة.','Enter the objectives of the next session.')]];
+        const required = [['wkPrevDate', 'Enter the date of the previous session.'], ['wkPrevContent', 'Describe what was taught.'], ['wkPrevGoals', 'Enter the session goals.'], ['wkNextContent', 'Describe what you intend to teach next.'], ['wkNextGoals', 'Enter the objectives of the next session.']];
         const missing = required.filter(([id]) => !$(id).value.trim());
         missing.forEach(([id, message]) => weeklyFieldError(id, message));
         if (missing.length) { $(missing[0][0]).focus(); return; }
@@ -760,7 +766,7 @@
       const buttons = [$('wkDraftBtn'), $('wkSubmitBtn')];
       if (buttons.some(b => b.disabled)) return;
       buttons.forEach(b => b.disabled = true);
-      $(submit ? 'wkSubmitBtn' : 'wkDraftBtn').innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${tr('جارٍ الحفظ...','Saving...')}`;
+      $(submit ? 'wkSubmitBtn' : 'wkDraftBtn').innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${'Saving...'}`;
       try {
         let report;
         if (!f.report) report = await api('/teachers/me/weekly-reports', { method:'POST', body: Object.assign({ groupId: f.group.id, subjectId: f.subject.id, weekStart: f.weekStart, submit: !!submit }, weeklyFormBody()) });
@@ -772,16 +778,16 @@
         if (submit) {
           closeWeeklyForm();
           $('weeklyConfirmation').style.display = '';
-          $('weeklyConfirmation').innerHTML = `<i class="fa-solid fa-circle-check"></i> ${esc(tr('تم إرسال تقرير', 'Report submitted for'))} <strong>${esc(report.group.name)}</strong>${report.isLate ? ' — ' + tr('سُجّل كتقرير متأخر.','recorded as late.') : '.'} ${tr('يمكن للإدارة والمسؤول البيداغوجي الاطلاع عليه الآن.','The administration and the pedagogy manager can now read it.')}`;
-          toast(tr('تم إرسال التقرير الأسبوعي.','Weekly report submitted.'));
-        } else { fillWeeklyForm(); toast(tr('تم حفظ المسودة.','Draft saved.')); }
+          $('weeklyConfirmation').innerHTML = `<i class="fa-solid fa-circle-check"></i> ${esc('Report submitted for')} <strong>${esc(report.group.name)}</strong>${report.isLate ? ' — ' + 'recorded as late.' : '.'} ${'The administration and the pedagogy manager can now read it.'}`;
+          toast('Weekly report submitted.');
+        } else { fillWeeklyForm(); toast('Draft saved.'); }
         await reloadWeekly();
       } catch (err) {
         if (err.status === 401) return;
-        const message = err.status === 409 ? tr('هذا التقرير أُرسل من قبل أو تغيّر — أعد تحميل الصفحة.','This report was already submitted or has changed — reload the page.')
-          : err.status === 403 ? tr('لا يمكنك كتابة تقرير لمجموعة لا تدرّسها.','You cannot write a report for a group you do not teach.')
-          : err.status === 400 ? tr('تحقق من الحقول ثم أعد المحاولة.','Check the fields and try again.') + (err.message ? ' — ' + err.message : '')
-          : errorText(err, tr('تعذر حفظ التقرير.','Could not save the report.'));
+        const message = err.status === 409 ? 'This report was already submitted or has changed — reload the page.'
+          : err.status === 403 ? 'You cannot write a report for a group you do not teach.'
+          : err.status === 400 ? 'Check the fields and try again.' + (err.message ? ' — ' + err.message : '')
+          : errorText(err, 'Could not save the report.');
         $('weeklyFormError').textContent = message;
       } finally { buttons.forEach(b => b.disabled = false); if (state.weekly.form) paintWeeklyForm(); }
     }
@@ -803,38 +809,38 @@
         ]);
         monitor.rows = list.data; monitor.missing = missing.data;
         paintMonitorReports();
-      } catch (e) { if (e.status !== 401) toast(errorText(e, tr('تعذر تحميل التقارير.','Could not load the reports.'))); }
+      } catch (e) { if (e.status !== 401) toast(errorText(e, 'Could not load the reports.')); }
     }
     function paintMonitorReports(){
       const s = monitor.summary; if (!s || !$('monitorTable')) return;
-      setText('navMonitorText', tr('التقارير الأسبوعية','Weekly reports'));
-      setText('monitorTitle', tr('متابعة التقارير الأسبوعية','Weekly reports follow-up'));
-      const scope = s.scope.specialization ? tr('تخصص: ','Specialization: ') + specializationText(s.scope.specialization) : tr('كل التخصصات ضمن نطاق صلاحيتك','Every specialization in your scope');
+      setText('navMonitorText', 'Weekly reports');
+      setText('monitorTitle', 'Weekly reports follow-up');
+      const scope = s.scope.specialization ? 'Specialization: ' + specializationText(s.scope.specialization) : 'Every specialization in your scope';
       setText('monitorScope', scope);
-      $('monitorWeek').innerHTML = `<button class="secondary-btn small" onclick="shiftMonitorWeek(-7)">${tr('الأسبوع السابق','Previous week')}</button><strong>${fmt(s.week.weekStart)} → ${fmt(s.week.weekEnd)}</strong><button class="secondary-btn small" onclick="shiftMonitorWeek(7)">${tr('الأسبوع الموالي','Next week')}</button><span>${tr('آخر أجل','Deadline')}: ${esc(weeklyDeadlineText(s.week))}</span>`;
-      $('monitorStats').innerHTML = [[s.expected, tr('المنتظرة','Expected')], [s.submitted, tr('المُرسَلة','Submitted')], [s.missing, tr('الناقصة','Missing')], [s.late, tr('المتأخرة','Late')], [s.awaitingReview, tr('تنتظر المراجعة','Awaiting review')]].map(x => `<article class="stat-card"><div><span>${x[1]}</span><strong>${x[0]}</strong></div></article>`).join('');
+      $('monitorWeek').innerHTML = `<button class="secondary-btn small" onclick="shiftMonitorWeek(-7)">${'Previous week'}</button><strong>${fmt(s.week.weekStart)} → ${fmt(s.week.weekEnd)}</strong><button class="secondary-btn small" onclick="shiftMonitorWeek(7)">${'Next week'}</button><span>${'Deadline'}: ${esc(weeklyDeadlineText(s.week))}</span>`;
+      $('monitorStats').innerHTML = [[s.expected, 'Expected'], [s.submitted, 'Submitted'], [s.missing, 'Missing'], [s.late, 'Late'], [s.awaitingReview, 'Awaiting review']].map(x => `<article class="stat-card"><div><span>${x[1]}</span><strong>${x[0]}</strong></div></article>`).join('');
       const keep = $('monitorStatus').value;
-      $('monitorStatus').innerHTML = `<option value="">${tr('كل الحالات','All statuses')}</option>` + ['SUBMITTED','RESUBMITTED','RETURNED','REVIEWED'].map(k => `<option value="${k}">${esc(tr(WEEKLY_STATUS[k][0], WEEKLY_STATUS[k][1]))}</option>`).join('');
+      $('monitorStatus').innerHTML = `<option value="">${'All statuses'}</option>` + ['SUBMITTED','RESUBMITTED','RETURNED','REVIEWED'].map(k => `<option value="${k}">${esc(tr(WEEKLY_STATUS[k][0], WEEKLY_STATUS[k][1]))}</option>`).join('');
       $('monitorStatus').value = keep;
-      $('monitorHead').innerHTML = [tr('الأستاذ','Teacher'), tr('المجموعة','Group'), tr('التخصص','Specialization'), tr('الحالة','Status'), tr('تاريخ الإرسال','Submitted'), ''].map(h => `<th>${h}</th>`).join('');
+      $('monitorHead').innerHTML = ['Teacher', 'Group', 'Specialization', 'Status', 'Submitted', ''].map(h => `<th>${h}</th>`).join('');
       const field = (label, value) => `<div class="obs-item-text"><strong>${label}:</strong> ${value == null || value === '' ? '—' : esc(value)}</div>`;
       $('monitorTable').innerHTML = monitor.rows.length ? monitor.rows.map(r => {
         const awaiting = r.status === 'SUBMITTED' || r.status === 'RESUBMITTED';
-        const review = canReviewReports() && awaiting ? `<div class="monitor-review"><textarea id="monitorNote-${esc(r.id)}" rows="2" maxlength="2000" placeholder="${tr('ملاحظة للأستاذ (إلزامية عند الإعادة للتصحيح)','Note for the teacher (required to return)')}"></textarea><div class="form-actions"><button class="secondary-btn" onclick="decideMonitorReport('${esc(r.id)}','return',this)">${tr('إعادة للتصحيح','Return for correction')}</button><button class="primary-btn" onclick="decideMonitorReport('${esc(r.id)}','review',this)">${tr('تمت المراجعة','Mark as reviewed')}</button></div></div>` : '';
-        return `<tr data-monitor-report="${esc(r.id)}"><td><strong>${esc(fullName(r.teacher))}</strong></td><td>${esc(r.group.name)} · ${esc(r.subject.name)}</td><td>${esc(specializationsText(r.specializations))}</td><td>${weeklyStatusChip(r)}</td><td>${esc(fmtInstant(r.submittedAt))}</td><td><button class="text-btn" onclick="toggleManagerDetail('wr-${esc(r.id)}')">${tr('عرض','View')}</button></td></tr><tr id="detail-wr-${esc(r.id)}" style="display:none"><td colspan="6"><div class="monitor-halves"><div><h4>${tr('الحصة السابقة','Previous session')}</h4>${field(tr('التاريخ','Date'), r.previousSessionDate && fmt(r.previousSessionDate))}${field(tr('ما تم تدريسه','What was taught'), r.previousContent)}${field(tr('الأهداف','Goals'), r.previousGoals)}${field(tr('التقدم','Progress'), r.previousProgress == null ? null : r.previousProgress + '%')}${field(tr('مشاكل أو ملاحظات','Problems / remarks'), r.previousProblems)}${field(tr('ملاحظات إضافية','Additional notes'), r.previousNotes)}</div><div><h4>${tr('الحصة القادمة','Upcoming session')}</h4>${field(tr('التاريخ المبرمج','Planned date'), r.nextSessionDate && fmt(r.nextSessionDate))}${field(tr('ما سيُدرَّس','Planned content'), r.nextContent)}${field(tr('الأهداف المسطّرة','Planned objectives'), r.nextGoals)}${field(tr('الوسائل والتحضير','Materials / preparation'), r.nextMaterials)}</div></div>${r.reviewNote ? field(tr('ملاحظة المراجِع','Reviewer note'), r.reviewNote) : ''}<div class="pdf-bar">${pdfActions('/weekly-reports/export/pdf?ids=' + encodeURIComponent(r.id), 'weekly-report')}</div>${review}</td></tr>`;
-      }).join('') : `<tr><td colspan="6"><div class="empty-state"><i class="fa-regular fa-clipboard"></i>${tr('لا توجد تقارير مُرسَلة لهذا الأسبوع ضمن نطاقك.','No submitted report this week in your scope.')}</div></td></tr>`;
-      setText('monitorMissingTitle', tr('تقارير لم تُرسَل بعد','Reports not submitted yet'));
-      $('monitorMissing').innerHTML = monitor.missing.length ? monitor.missing.map(m => `<div class="observation-item" data-monitor-missing="${esc(m.group.id)}"><div class="obs-item-head"><strong>${esc(fullName(m.teacher))}</strong><span>${esc(m.group.name)} · ${esc(m.subject.name)}</span></div><div class="obs-item-bottom"><span>${esc(specializationsText(m.specializations))}</span>${m.hasDraft ? `<span class="report-chip">${tr('مسودة غير مُرسَلة','Unsent draft')}</span>` : ''}</div></div>`).join('') : `<div class="empty-state"><i class="fa-regular fa-circle-check"></i>${tr('كل التقارير المنتظرة أُرسلت.','Every expected report has been submitted.')}</div>`;
+        const review = canReviewReports() && awaiting ? `<div class="monitor-review"><textarea id="monitorNote-${esc(r.id)}" rows="2" maxlength="2000" placeholder="${'Note for the teacher (required to return)'}"></textarea><div class="form-actions"><button class="secondary-btn" onclick="decideMonitorReport('${esc(r.id)}','return',this)">${'Return for correction'}</button><button class="primary-btn" onclick="decideMonitorReport('${esc(r.id)}','review',this)">${'Mark as reviewed'}</button></div></div>` : '';
+        return `<tr data-monitor-report="${esc(r.id)}"><td><strong>${esc(fullName(r.teacher))}</strong></td><td>${esc(r.group.name)} · ${esc(r.subject.name)}</td><td>${esc(specializationsText(r.specializations))}</td><td>${weeklyStatusChip(r)}</td><td>${esc(fmtInstant(r.submittedAt))}</td><td><button class="text-btn" onclick="toggleManagerDetail('wr-${esc(r.id)}')">${'View'}</button></td></tr><tr id="detail-wr-${esc(r.id)}" style="display:none"><td colspan="6"><div class="monitor-halves"><div><h4>${'Previous session'}</h4>${field('Date', r.previousSessionDate && fmt(r.previousSessionDate))}${field('What was taught', r.previousContent)}${field('Goals', r.previousGoals)}${field('Progress', r.previousProgress == null ? null : r.previousProgress + '%')}${field('Problems / remarks', r.previousProblems)}${field('Additional notes', r.previousNotes)}</div><div><h4>${'Upcoming session'}</h4>${field('Planned date', r.nextSessionDate && fmt(r.nextSessionDate))}${field('Planned content', r.nextContent)}${field('Planned objectives', r.nextGoals)}${field('Materials / preparation', r.nextMaterials)}</div></div>${r.reviewNote ? field('Reviewer note', r.reviewNote) : ''}<div class="pdf-bar">${pdfActions('/weekly-reports/export/pdf?ids=' + encodeURIComponent(r.id), 'weekly-report')}</div>${review}</td></tr>`;
+      }).join('') : `<tr><td colspan="6"><div class="empty-state"><i class="fa-regular fa-clipboard"></i>${'No submitted report this week in your scope.'}</div></td></tr>`;
+      setText('monitorMissingTitle', 'Reports not submitted yet');
+      $('monitorMissing').innerHTML = monitor.missing.length ? monitor.missing.map(m => `<div class="observation-item" data-monitor-missing="${esc(m.group.id)}"><div class="obs-item-head"><strong>${esc(fullName(m.teacher))}</strong><span>${esc(m.group.name)} · ${esc(m.subject.name)}</span></div><div class="obs-item-bottom"><span>${esc(specializationsText(m.specializations))}</span>${m.hasDraft ? `<span class="report-chip">${'Unsent draft'}</span>` : ''}</div></div>`).join('') : `<div class="empty-state"><i class="fa-regular fa-circle-check"></i>${'Every expected report has been submitted.'}</div>`;
     }
     async function decideMonitorReport(id, decision, button){
       const note = ($('monitorNote-' + id).value || '').trim();
-      if (decision === 'return' && !note) { toast(tr('اكتب ما يجب تصحيحه قبل إعادة التقرير.','Say what must be corrected before returning the report.')); $('monitorNote-' + id).focus(); return; }
+      if (decision === 'return' && !note) { toast('Say what must be corrected before returning the report.'); $('monitorNote-' + id).focus(); return; }
       button.disabled = true;
       try {
         await api('/weekly-reports/' + encodeURIComponent(id) + (decision === 'return' ? '/return' : '/review'), { method:'POST', body: note ? { note } : {} });
-        toast(decision === 'return' ? tr('أُعيد التقرير للأستاذ للتصحيح.','Report returned to the teacher.') : tr('سُجّلت مراجعة التقرير.','Report marked as reviewed.'));
+        toast(decision === 'return' ? 'Report returned to the teacher.' : 'Report marked as reviewed.');
         await loadMonitorReports();
-      } catch (e) { button.disabled = false; if (e.status !== 401) toast(e.status === 409 ? tr('تغيّرت حالة هذا التقرير — أُعيد التحميل.','This report has changed — reloading.') : errorText(e, tr('تعذر حفظ المراجعة.','Could not save the review.'))); if (e.status === 409) loadMonitorReports(); }
+      } catch (e) { button.disabled = false; if (e.status !== 401) toast(e.status === 409 ? 'This report has changed — reloading.' : errorText(e, 'Could not save the review.')); if (e.status === 409) loadMonitorReports(); }
     }
 
     /* ---------------- settings ---------------- */
@@ -842,8 +848,8 @@
     async function changePassword(e){
       e.preventDefault();
       const currentPassword = $('pwdCurrent').value, newPassword = $('pwdNew').value, confirm = $('pwdConfirm').value;
-      if (newPassword.length < 8) { toast('كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل.'); return; }
-      if (newPassword !== confirm) { toast('كلمتا المرور الجديدتان غير متطابقتين.'); return; }
+      if (newPassword.length < 8) { toast('The new password must be at least 8 characters.'); return; }
+      if (newPassword !== confirm) { toast('New passwords do not match.'); return; }
       const button = e.target.querySelector('button[type="submit"]');
       button.disabled = true;
       try {
@@ -852,13 +858,13 @@
         e.target.reset();
         /* The server signs this account out everywhere, including this session. */
         Auth.clear();
-        toast('تم تغيير كلمة المرور. يرجى تسجيل الدخول من جديد.');
+        toast('Password changed. Please sign in again.');
         setTimeout(() => { window.location.href = LOGIN_PAGE; }, 1200);
       } catch (err) {
         button.disabled = false;
-        if (err.status === 401) toast('كلمة المرور الحالية غير صحيحة.');
-        else if (err.status === 400) toast('كلمة المرور الجديدة غير صالحة.');
-        else toast(errorText(err, 'تعذر تغيير كلمة المرور.'));
+        if (err.status === 401) toast('Current password is incorrect.');
+        else if (err.status === 400) toast('New password is invalid.');
+        else toast(errorText(err, 'Could not change password.'));
       }
     }
     async function logout(){
@@ -872,7 +878,6 @@
     function toggleSidebar(){ $('teacherSidebar').classList.toggle('open'); $('sidebarBackdrop').classList.toggle('active', $('teacherSidebar').classList.contains('open')); }
     function closeSidebar(){ $('teacherSidebar').classList.remove('open'); $('sidebarBackdrop').classList.remove('active'); }
     function toggleTheme(){ document.body.classList.toggle('dark-mode'); localStorage.setItem('daradjat_teacher_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light'); $('themeToggle').innerHTML = document.body.classList.contains('dark-mode') ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>'; }
-    function toggleLanguage(){ currentLang = currentLang === 'ar' ? 'en' : 'ar'; document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr'; document.documentElement.lang = currentLang; renderWeekly(); paintMonitorReports(); renderGroups(); renderObservations(); if (state.managerObservations.length) paintManagerObservations(); toast(currentLang === 'ar' ? 'تم التبديل إلى العربية.' : 'Language switched to English.'); }
 
     /* ---------------- boot ---------------- */
     async function init(){
@@ -887,8 +892,8 @@
         if (e.status === 401) return;
         /* A SUPER_ADMIN has no teacher record: the page opens on monitoring only. */
         if (e.status === 404 && sessionUser.role === 'SUPER_ADMIN') state.teacher = null;
-        else if (e.status === 403 && sessionUser.role !== 'SUPER_ADMIN') { toast('هذا الحساب ليس حساب أستاذ نشط.'); setTimeout(() => { Auth.clear(); window.location.replace(LOGIN_PAGE); }, 1500); return; }
-        else { applyIdentity(); toast(errorText(e, 'تعذر تحميل بيانات الأستاذ.')); return; }
+        else if (e.status === 403 && sessionUser.role !== 'SUPER_ADMIN') { toast('This is not an active teacher account.'); setTimeout(() => { Auth.clear(); window.location.replace(LOGIN_PAGE); }, 1500); return; }
+        else { applyIdentity(); toast(errorText(e, 'Could not load teacher information.')); return; }
       }
 
       applyIdentity();
@@ -902,7 +907,7 @@
           if (!state.editingId) $('obsDate').value = today();
           /* The reminder email links to …/teacher.html#weekly-report. */
           if (location.hash === '#weekly-report') navigate('weekly-report');
-        } catch (e) { if (e.status !== 401) toast(errorText(e, 'تعذر تحميل بعض البيانات.')); }
+        } catch (e) { if (e.status !== 401) toast(errorText(e, 'Could not load some data.')); }
       } else {
         navigate('all-observations');
       }
@@ -911,5 +916,6 @@
     window.addEventListener('DOMContentLoaded', () => $('weeklyForm').addEventListener('input', e => { if (e.target.id && e.target.classList.contains('invalid')) weeklyFieldError(e.target.id, ''); }));
     window.addEventListener('DOMContentLoaded', init);
   </script>
+
 </body>
 </html>

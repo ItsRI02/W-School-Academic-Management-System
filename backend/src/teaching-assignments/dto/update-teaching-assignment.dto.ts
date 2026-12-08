@@ -18,6 +18,6 @@ export class UpdateTeachingAssignmentDto {
   @IsString()
   subjectId?: string;
 
-  // لا groupId هنا عن قصد — المجموعة ثابتة بعد الإنشاء (نفس مبدأ Schedule
-  // مع teachingAssignmentId: يُحذف ويُعاد إنشاؤه بدل تغيير المرساة).
+  // Intentionally no groupId: the group is fixed after creation (same principle as Schedule
+  // with teachingAssignmentId: delete and recreate rather than change the anchor).
 }

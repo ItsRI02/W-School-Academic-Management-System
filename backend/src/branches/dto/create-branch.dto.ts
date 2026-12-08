@@ -5,7 +5,7 @@ export class CreateBranchDto {
   @ApiProperty({
     description: 'Unique branch display name.',
     maxLength: 100,
-    example: 'Algiers Branch',
+    example: 'Warsaw Branch',
   })
   @IsString()
   @MaxLength(100)
@@ -14,7 +14,7 @@ export class CreateBranchDto {
   @ApiProperty({
     description: 'Physical address of the branch.',
     maxLength: 255,
-    example: 'Algiers, Algeria',
+    example: 'Warsaw, Poland',
   })
   @IsString()
   @MaxLength(255)

@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsString, MaxLength, MinLength } from 'class-validator';
 
-// لا حقل role هنا عن قصد — هذا المسار يُنشئ حسابات ADMIN فقط. إنشاء
-// SUPER_ADMIN آخر ليس مطلوباً من أي تدفّق عمل حالي، فلا داعي لدعمه.
+// Intentionally no role field: this route creates ADMIN accounts only. Creating
+// another SUPER_ADMIN is not required by any current workflow.
 export class CreateAdminUserDto {
   @ApiProperty({ description: "Admin's first name.", maxLength: 100 })
   @IsString()

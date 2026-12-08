@@ -1,0 +1,28 @@
+name: W School CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: postgresql://unused:unused@localhost:5432/unused
+      ACADEMY_TIMEZONE: Europe/Warsaw
+      REQUIRE_PDF_TEXT_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm ci
+      - run: npx prisma validate
+      - run: npm run build
+      - run: npm run test:unit -- --runInBand

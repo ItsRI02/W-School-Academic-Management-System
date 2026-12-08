@@ -4,19 +4,25 @@ import { UserRole } from '../../../generated/prisma/client';
 import { BranchSummaryResponseDto } from './branch-summary-response.dto';
 
 export class PublicUserResponseDto {
+  @ApiPropertyOptional({
+    description:
+      'Temporary credentials require a password change before academic access.',
+  })
+  mustChangePassword?: boolean;
+
   @ApiProperty({ description: 'User unique identifier.', format: 'uuid' })
   id!: string;
 
   @ApiProperty({ description: "User's first name.", example: 'Admin' })
   firstName!: string;
 
-  @ApiProperty({ description: "User's last name.", example: 'Chlef' })
+  @ApiProperty({ description: "User's last name.", example: 'Kowalski' })
   lastName!: string;
 
   @ApiProperty({
     description: "User's email address, used as the login identifier.",
     format: 'email',
-    example: 'admin.chlef@daradjat.academy',
+    example: 'admin@example.com',
   })
   email!: string;
 

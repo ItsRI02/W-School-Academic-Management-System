@@ -32,12 +32,14 @@ const student = {
 describe('AttendanceService', () => {
   let service: AttendanceService;
   let prisma: any;
+  const previousZone = process.env.ACADEMY_TIMEZONE;
 
   beforeEach(async () => {
-    // 09:15 UTC — inside the "Talented Students" morning session (09:00-10:30)
+    process.env.ACADEMY_TIMEZONE = 'Europe/Warsaw';
+    // 09:15 Warsaw time (07:15 UTC) — inside the "Talented Students" morning session (09:00-10:30)
     // and before the "English" evening session (17:00-19:00) in the
     // multi-group scenarios below.
-    jest.useFakeTimers().setSystemTime(new Date('2026-08-27T09:15:00.000Z'));
+    jest.useFakeTimers().setSystemTime(new Date('2026-08-27T07:15:00.000Z'));
 
     prisma = {
       student: { findFirst: jest.fn() },
@@ -70,6 +72,8 @@ describe('AttendanceService', () => {
 
   afterEach(() => {
     jest.useRealTimers();
+    if (previousZone === undefined) delete process.env.ACADEMY_TIMEZONE;
+    else process.env.ACADEMY_TIMEZONE = previousZone;
   });
 
   describe('checkIn', () => {
@@ -82,7 +86,10 @@ describe('AttendanceService', () => {
     });
 
     it('rejects an ADMIN checking in a student from another branch', async () => {
-      prisma.student.findFirst.mockResolvedValue({ ...student, branchId: 'b2' });
+      prisma.student.findFirst.mockResolvedValue({
+        ...student,
+        branchId: 'b2',
+      });
 
       await expect(
         service.checkIn({ studentCode: student.studentCode }, admin('b1')),
@@ -158,7 +165,7 @@ describe('AttendanceService', () => {
     });
 
     it('a later scan during the second group session marks only that session, leaving the first untouched', async () => {
-      jest.setSystemTime(new Date('2026-08-27T17:30:00.000Z'));
+      jest.setSystemTime(new Date('2026-08-27T15:30:00.000Z'));
 
       prisma.student.findFirst.mockResolvedValue(student);
       prisma.enrollment.findMany.mockResolvedValue([
@@ -215,7 +222,7 @@ describe('AttendanceService', () => {
     it('session today but not yet started: pre-session check-in is allowed, PRESENT is created immediately', async () => {
       // 06:30 — well before the 09:00 Talented Students session opens. The
       // new attendance policy allows check-in before the session starts.
-      jest.setSystemTime(new Date('2026-08-27T06:30:00.000Z'));
+      jest.setSystemTime(new Date('2026-08-27T04:30:00.000Z'));
 
       prisma.student.findFirst.mockResolvedValue(student);
       prisma.enrollment.findMany.mockResolvedValue([
@@ -271,7 +278,7 @@ describe('AttendanceService', () => {
 
     it('a student with two sessions today, scanning before either starts, is checked into the soonest one only', async () => {
       // 06:30 — before both Talented Students (07:02) and English (17:00).
-      jest.setSystemTime(new Date('2026-08-27T06:30:00.000Z'));
+      jest.setSystemTime(new Date('2026-08-27T04:30:00.000Z'));
 
       prisma.student.findFirst.mockResolvedValue(student);
       prisma.enrollment.findMany.mockResolvedValue([
@@ -328,7 +335,7 @@ describe('AttendanceService', () => {
       // 12:00 — Talented Students (09:00-10:30) already ended, English
       // (17:00-19:00) has not started yet. The ended session must not block
       // pre-session check-in for the still-eligible one.
-      jest.setSystemTime(new Date('2026-08-27T12:00:00.000Z'));
+      jest.setSystemTime(new Date('2026-08-27T10:00:00.000Z'));
 
       prisma.student.findFirst.mockResolvedValue(student);
       prisma.enrollment.findMany.mockResolvedValue([
@@ -385,7 +392,7 @@ describe('AttendanceService', () => {
     it('the only session today has already ended, and the student was never checked in: SESSION_ENDED, no attendance created', async () => {
       // 09:30 — the 07:02-09:02 session ended half an hour ago, and there is
       // no other session today.
-      jest.setSystemTime(new Date('2026-08-27T09:30:00.000Z'));
+      jest.setSystemTime(new Date('2026-08-27T07:30:00.000Z'));
 
       prisma.student.findFirst.mockResolvedValue(student);
       prisma.enrollment.findMany.mockResolvedValue([
@@ -428,7 +435,7 @@ describe('AttendanceService', () => {
       // (manually, or by an earlier scan) while it was still open. A scan
       // now must recognize that existing record instead of implying nothing
       // was ever recorded for them today.
-      jest.setSystemTime(new Date('2026-08-27T09:30:00.000Z'));
+      jest.setSystemTime(new Date('2026-08-27T07:30:00.000Z'));
 
       prisma.student.findFirst.mockResolvedValue(student);
       prisma.enrollment.findMany.mockResolvedValue([
@@ -527,7 +534,7 @@ describe('AttendanceService', () => {
       // student PRESENT earlier; the student's own scan before start must
       // recognize the existing record instead of being told there's no
       // active session.
-      jest.setSystemTime(new Date('2026-08-27T06:30:00.000Z'));
+      jest.setSystemTime(new Date('2026-08-27T04:30:00.000Z'));
 
       prisma.student.findFirst.mockResolvedValue(student);
       prisma.enrollment.findMany.mockResolvedValue([
@@ -574,7 +581,10 @@ describe('AttendanceService', () => {
           where: expect.objectContaining({
             status: 'SCHEDULED',
             isDeleted: false,
-            group: expect.objectContaining({ isDeleted: false, branchId: 'b1' }),
+            group: expect.objectContaining({
+              isDeleted: false,
+              branchId: 'b1',
+            }),
           }),
         }),
       );
@@ -697,7 +707,12 @@ describe('AttendanceService', () => {
     it('ADMIN with no branch assigned sees nothing, without querying', async () => {
       const result = await service.getTodayGroups(
         {},
-        { userId: 'u2', email: 'x@x.com', role: UserRole.ADMIN, branchId: null },
+        {
+          userId: 'u2',
+          email: 'x@x.com',
+          role: UserRole.ADMIN,
+          branchId: null,
+        },
       );
 
       expect(result).toEqual([]);
@@ -722,7 +737,11 @@ describe('AttendanceService', () => {
         startTime: '09:00',
         endTime: '10:30',
         date: new Date('2026-08-27'),
-        group: { branchId: 'b1', name: 'G1', courseTerm: { course: { name: 'Math' } } },
+        group: {
+          branchId: 'b1',
+          name: 'G1',
+          courseTerm: { course: { name: 'Math' } },
+        },
         room: { name: 'Room 1' },
         teachingAssignment: { teacher: { firstName: 'Sara', lastName: 'K' } },
       });
@@ -730,12 +749,22 @@ describe('AttendanceService', () => {
         {
           id: 'enr1',
           studentId: 's1',
-          student: { id: 's1', studentCode: 'STU1', firstName: 'Ahmed', lastName: 'A' },
+          student: {
+            id: 's1',
+            studentCode: 'STU1',
+            firstName: 'Ahmed',
+            lastName: 'A',
+          },
         },
         {
           id: 'enr2',
           studentId: 's2',
-          student: { id: 's2', studentCode: 'STU2', firstName: 'Sara', lastName: 'B' },
+          student: {
+            id: 's2',
+            studentCode: 'STU2',
+            firstName: 'Sara',
+            lastName: 'B',
+          },
         },
       ]);
       prisma.attendance.findMany.mockResolvedValue([
@@ -746,7 +775,11 @@ describe('AttendanceService', () => {
 
       expect(result.students).toEqual([
         expect.objectContaining({ studentId: 's1', status: 'PRESENT' }),
-        expect.objectContaining({ studentId: 's2', status: null, attendanceId: null }),
+        expect.objectContaining({
+          studentId: 's2',
+          status: null,
+          attendanceId: null,
+        }),
       ]);
     });
 
@@ -772,7 +805,11 @@ describe('AttendanceService', () => {
   });
 
   describe('markAttendance', () => {
-    const dto = { courseSessionId: 'cs1', studentId: 's1', status: 'PRESENT' as const };
+    const dto = {
+      courseSessionId: 'cs1',
+      studentId: 's1',
+      status: 'PRESENT' as const,
+    };
 
     it('creates a new PRESENT record when none exists', async () => {
       prisma.courseSession.findFirst.mockResolvedValue({
@@ -833,7 +870,10 @@ describe('AttendanceService', () => {
         status: 'PRESENT',
         note: null,
       });
-      prisma.attendance.update.mockResolvedValue({ id: 'att1', status: 'ABSENT' });
+      prisma.attendance.update.mockResolvedValue({
+        id: 'att1',
+        status: 'ABSENT',
+      });
 
       const result = await service.markAttendance(
         { ...dto, status: 'ABSENT' },
@@ -847,7 +887,7 @@ describe('AttendanceService', () => {
       expect(result.wasCreated).toBe(false);
     });
 
-    it('404s when the student is not actively enrolled in the session\'s group', async () => {
+    it("404s when the student is not actively enrolled in the session's group", async () => {
       prisma.courseSession.findFirst.mockResolvedValue({
         id: 'cs1',
         groupId: 'g1',
@@ -855,13 +895,13 @@ describe('AttendanceService', () => {
       });
       prisma.enrollment.findFirst.mockResolvedValue(null);
 
-      await expect(service.markAttendance(dto, admin('b1'))).rejects.toBeInstanceOf(
-        NotFoundException,
-      );
+      await expect(
+        service.markAttendance(dto, admin('b1')),
+      ).rejects.toBeInstanceOf(NotFoundException);
       expect(prisma.attendance.create).not.toHaveBeenCalled();
     });
 
-    it('marking a student PRESENT in one group never touches another group\'s session', async () => {
+    it("marking a student PRESENT in one group never touches another group's session", async () => {
       prisma.courseSession.findFirst.mockResolvedValue({
         id: 'cs-talented',
         groupId: 'g-talented',
@@ -869,7 +909,10 @@ describe('AttendanceService', () => {
       });
       prisma.enrollment.findFirst.mockResolvedValue({ id: 'enr-talented' });
       prisma.attendance.findFirst.mockResolvedValue(null);
-      prisma.attendance.create.mockResolvedValue({ id: 'att1', status: 'PRESENT' });
+      prisma.attendance.create.mockResolvedValue({
+        id: 'att1',
+        status: 'PRESENT',
+      });
 
       await service.markAttendance(
         { courseSessionId: 'cs-talented', studentId: 's1', status: 'PRESENT' },
@@ -893,9 +936,9 @@ describe('AttendanceService', () => {
         group: { branchId: 'b2' },
       });
 
-      await expect(service.markAttendance(dto, admin('b1'))).rejects.toBeInstanceOf(
-        ForbiddenException,
-      );
+      await expect(
+        service.markAttendance(dto, admin('b1')),
+      ).rejects.toBeInstanceOf(ForbiddenException);
     });
   });
 
@@ -905,7 +948,10 @@ describe('AttendanceService', () => {
         id: 'att1',
         student: { branchId: 'b1' },
       });
-      prisma.attendance.update.mockResolvedValue({ id: 'att1', note: 'Left early' });
+      prisma.attendance.update.mockResolvedValue({
+        id: 'att1',
+        note: 'Left early',
+      });
 
       const result = await service.updateNote(
         'att1',
@@ -942,20 +988,51 @@ describe('AttendanceService', () => {
 
   describe('getGroupHistory', () => {
     it('builds a student x session-date matrix with statuses and notes', async () => {
-      prisma.group.findFirst.mockResolvedValue({ id: 'g1', name: 'G1', branchId: 'b1' });
+      prisma.group.findFirst.mockResolvedValue({
+        id: 'g1',
+        name: 'G1',
+        branchId: 'b1',
+      });
       prisma.courseSession.findMany.mockResolvedValue([
-        { id: 'cs-2', date: new Date('2026-08-25'), startTime: '09:00', endTime: '10:30' },
-        { id: 'cs-1', date: new Date('2026-08-20'), startTime: '09:00', endTime: '10:30' },
+        {
+          id: 'cs-2',
+          date: new Date('2026-08-25'),
+          startTime: '09:00',
+          endTime: '10:30',
+        },
+        {
+          id: 'cs-1',
+          date: new Date('2026-08-20'),
+          startTime: '09:00',
+          endTime: '10:30',
+        },
       ]);
       prisma.enrollment.findMany.mockResolvedValue([
         {
           studentId: 's1',
-          student: { id: 's1', studentCode: 'STU1', firstName: 'Ahmed', lastName: 'A' },
+          student: {
+            id: 's1',
+            studentCode: 'STU1',
+            firstName: 'Ahmed',
+            lastName: 'A',
+          },
         },
       ]);
       prisma.attendance.findMany.mockResolvedValue([
-        { studentId: 's1', courseSessionId: 'cs-1', id: 'att1', status: 'PRESENT', note: null },
-        { studentId: 's1', courseSessionId: 'cs-2', id: 'att2', status: 'ABSENT', note: 'Sick' },
+        {
+          studentId: 's1',
+          courseSessionId: 'cs-1',
+          id: 'att1',
+          status: 'PRESENT',
+          note: null,
+        },
+        {
+          studentId: 's1',
+          courseSessionId: 'cs-2',
+          id: 'att2',
+          status: 'ABSENT',
+          note: 'Sick',
+        },
       ]);
 
       const result = await service.getGroupHistory('g1', {}, admin('b1'));
@@ -964,12 +1041,20 @@ describe('AttendanceService', () => {
       expect(result.sessions.map((s: any) => s.id)).toEqual(['cs-1', 'cs-2']);
       expect(result.students[0].records).toEqual([
         expect.objectContaining({ sessionId: 'cs-1', status: 'PRESENT' }),
-        expect.objectContaining({ sessionId: 'cs-2', status: 'ABSENT', note: 'Sick' }),
+        expect.objectContaining({
+          sessionId: 'cs-2',
+          status: 'ABSENT',
+          note: 'Sick',
+        }),
       ]);
     });
 
     it('queries sessions without a status filter so cancelled sessions stay in history', async () => {
-      prisma.group.findFirst.mockResolvedValue({ id: 'g1', name: 'G1', branchId: 'b1' });
+      prisma.group.findFirst.mockResolvedValue({
+        id: 'g1',
+        name: 'G1',
+        branchId: 'b1',
+      });
       prisma.courseSession.findMany.mockResolvedValue([]);
       prisma.enrollment.findMany.mockResolvedValue([]);
 
@@ -984,7 +1069,11 @@ describe('AttendanceService', () => {
       // Cancelling a session only flips CourseSession.status; the session row
       // and the attendance recorded against it are never deleted, so both must
       // still surface in the historical view.
-      prisma.group.findFirst.mockResolvedValue({ id: 'g1', name: 'G1', branchId: 'b1' });
+      prisma.group.findFirst.mockResolvedValue({
+        id: 'g1',
+        name: 'G1',
+        branchId: 'b1',
+      });
       prisma.courseSession.findMany.mockResolvedValue([
         {
           id: 'cs-cancelled',
@@ -998,7 +1087,12 @@ describe('AttendanceService', () => {
       prisma.enrollment.findMany.mockResolvedValue([
         {
           studentId: 's1',
-          student: { id: 's1', studentCode: 'STU1', firstName: 'Ahmed', lastName: 'A' },
+          student: {
+            id: 's1',
+            studentCode: 'STU1',
+            firstName: 'Ahmed',
+            lastName: 'A',
+          },
         },
       ]);
       prisma.attendance.findMany.mockResolvedValue([
@@ -1030,14 +1124,28 @@ describe('AttendanceService', () => {
     });
 
     it('does not invent an attendance record for a student who never scanned', async () => {
-      prisma.group.findFirst.mockResolvedValue({ id: 'g1', name: 'G1', branchId: 'b1' });
+      prisma.group.findFirst.mockResolvedValue({
+        id: 'g1',
+        name: 'G1',
+        branchId: 'b1',
+      });
       prisma.courseSession.findMany.mockResolvedValue([
-        { id: 'cs-1', date: new Date('2026-08-20'), startTime: '09:00', endTime: '10:30' },
+        {
+          id: 'cs-1',
+          date: new Date('2026-08-20'),
+          startTime: '09:00',
+          endTime: '10:30',
+        },
       ]);
       prisma.enrollment.findMany.mockResolvedValue([
         {
           studentId: 's2',
-          student: { id: 's2', studentCode: 'STU2', firstName: 'Sara', lastName: 'B' },
+          student: {
+            id: 's2',
+            studentCode: 'STU2',
+            firstName: 'Sara',
+            lastName: 'B',
+          },
         },
       ]);
       prisma.attendance.findMany.mockResolvedValue([]);
@@ -1060,7 +1168,11 @@ describe('AttendanceService', () => {
     });
 
     it('rejects an ADMIN viewing history for a group in another branch', async () => {
-      prisma.group.findFirst.mockResolvedValue({ id: 'g1', name: 'G1', branchId: 'b2' });
+      prisma.group.findFirst.mockResolvedValue({
+        id: 'g1',
+        name: 'G1',
+        branchId: 'b2',
+      });
 
       await expect(
         service.getGroupHistory('g1', {}, admin('b1')),

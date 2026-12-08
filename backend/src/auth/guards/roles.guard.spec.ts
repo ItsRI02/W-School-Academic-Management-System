@@ -17,6 +17,13 @@ import { AppController } from '../../app.controller';
 import { TeacherSelfController } from '../../teachers/teacher-self.controller';
 import { ObservationsController } from '../../observations/observations.controller';
 import { TeacherRanksController } from '../../teacher-ranks/teacher-ranks.controller';
+import { RoomsController } from '../../rooms/rooms.controller';
+import { SchedulesController } from '../../schedules/schedules.controller';
+import { TeachingAssignmentsController } from '../../teaching-assignments/teaching-assignments.controller';
+import { CourseSessionsController } from '../../course-sessions/course-sessions.controller';
+import { GuardiansController } from '../../guardians/guardians.controller';
+import { TeacherWeeklyReportsController } from '../../weekly-reports/teacher-weekly-reports.controller';
+import { WeeklyReportsController } from '../../weekly-reports/weekly-reports.controller';
 import { MANAGER_ROLES, TEACHER_ROLES } from '../roles.constants';
 
 /**
@@ -91,6 +98,7 @@ describe('RolesGuard', () => {
         'LANGUAGES_MANAGER',
         'PEDAGOGIES',
         'ROBOTICS_MANAGER',
+        'STUDENT',
         'SUPER_ADMIN',
         'TEACHER',
       ]);
@@ -192,6 +200,35 @@ describe('RolesGuard', () => {
         expect(allows(TeachersController, method, admin)).toBe(true);
         expect(allows(GroupsController, method, admin)).toBe(true);
       }
+    });
+  });
+
+  // ------------------------------------------------------------ Students V3
+  describe('student role foundation', () => {
+    const student = { userId: 'u-student', role: UserRole.STUDENT, branchId: 'b1' };
+    const protectedControllers: ControllerClass[] = [
+      StudentsController, TeachersController, GroupsController,
+      EnrollmentsController, AttendanceController, CoursesController,
+      SubjectsController, BranchesController, TeacherRanksController,
+      RoomsController, SchedulesController, TeachingAssignmentsController,
+      CourseSessionsController, GuardiansController, TeacherSelfController,
+      ObservationsController, TeacherWeeklyReportsController, WeeklyReportsController,
+    ];
+
+    it.each(protectedControllers)('denies STUDENT access to every %p route', (controller) => {
+      for (const method of methodsOf(controller)) {
+        expect(allows(controller, method, student)).toBe(false);
+      }
+    });
+
+    it('restricts student access to existing identity and own-password routes', () => {
+      for (const method of methodsOf(UsersController)) {
+        expect(allows(UsersController, method, student)).toBe(
+          ['getMe', 'changeOwnPassword'].includes(method),
+        );
+      }
+      expect(allows(AuthController, 'me', student)).toBe(true);
+      expect(allows(AuthController, 'logoutAll', student)).toBe(true);
     });
   });
 

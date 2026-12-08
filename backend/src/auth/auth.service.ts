@@ -11,7 +11,7 @@ import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 import { UsersService } from '../users/users.service';
 import { LoginDto } from './dto/dto.login';
-import { UserRole } from '../../generated/prisma/client';
+import { Prisma, UserRole } from '../../generated/prisma/client';
 import { isTeacherRole } from './roles.constants';
 
 const ACCESS_TTL = '15m';
@@ -95,8 +95,44 @@ export class AuthService {
       throw new ForbiddenException('Teacher account is inactive');
     }
 
+    if (
+      user.role === UserRole.STUDENT &&
+      (!user.student ||
+        user.student.isDeleted ||
+        user.student.branchId !== user.branchId)
+    ) {
+      throw new ForbiddenException('Student account is inactive');
+    }
+    if (isTeacherRole(user.role) && user.teacher?.branchId !== user.branchId)
+      throw new ForbiddenException('Teacher account is inactive');
+    if (
+      user.accountActivation?.mustChangePassword &&
+      user.accountActivation.expiresAt <= new Date()
+    ) {
+      throw new ForbiddenException(
+        'Temporary password expired. Contact administration.',
+      );
+    }
     const familyId = randomBytes(16).toString('hex');
-    const refreshToken = await this.issueRefreshToken(user.id, familyId, meta);
+    const refreshToken = user.accountActivation
+      ? await this.prisma.$transaction(async (tx) => {
+          const current = await tx.user.updateMany({
+            where: {
+              id: user.id,
+              tokenVersion: user.tokenVersion,
+              passwordHash: user.passwordHash,
+              isActive: true,
+              isDeleted: false,
+            },
+            data: { tokenVersion: { increment: 0 } },
+          });
+          if (!current.count)
+            throw new UnauthorizedException(
+              'Credentials changed. Sign in again.',
+            );
+          return this.issueRefreshToken(user.id, familyId, meta, tx);
+        })
+      : await this.issueRefreshToken(user.id, familyId, meta);
 
     void this.usersService.updateLastLogin(user.id).catch(() => undefined);
 
@@ -111,9 +147,10 @@ export class AuthService {
     userId: string,
     familyId: string,
     meta: ClientMeta,
+    db: Prisma.TransactionClient = this.prisma,
   ) {
     const raw = randomBytes(48).toString('base64url');
-    await this.prisma.refreshToken.create({
+    await db.refreshToken.create({
       data: {
         userId,
         familyId,
@@ -132,7 +169,16 @@ export class AuthService {
 
     const stored = await this.prisma.refreshToken.findUnique({
       where: { tokenHash: this.sha256(rawToken) },
-      include: { user: { include: { branch: true } } },
+      include: {
+        user: {
+          include: {
+            branch: true,
+            accountActivation: true,
+            student: true,
+            teacher: true,
+          },
+        },
+      },
     });
 
     if (!stored) throw new UnauthorizedException();
@@ -152,9 +198,43 @@ export class AuthService {
       throw new UnauthorizedException();
     }
 
+    if (
+      (user.role !== UserRole.SUPER_ADMIN &&
+        (!user.branchId || !user.branch?.isActive || user.branch.isDeleted)) ||
+      (user.accountActivation?.mustChangePassword &&
+        user.accountActivation.expiresAt <= new Date()) ||
+      (user.role === UserRole.STUDENT &&
+        (!user.student ||
+          user.student.isDeleted ||
+          user.student.branchId !== user.branchId ||
+          !user.branch?.isActive ||
+          user.branch.isDeleted)) ||
+      (isTeacherRole(user.role) &&
+        (!user.teacher?.isActive ||
+          user.teacher.isDeleted ||
+          user.teacher.branchId !== user.branchId ||
+          !user.branch?.isActive ||
+          user.branch.isDeleted))
+    ) {
+      await this.revokeFamily(stored.familyId);
+      throw new UnauthorizedException();
+    }
     // التدوير داخل معاملة: updateMany مع revokedAt: null يجعل
     // العملية ذرّية، فطلبان متزامنان لا يُصدران توكنين
     const rotated = await this.prisma.$transaction(async (tx) => {
+      // Serialize rotation against activation password changes and credential reissue.
+      if (user.accountActivation) {
+        const current = await tx.user.updateMany({
+          where: {
+            id: user.id,
+            tokenVersion: user.tokenVersion,
+            isActive: true,
+            isDeleted: false,
+          },
+          data: { tokenVersion: { increment: 0 } },
+        });
+        if (!current.count) return null;
+      }
       const claimed = await tx.refreshToken.updateMany({
         where: { id: stored.id, revokedAt: null },
         data: { revokedAt: new Date() },
@@ -175,7 +255,12 @@ export class AuthService {
       return raw;
     });
 
-    if (!rotated) throw new UnauthorizedException();
+    if (!rotated) {
+      // A simultaneous rotation lost the single-use claim. Revoke the family
+      // after the competing transaction has committed, including its new token.
+      await this.revokeFamily(stored.familyId);
+      throw new UnauthorizedException();
+    }
 
     return {
       accessToken: await this.signAccessToken(user),
@@ -216,6 +301,9 @@ export class AuthService {
       email: user.email,
       role: user.role,
       branchId: user.branchId,
+      ...(user.accountActivation?.mustChangePassword
+        ? { mustChangePassword: true }
+        : {}),
       branch: user.branch
         ? { id: user.branch.id, name: user.branch.name }
         : null,

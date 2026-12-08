@@ -10,14 +10,13 @@ There is no password involved and nothing in the Google account's security has
 to be weakened: the account is connected once with OAuth 2.0, with the
 permission to **send email only** (it cannot read the mailbox).
 
-Nothing in this guide has been run against a real Google account yet — that is
-for you to do, with step 5 first.
+Registration and approval also send automatically when configured. See [live-services.md](live-services.md) for the V3 setup, which must not use recipient redirection. Real account authorization and delivery must be verified by the operator.
 
 ## Overview
 
 | Step | Where | Result |
 | --- | --- | --- |
-| 1 | Google account | a dedicated academy Gmail address (for example `daradjat.academy@gmail.com`) |
+| 1 | Google account | a dedicated academy Gmail address (for example `school@example.com`) |
 | 2 | Google Cloud Console | a project with the Gmail API, a consent screen and an OAuth client |
 | 3 | your computer | `npm run gmail:authorize` → the refresh token |
 | 4 | `.env` locally, Railway variables in production | the six variables below |
@@ -43,7 +42,7 @@ an administrator's account (the project does not have to belong to the account
 that sends).
 
 1. **Create a project.** Project selector (top bar) → *New project* → name it,
-   for example `daradjat-academy-email` → *Create*, then select it.
+   for example `w-school-email` → *Create*, then select it.
 2. **Enable the Gmail API.** *APIs & Services → Library* → search *Gmail API* →
    *Enable*.
 3. **Configure the OAuth consent screen.** *APIs & Services → OAuth consent
@@ -51,25 +50,20 @@ that sends).
    Data access*):
    - User type / audience: **External** (a regular Gmail account is not part of
      a Google Workspace organization).
-   - App name: `Daradjat Academy`; user support email and developer contact:
+   - App name: `W School`; user support email and developer contact:
      the academy address.
    - Scopes / *Data access*: add `.../auth/gmail.send`, `openid` and
      `.../auth/userinfo.email`. `gmail.send` is a *sensitive* scope: "send email
      on your behalf" — nothing else.
    - **Publishing status: set it to "In production"** (*Audience → Publish
      app*). While the status is *Testing*, Google makes refresh tokens expire
-     after **7 days**, and emails would stop a week later. An app in production
-     that has not been through Google's verification still works for its own
-     account: during step 3 Google shows "Google hasn't verified this app";
-     choose *Advanced → Go to Daradjat Academy (unsafe)*. That warning is about
-     this app not having been reviewed by Google, not about the account; you
-     do not need Google's verification to send from your own account.
+     after **7 days**, and emails would stop a week later. Review Google's applicable consent and verification requirements before publishing. If Google shows an unverified-app warning, proceed only after verifying that the OAuth client is your own and the requested scopes match this setup.
 4. **Create the OAuth client.** *APIs & Services → Credentials → Create
    credentials → OAuth client ID*:
    - Application type: **Desktop app**. With a desktop client Google accepts
      the local address the authorization script listens on, so no redirect URI
      has to be registered.
-   - Name: `daradjat-email`.
+   - Name: `w-school-email`.
    - Copy the **Client ID** and **Client secret**. The secret is shown in the
      console again later if needed; treat it as a password.
 
@@ -98,9 +92,9 @@ On your own computer, in `backend/`:
    machine and the terminal prints:
 
    ```
-   Authorized: daradjat.academy@gmail.com
+   Authorized: school@example.com
 
-   GMAIL_SENDER_EMAIL=daradjat.academy@gmail.com
+   GMAIL_SENDER_EMAIL=school@example.com
    GMAIL_REFRESH_TOKEN=1//…
    ```
 
@@ -139,18 +133,18 @@ These are the exact names the code reads (`src/notifications/email.config.ts`).
 | `GOOGLE_CLIENT_ID` | `1234-abc.apps.googleusercontent.com` | from step 2 |
 | `GOOGLE_CLIENT_SECRET` | `GOCSPX-…` | from step 2 — a secret |
 | `GMAIL_REFRESH_TOKEN` | `1//0g…` | from step 3 — a secret |
-| `GMAIL_SENDER_EMAIL` | `daradjat.academy@gmail.com` | from step 3 — the account the token belongs to |
+| `GMAIL_SENDER_EMAIL` | `school@example.com` | from step 3 — the account the token belongs to |
 | `APP_PUBLIC_URL` | `https://your-app.up.railway.app` | address of the platform, for the button in each email |
 
 ### Optional
 
 | Variable | Default | Notes |
 | --- | --- | --- |
-| `EMAIL_FROM_NAME` | `Daradjat Academy` | the name shown next to the academy address |
+| `EMAIL_FROM_NAME` | `W School` | the name shown next to the academy address |
 | `EMAIL_REDIRECT_ALL_TO` | *(unset)* | **test mode** — see step 5 |
 | `EMAIL_MAX_ATTEMPTS` | `5` | attempts for a temporary failure before it is parked as failed |
 | `GOOGLE_REDIRECT_URI` | `http://127.0.0.1:53682/oauth2callback` | used only by `npm run gmail:authorize` |
-| `ACADEMY_TIMEZONE` | `Africa/Algiers` | zone of "Monday 09:00" and "end of Tuesday" |
+| `ACADEMY_TIMEZONE` | `Europe/Warsaw` | zone of "Monday 09:00" and "end of Tuesday" |
 | `WEEKLY_REPORT_REMINDER_TIME` | `09:00` | time of the Monday reminder |
 
 The weekly schedule needs nothing: by default the reminder goes out every Monday
@@ -204,15 +198,15 @@ Railway plan.
      header of the test copy.
    - If the value is not a valid address, **nothing is sent** (the error names
      the variable) — it never falls back to the real recipients.
-2. Sign in as Super Admin → **التقارير الأسبوعية / Weekly reports** →
-   **البريد الإلكتروني والرزنامة / Email & calendar**. The Email card should say
+2. Sign in as Super Admin → **Weekly reports** →
+   **Email & calendar**. The Email card should say
    *Configured*, show *Gmail API* and the academy address, and show the yellow
    *Test mode is on* notice.
 3. **Send a test email** to your address from that card. You get either *Gmail
    accepted the message* with the Gmail message id, or the reason it was refused
    (see Troubleshooting).
 4. Exercise the real flow — submit a report as a teacher, or let Monday 09:00
-   pass. Every email arrives at your address. Check the Arabic text, the
+   pass. Every email arrives at your address. Check the English text, the
    deadline, and that the button opens the right page.
 5. **Go live:** remove `EMAIL_REDIRECT_ALL_TO` and restart / redeploy.
    - An email sent in test mode counts as sent: this week's reminders that

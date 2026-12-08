@@ -5,4 +5,5 @@ export type AuthUser = {
   email: string;
   role: UserRole;
   branchId: string | null;
+  mustChangePassword?: boolean;
 };

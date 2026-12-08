@@ -1,22 +1,12 @@
-/* ============================================================
-   نظام الألوان — مشتق من الشعار (assets/imges/logo.jpeg) ومن صفحة تسجيل
-   الدخول (style_login.css)، ومطابق تماماً لنظام لوحة الأدمن (style.css):
-     فيروزي فاتح  #28b8b5  (لون الشعار الأساسي)
-     بترولي متوسط #087b7f
-     بترولي داكن  #075d68  (الأشكال الداكنة في الشعار / الشريط الجانبي)
-     برتقالي      #f6a51c  (برتقالي الشعار)
-     أصفر         #ffc32b
-     أحمر         #ef3c31  (أحمر الشعار)
-     حبر          #173f48   ورمادي #789097   وحدود #dfeaea
-   ============================================================ */
+
 :root {
-            --teal-900: #075d68;
-            --teal-800: #087b7f;
-            --teal-700: #0d9391;
-            --teal-500: #28b8b5;
-            --teal-300: #7fd8d6;
-            --teal-200: #b8ebe9;
-            --teal-100: #e8f8f7;
+            --teal-900: #0F172A;
+            --teal-800: #4338CA;
+            --teal-700: #4F46E5;
+            --teal-500: #4F46E5;
+            --teal-300: #A5B4FC;
+            --teal-200: #C7D2FE;
+            --teal-100: #EEF2FF;
             --coral-500: #ef3c31;
             --coral-200: #f7b3ad;
             --coral-100: #fff4f2;
@@ -24,36 +14,35 @@
             --amber-400: #ffc32b;
             --amber-200: #ffd98a;
             --amber-100: #fdf0d7;
-            --ink: #173f48;
-            --ink-soft: #789097;
-            --ink-faint: #9aadaf;
-            --line: #dfeaea;
+            --ink: #0F172A;
+            --ink-soft: #64748B;
+            --ink-faint: #94A3B8;
+            --line: #E2E8F0;
             --radius: 14px;
-            --shadow: 0 1px 2px rgba(7, 93, 104, .05), 0 6px 18px rgba(7, 93, 104, .06);
+            --shadow: 0 1px 2px rgba(15,23,42, .05), 0 6px 18px rgba(15,23,42, .06);
 
-            --bg-surface: #f7fbfb;
+            --bg-surface: #F8FAFC;
             --bg-paper: #FFFFFF;
             --text-main: var(--ink);
             --text-muted: var(--ink-soft);
             --border-color: var(--line);
-            --primary: #28b8b5;
-            --primary-hover: #087b7f;
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
 
-            /* ألوان الفروع = ألوان الشعار الثلاثة بدل البنفسجي/الأزرق/الأخضر. */
-            --branch-chlef: #087b7f;
+            
+            --branch-chlef: #4338CA;
             --branch-blida: #f6a51c;
             --branch-alger: #ef3c31;
         }
 
-        /* الوضع الداكن بنفس درجات الإضاءة السابقة لكن بميل بترولي بدل الرمادي
-           الأزرق، حتى يبقى متناسقاً مع ألوان الشعار. */
+        
         body.dark-mode {
-            --bg-surface: #062a30;
-            --bg-paper: #0c3b43;
-            --text-main: #eaf7f7;
-            --text-muted: #9dbabd;
-            --border-color: #14535c;
-            --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .4);
+            --bg-surface: #0F172A;
+            --bg-paper: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border-color: #334155;
+            --shadow: 0 1px 2px rgba(0,0,0, .3), 0 6px 18px rgba(0,0,0, .4);
             --coral-200: #7f3428;
             --amber-200: #7a5410;
         }
@@ -101,7 +90,7 @@
             right: 0;
             transition: width 0.4s ease, transform 0.3s ease;
             overflow: hidden;
-            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            box-shadow: -5px 0 15px rgba(0,0,0, 0.2);
             z-index: 1000;
             display: flex;
             flex-direction: column;
@@ -143,12 +132,12 @@
         }
 
         .sidebar.collapsed .navitem.active {
-            background: rgba(86, 76, 243, 0.3);
-            border-color: rgba(86, 76, 243, 0.4);
+            background: rgba(79,70,229, 0.3);
+            border-color: rgba(79,70,229, 0.4);
         }
 
         .sidebar.collapsed .navitem:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255,255,255, 0.1);
             transform: none;
         }
 
@@ -157,7 +146,7 @@
         }
 
         .sidebar.collapsed .sidebar-footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255,255,255, 0.05);
             padding-top: 8px;
         }
 
@@ -177,7 +166,7 @@
             align-items: center;
             gap: 12px;
             padding: 0 5px 15px 5px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255,255,255, 0.08);
             margin-bottom: 15px;
             white-space: nowrap;
         }
@@ -200,7 +189,7 @@
             background-color: #ffffff;
             border-radius: 12px;
             padding: 4px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 12px rgba(0,0,0, 0.15);
             flex-shrink: 0;
             object-fit: cover;
         }
@@ -222,8 +211,8 @@
         }
 
         .academy-chip {
-            background: linear-gradient(135deg, rgba(244, 166, 35, .18), rgba(86, 76, 243, .15));
-            border: 1px solid rgba(244, 166, 35, .25);
+            background: linear-gradient(135deg, rgba(244,166,35, .18), rgba(79,70,229, .15));
+            border: 1px solid rgba(244,166,35, .25);
             border-radius: 12px;
             padding: 12px 14px;
             font-size: 12.5px;
@@ -265,19 +254,19 @@
         }
 
         .navlist::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255,255,255, 0.15);
             border-radius: 4px;
         }
 
         .navlist::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(255,255,255, 0.25);
         }
 
         .navlabel {
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 1.2px;
-            color: rgba(255, 255, 255, 0.3);
+            color: rgba(255,255,255, 0.3);
             padding: 12px 12px 6px;
             transition: opacity 0.3s, width 0.3s;
         }
@@ -290,7 +279,7 @@
             border-radius: 10px;
             cursor: pointer;
             font-size: 14px;
-            color: rgba(255, 255, 255, .7);
+            color: rgba(255,255,255, .7);
             border: 1px solid transparent;
             transition: all 0.25s ease;
             text-decoration: none;
@@ -306,15 +295,15 @@
 
         .navitem:hover {
             color: #ffffff;
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(255,255,255, 0.07);
             transform: translateX(-3px);
         }
 
         .navitem.active {
-            background: rgba(86, 76, 243, 0.2);
+            background: rgba(79,70,229, 0.2);
             color: #ffffff;
             font-weight: 600;
-            border: 1px solid rgba(86, 76, 243, 0.3);
+            border: 1px solid rgba(79,70,229, 0.3);
         }
 
         .navitem.active i {
@@ -323,7 +312,7 @@
 
         .sidebar-footer {
             margin-top: auto;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255,255,255, 0.08);
             padding-top: 12px;
         }
 
@@ -334,14 +323,14 @@
             padding: 10px 14px;
             border-radius: 10px;
             text-decoration: none;
-            color: rgba(255, 255, 255, .7);
+            color: rgba(255,255,255, .7);
             transition: all 0.25s ease;
             white-space: nowrap;
             cursor: pointer;
         }
 
         .menu-item:hover {
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(255,255,255, 0.07);
             color: #fff;
         }
 
@@ -379,13 +368,13 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 8px rgba(0,0,0, 0.1);
             transition: all 0.3s ease;
         }
 
         .toggle-btn:hover {
             transform: scale(1.1);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 12px rgba(0,0,0, 0.15);
         }
 
         .toggle-btn i {
@@ -470,7 +459,7 @@
             background: var(--bg-paper);
             border: 1px solid var(--border-color);
             border-radius: 14px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 12px 40px rgba(0,0,0, 0.18);
             z-index: 1200;
             max-height: 380px;
             overflow-y: auto;
@@ -575,7 +564,7 @@
             background: var(--primary);
             color: white;
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(86, 76, 243, 0.3);
+            box-shadow: 0 4px 12px rgba(79,70,229, 0.3);
         }
 
         .lang-btn .lang-icon {
@@ -607,7 +596,7 @@
 
         .lang-btn:hover .lang-inactive {
             opacity: 0.8;
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255,255,255, 0.7);
         }
 
         .avatar-lg {
@@ -782,7 +771,7 @@
 
         .stat-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(0, 20, 40, 0.06);
+            box-shadow: 0 12px 28px rgba(0,20,40, 0.06);
         }
 
         .stat-card .label {
@@ -881,7 +870,7 @@
 
         .branch-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 14px 34px rgba(0,0,0, 0.08);
         }
 
         .branch-card .bc-head {
@@ -988,7 +977,7 @@
         .teacher-card:hover {
             border-color: var(--teal-300);
             transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 12px 30px rgba(0,0,0, 0.06);
         }
 
         .teacher-card .card-header {
@@ -1220,7 +1209,7 @@
         .btn-add:hover {
             background: var(--primary-hover);
             transform: scale(1.03);
-            box-shadow: 0 8px 20px rgba(86, 76, 243, 0.3);
+            box-shadow: 0 8px 20px rgba(79,70,229, 0.3);
         }
 
         .btn-add:disabled {
@@ -1331,7 +1320,7 @@
 
         .badge.blue {
             background: #dff1f3;
-            color: #075d68;
+            color: #0F172A;
             border: 1px solid #b7dde2;
         }
 
@@ -1370,7 +1359,7 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255,255,255, 0.85);
         }
 
         .branch-badge.chlef {
@@ -1448,11 +1437,11 @@
 
         .btn-toggle {
             background: #dff1f3;
-            color: #075d68;
+            color: #0F172A;
         }
 
         .btn-toggle:hover {
-            background: #075d68;
+            background: #0F172A;
             color: #fff;
         }
 
@@ -1475,7 +1464,7 @@
         .group-card:hover {
             transform: translateY(-4px);
             border-color: var(--teal-300);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 12px 30px rgba(0,0,0, 0.06);
         }
 
         .group-card .group-top {
@@ -1548,7 +1537,7 @@
         .program-card:hover {
             transform: translateY(-4px);
             border-color: var(--teal-300);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 12px 30px rgba(0,0,0, 0.06);
         }
 
         .program-card .program-header {
@@ -1630,7 +1619,7 @@
 
         .chip.blue {
             background: #dff1f3;
-            color: #075d68;
+            color: #0F172A;
             border-color: #b7dde2;
         }
 
@@ -1639,7 +1628,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0,0,0, 0.5);
             backdrop-filter: blur(6px);
             z-index: 1000;
             justify-content: center;
@@ -1657,7 +1646,7 @@
             width: 100%;
             padding: 30px 35px;
             border-radius: 28px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0, 0.3);
             animation: slideUp 0.3s ease;
             max-height: 90vh;
             overflow-y: auto;
@@ -1821,7 +1810,7 @@
             padding: 10px 14px;
             border: 1px solid var(--coral-500);
             border-radius: 12px;
-            background: rgba(239, 60, 49, 0.1);
+            background: rgba(239,60,49, 0.1);
             color: var(--coral-500);
             font-size: 13px;
             font-weight: 600;
@@ -2369,7 +2358,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0,0,0, 0.5);
             backdrop-filter: blur(4px);
             z-index: 1500;
             justify-content: center;
@@ -2499,7 +2488,7 @@
             padding: 14px 24px;
             border-radius: 16px;
             font-weight: 600;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 8px 24px rgba(0,0,0, 0.2);
             display: none;
             align-items: center;
             gap: 12px;
@@ -2544,7 +2533,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.45);
+            background: rgba(0,0,0, 0.45);
             z-index: 999;
         }
 
@@ -2756,7 +2745,7 @@
     outline: none;
     transition: 0.2s;
 }
-.scan-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(86,76,243,0.12); }
+.scan-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79,70,229,0.12); }
 
 .scan-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
 
@@ -2790,118 +2779,89 @@ body.dark-mode .result-info .r-time { color: var(--teal-300); }
     .scan-input { font-size: 16px; }
 }
 
-/* ================= الطباعة: بطاقة معلومات الطالب + الباركود (مطابقة
-   لنموذج form_daradjat.pdf، ونفس القالب المستعمل في admin.html) ================= */
+
 #printArea { display: none; }
 
 .print-sheet { direction: rtl; font-family: 'Cairo', sans-serif; color: #000; background: #fff; padding: 6mm; }
 
-/* مضغوطة عمداً (هوامش صغيرة) لتبقى الاستمارة كاملة — بما فيها الإمضاء —
-   في صفحة A4 واحدة دائماً. */
-/* 186mm = عرض A4 القابل للطباعة (210mm − هامشَي @page 12mm). كان 190mm أي
-   أعرض من الورقة بـ4mm، ما يسبب فيضاً أفقياً يُقصّ بـ overflow:hidden. */
+
+
 .pc-sheet { position: relative; max-width: 186mm; margin: 0 auto; overflow: hidden; padding-bottom: 8mm; }
 
-.pc-corner-tl { position: absolute; top: -28mm; left: -30mm; width: 62mm; height: 62mm; border-radius: 50%; background: #28b8b5; z-index: 0; }
-.pc-corner-br { position: absolute; bottom: -6mm; right: -10mm; width: 38mm; height: 38mm; border-radius: 50%; background: #28b8b5; z-index: 0; }
+.pc-corner-tl { position: absolute; top: -28mm; left: -30mm; width: 62mm; height: 62mm; border-radius: 50%; background: #4F46E5; z-index: 0; }
+.pc-corner-br { position: absolute; bottom: -6mm; right: -10mm; width: 38mm; height: 38mm; border-radius: 50%; background: #4F46E5; z-index: 0; }
 .pc-corner-br::before { content: ''; position: absolute; bottom: 10mm; right: -4mm; width: 24mm; height: 24mm; border-radius: 50%; background: #ef3c31; }
 .pc-corner-br::after { content: ''; position: absolute; bottom: -4mm; right: 10mm; width: 17mm; height: 17mm; border-radius: 50%; background: #f6a51c; }
 
 .pc-header { position: relative; z-index: 1; direction: ltr; display: flex; justify-content: space-between; align-items: flex-start; min-height: 18mm; padding-top: 3mm; }
-.pc-country { direction: rtl; font-size: 11px; font-weight: 600; color: #789097; margin-top: 4mm; }
-/* مربع الصورة الشخصية: مساحة فارغة تُلصق فيها الصورة يدوياً بعد الطباعة —
-   لا صورة رقمية ولا نص بداخله، فقط إطار واضح للطباعة. يشغل موضع "الجزائر"
-   السابق أعلى يسار الاستمارة (‎.pc-header‎ بـ direction:ltr، فأول عنصر يقع
-   يساراً). المقاس 35×45mm = مقاس صورة جواز السفر القياسي. الخلفية بيضاء
-   لأنه يقع فوق الدائرة الزخرفية ‎.pc-corner-tl‎. */
-.pc-photo-box { width: 35mm; height: 45mm; border: 1px solid #789097; border-radius: 2mm; background: #fff; flex-shrink: 0; }
+.pc-country { direction: rtl; font-size: 11px; font-weight: 600; color: #64748B; margin-top: 4mm; }
+
+.pc-photo-box { width: 35mm; height: 45mm; border: 1px solid #64748B; border-radius: 2mm; background: #fff; flex-shrink: 0; }
 .pc-brand-row { direction: ltr; display: flex; align-items: flex-start; gap: 8px; }
 .pc-logo-badge { width: 18mm; height: 18mm; margin-top: 2mm; background: #fff; border-radius: 4mm; box-shadow: 0 2px 6px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .pc-logo-badge img { width: 13mm; height: 13mm; object-fit: contain; }
 .pc-brand-block { direction: rtl; text-align: right; padding-top: 2mm; }
-.pc-brand-ar { font-size: 19px; font-weight: 800; color: #075d68; line-height: 1.2; }
+.pc-brand-ar { font-size: 19px; font-weight: 800; color: #0F172A; line-height: 1.2; }
 .pc-brand-en { font-size: 12px; font-weight: 700; color: #ef3c31; margin-top: 1px; }
 
 .pc-bar { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; height: 4px; margin: 5mm 0 4mm; }
 .pc-bar .seg-red { width: 26px; height: 100%; border-radius: 3px; background: #ef3c31; }
 .pc-bar .seg-orange { width: 26px; height: 100%; border-radius: 3px; background: #f6a51c; }
-.pc-bar .seg-teal { flex: 1; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #087b7f, #28b8b5); }
+.pc-bar .seg-teal { flex: 1; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #4338CA, #4F46E5); }
 
 .pc-title-wrap { position: relative; z-index: 1; text-align: right; margin: 0 0 4mm; }
-.pc-title { font-size: 19px; font-weight: 800; color: #173f48; }
+.pc-title { font-size: 19px; font-weight: 800; color: #0F172A; }
 .pc-dots { display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px; }
 .pc-dots span { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
-.pc-dots span:nth-child(1) { background: #28b8b5; }
+.pc-dots span:nth-child(1) { background: #4F46E5; }
 .pc-dots span:nth-child(2) { background: #f6a51c; }
 .pc-dots span:nth-child(3) { background: #ef3c31; }
 
 .pc-section { position: relative; z-index: 1; margin-bottom: 5mm; }
-.pc-section-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #173f48; margin-bottom: 2.5mm; }
+.pc-section-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #0F172A; margin-bottom: 2.5mm; }
 .pc-section-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
-.pc-section-dot.teal { background: #28b8b5; }
+.pc-section-dot.teal { background: #4F46E5; }
 .pc-section-dot.orange { background: #f6a51c; }
 .pc-section-dot.red { background: #ef3c31; }
-.pc-section-line { height: 1px; background: #dfeaea; margin: -1mm 0 2.5mm; }
+.pc-section-line { height: 1px; background: #E2E8F0; margin: -1mm 0 2.5mm; }
 
 .pc-fields { display: flex; flex-wrap: wrap; gap: 10px; }
 .pc-field { flex: 1 1 45%; min-width: 150px; }
 .pc-field.full { flex: 1 1 100%; }
-.pc-field-label { font-size: 11px; font-weight: 700; color: #789097; margin-bottom: 3px; }
-.pc-field-box { border: 1px solid #dfeaea; border-radius: 7px; padding: 6px 12px; min-height: 14px; font-size: 13px; font-weight: 700; color: #173f48; background: #f8fbfb; }
+.pc-field-label { font-size: 11px; font-weight: 700; color: #64748B; margin-bottom: 3px; }
+.pc-field-box { border: 1px solid #E2E8F0; border-radius: 7px; padding: 6px 12px; min-height: 14px; font-size: 13px; font-weight: 700; color: #0F172A; background: #F8FAFC; }
 
 .pc-rules-list { display: flex; flex-direction: column; gap: 6px; }
-.pc-rule-item { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: #173f48; }
-.pc-rule-box { flex-shrink: 0; width: 12px; height: 12px; margin-top: 1px; border: 1.4px solid #789097; border-radius: 3px; }
+.pc-rule-item { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: #0F172A; }
+.pc-rule-box { flex-shrink: 0; width: 12px; height: 12px; margin-top: 1px; border: 1.4px solid #64748B; border-radius: 3px; }
 
 .pc-confirm-note { font-size: 11.5px; color: #777; text-align: center; margin-bottom: 4mm; }
 .pc-sign-grid { display: flex; justify-content: space-between; gap: 30px; }
 .pc-sign-field { flex: 1; }
-.pc-sign-field .pc-sign-label { font-size: 12.5px; font-weight: 800; color: #173f48; margin-bottom: 14px; }
+.pc-sign-field .pc-sign-label { font-size: 12.5px; font-weight: 800; color: #0F172A; margin-bottom: 14px; }
 .pc-sign-line { border-bottom: 1px solid #999; height: 1px; }
 
 .pc-footer { position: relative; z-index: 1; margin-top: 4mm; border-top: 1px solid #eee; padding-top: 6px; text-align: center; }
 .pc-footer .pc-footer-tagline { font-size: 10.5px; color: #9AA0A4; }
 
-/* بطاقة الباركود: ملصق فعلي أفقي 55×25mm (مقاس الصفحة يُحقن من doPrint)،
-   لا A4 — الحجم هنا ثابت بالمليمتر بدل عرض A4 الفضفاض السابق. الباركود
-   SVG متجهي وليس صورة نقطية، فتصغيره عبر CSS هنا لا يفقده أي دقة طباعة:
-   الطابعة ترسمه من جديد بحجمه الفعلي على الصفحة تماماً كما لو أُنشئ بهذا
-   الحجم مباشرة من JsBarcode — لذلك بقيت إعدادات BarcodeGen.toSvg كما هي
-   بلا أي تعديل. الارتفاع هو الثابت هنا (لا العرض) كي يبقى ارتفاع الباركود
-   متسقاً بين كل الطلاب مهما اختلف طول "رمز الطالب"، والعرض يتبعه تلقائياً
-   بنفس نسبة الأبعاد الأصلية (بلا أي تشويه لعرض الأعمدة يضرّ بقابلية المسح).
-   ثلاثة عناصر منفصلة تماماً (باركود / اسم / رمز) كما كانت. */
-/* بلا "page: label": اسم الصفحة المختلف كان يفرض فاصلاً قبل الملصق فيولّد صفحة
-   A4 فارغة. مقاس صفحة الملصق يُحقن الآن من doPrint('...','label') وقت الطباعة. */
+
+
 .print-sheet.barcode-sheet { width: 55mm; height: 25mm; padding: 0; margin: 0; }
 .barcode-card { width: 55mm; height: 25mm; margin: 0; padding: 1mm 2mm; box-sizing: border-box; border: none; text-align: center; overflow: hidden; display: flex; flex-direction: column; align-items: stretch; justify-content: center; }
 .barcode-card .barcode-img { display: flex; justify-content: center; }
-/* max-width = 51mm = 55mm − هامشَي .barcode-card (2mm يميناً و2mm يساراً).
-   الارتفاع وحده كان يحدّد الحجم، والعرض يتبع نسبة الأبعاد؛ فكلما طال "رمز
-   الطالب" ازداد عدد أعمدة CODE128 وازداد العرض الناتج. عند تجاوزه 51mm كان
-   overflow:hidden في .barcode-card يقصّ طرف الباركود فيصبح غير قابل للمسح
-   (يبدأ القصّ عند رمز بطول ~15 محرفاً، أي فرع برمز من 6 أحرف). مع max-width
-   يتقلّص الباركود كاملاً بنفس نسبة الأبعاد بدل أن يُقصّ — لا تشويه لعرض
-   الأعمدة، ولا فقدان لأي جزء من الرمز. الرموز الحالية (STU_CHL_0001 ≈ 43mm)
-   لا تبلغ هذا الحدّ أصلاً، فلا يتغيّر شيء في مظهرها. */
+
 .barcode-card .barcode-img svg { height: 13.5mm; width: auto; max-width: 51mm; display: block; margin: 0 auto; }
 .barcode-card .barcode-name { font-size: 2.6mm; font-weight: 800; color: #000; margin-top: 0.6mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; }
-.barcode-card .barcode-code { font-size: 2.2mm; font-weight: 700; color: #075d68; direction: ltr; letter-spacing: 0.2mm; margin-top: 0.4mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barcode-card .barcode-code { font-size: 2.2mm; font-weight: 700; color: #0F172A; direction: ltr; letter-spacing: 0.2mm; margin-top: 0.4mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media print {
     .app, .toast, .modal-overlay, .confirm-dialog, .toggle-btn-wrapper, .sidebar-backdrop { display: none !important; }
     #printArea { display: block !important; }
-    /* السبب الجذري للصفحة الثانية الفارغة: تخطيط الشاشة يفرض
-       min-height:100vh على body، وهذه القيمة تبقى سارية في وسائط الطباعة
-       فيُجبَر صندوق body على ارتفاع صفحة كامل مهما كان المحتوى أقصر. النتيجة:
-       فيض بضعة مليمترات خارج ورقة A4 (صفحة ثانية شبه فارغة للاستمارة)، وفيض
-       حادّ في ملصق الباركود الذي ارتفاع صفحته 25mm فقط. تحييدها هنا داخل
-       @media print لا يمسّ تخطيط الشاشة إطلاقاً. */
+    
     html, body { min-height: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
     #printArea { margin: 0 !important; padding: 0 !important; }
     body { background: #fff !important; color: #000 !important; }
     body.dark-mode { background: #fff !important; color: #000 !important; }
-    /* الافتراضي الساكن = A4. طباعة الملصق تحقن @page بمقاس 55×25mm من doPrint
-       فتتغلّب عليها (‏<style> يُضاف آخر <head>)، ثم تُزال بعد afterprint. */
+    
     @page { size: A4; margin: 12mm; }
     .print-sheet { padding: 0; margin: 0; }
 }

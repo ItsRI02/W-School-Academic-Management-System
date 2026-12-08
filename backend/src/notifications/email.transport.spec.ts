@@ -99,7 +99,7 @@ describe('EmailTransport (Gmail API)', () => {
     expect(sender).toBe('academy@gmail.com');
 
     const email = sent(gmailSend);
-    expect(email.get('From')).toBe('"Daradjat Academy" <academy@gmail.com>');
+    expect(email.get('From')).toBe('"W School" <academy@gmail.com>');
     expect(email.get('To')).toBe('"Sara Benali" <teacher@example.com>');
     expect(email.get('Subject')).toBe('تذكير');
     expect(email.html).toBe('<p dir="rtl">مرحبا</p>');

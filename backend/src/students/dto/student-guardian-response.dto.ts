@@ -3,7 +3,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { GuardianRelationship } from '../../../generated/prisma/client';
 import { GuardianResponseDto } from './guardian-response.dto';
 
-export class StudentGuardianResponseDto {
+export class StudentGuardianLinkResponseDto {
   @ApiProperty({ description: 'Id of the linked student.', format: 'uuid' })
   studentId!: string;
 

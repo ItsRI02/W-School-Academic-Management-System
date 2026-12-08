@@ -3,9 +3,9 @@ import type { Response } from 'express';
 
 import { PdfLanguage } from './records-pdf.service';
 
-/** `?lang=en` for English labels; anything else is Arabic, the application's default. */
-export function pdfLanguage(value: unknown): PdfLanguage {
-  return value === 'en' ? 'en' : 'ar';
+/** All generated record labels are English. The existing query parameter remains accepted. */
+export function pdfLanguage(_value: unknown): PdfLanguage {
+  return 'en';
 }
 
 const UUID =

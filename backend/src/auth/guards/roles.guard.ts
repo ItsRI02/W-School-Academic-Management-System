@@ -38,6 +38,14 @@ export class RolesGuard implements CanActivate {
       return false;
     }
 
+    if (
+      user.mustChangePassword &&
+      !this.reflector.getAllAndOverride<boolean>(
+        'allowTemporaryPassword',
+        targets,
+      )
+    )
+      return false;
     return requiredRoles.includes(user.role);
   }
 }

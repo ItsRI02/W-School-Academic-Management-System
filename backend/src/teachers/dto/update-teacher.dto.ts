@@ -3,6 +3,8 @@ import {
   IsArray,
   IsBoolean,
   IsEmail,
+  IsDateString,
+  Matches,
   IsOptional,
   IsString,
   IsUUID,
@@ -10,6 +12,27 @@ import {
 } from 'class-validator';
 
 export class UpdateTeacherDto {
+  @ApiPropertyOptional({
+    description: 'Date of birth (YYYY-MM-DD).',
+    nullable: true,
+  })
+  @IsOptional()
+  @IsDateString({ strict: true })
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
+  dateOfBirth?: string | null;
+
+  @ApiPropertyOptional({ description: 'Home address.', nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  address?: string | null;
+
+  @ApiPropertyOptional({ description: 'Teaching experience.', nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(4000)
+  teachingExperience?: string | null;
+
   @ApiPropertyOptional({ description: "Teacher's first name.", maxLength: 100 })
   @IsOptional()
   @IsString()

@@ -274,6 +274,45 @@ describe('AuthService', () => {
       await expect(service.refresh('raw-token', meta)).rejects.toBeInstanceOf(
         UnauthorizedException,
       );
+      expect(prisma.refreshToken.updateMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { familyId: 'family-1', revokedAt: null },
+        }),
+      );
+    });
+
+    it('rejects refresh after an administrator branch is disabled', async () => {
+      prisma.refreshToken.findUnique.mockResolvedValue({
+        ...storedToken,
+        user: { ...activeAdmin, branch: { ...branch, isActive: false } },
+      });
+      await expect(service.refresh('raw-token', meta)).rejects.toBeInstanceOf(
+        UnauthorizedException,
+      );
+      expect(prisma.refreshToken.updateMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { familyId: 'family-1', revokedAt: null },
+        }),
+      );
+    });
+
+    it('rejects refresh for a deactivated legacy teacher', async () => {
+      prisma.refreshToken.findUnique.mockResolvedValue({
+        ...storedToken,
+        user: {
+          ...activeAdmin,
+          role: UserRole.TEACHER,
+          teacher: {
+            branchId: activeAdmin.branchId,
+            isActive: false,
+            isDeleted: false,
+          },
+        },
+      });
+      await expect(service.refresh('raw-token', meta)).rejects.toBeInstanceOf(
+        UnauthorizedException,
+      );
+      expect(prisma.refreshToken.updateMany).toHaveBeenCalled();
     });
 
     it('replay of an already-revoked stored token revokes the family before rejecting', async () => {

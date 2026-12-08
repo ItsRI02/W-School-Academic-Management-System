@@ -9,7 +9,7 @@ export class GroupStudentResponseDto {
   @ApiProperty({ description: 'Student unique identifier.', format: 'uuid' })
   studentId!: string;
 
-  @ApiProperty({ description: 'Student code.', example: 'STU_CHL_0001' })
+  @ApiProperty({ description: 'Student code.', example: 'STU_WAW_0001' })
   studentCode!: string;
 
   @ApiProperty({ description: "Student's first name." })

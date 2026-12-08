@@ -72,6 +72,14 @@ describe('UsersService', () => {
         isActive: true,
         isDeleted: true,
         tokenVersion: true,
+        student: { select: { branchId: true, isDeleted: true } },
+        teacher: {
+          select: { branchId: true, isDeleted: true, isActive: true },
+        },
+        branch: { select: { isActive: true, isDeleted: true } },
+        accountActivation: {
+          select: { mustChangePassword: true, expiresAt: true },
+        },
       },
     });
   });
@@ -112,9 +120,9 @@ describe('UsersService', () => {
       expect(createCall.data.role).toBe(UserRole.ADMIN);
       expect(createCall.data.branchId).toBe('b1');
       expect(createCall.data.passwordHash).not.toBe(dto.password);
-      expect(await bcrypt.compare(dto.password, createCall.data.passwordHash)).toBe(
-        true,
-      );
+      expect(
+        await bcrypt.compare(dto.password, createCall.data.passwordHash),
+      ).toBe(true);
       // Never leaks the hash back to the caller.
       expect((result as any).passwordHash).toBeUndefined();
     });
@@ -168,7 +176,10 @@ describe('UsersService', () => {
     };
 
     it('soft-deletes the target and invalidates their sessions', async () => {
-      prisma.user.findFirst.mockResolvedValue({ id: 'u1', role: UserRole.ADMIN });
+      prisma.user.findFirst.mockResolvedValue({
+        id: 'u1',
+        role: UserRole.ADMIN,
+      });
       prisma.user.update.mockResolvedValue({
         id: 'u1',
         firstName: 'A',
@@ -208,7 +219,10 @@ describe('UsersService', () => {
 
   describe('resetAdminPassword', () => {
     it('hashes the new password and invalidates existing sessions', async () => {
-      prisma.user.findFirst.mockResolvedValue({ id: 'u1', role: UserRole.ADMIN });
+      prisma.user.findFirst.mockResolvedValue({
+        id: 'u1',
+        role: UserRole.ADMIN,
+      });
       prisma.user.update.mockResolvedValue({});
 
       await service.resetAdminPassword('u1', { newPassword: 'NewPass123!' });
@@ -237,6 +251,21 @@ describe('UsersService', () => {
           newPassword: 'NewPass123!',
         }),
       ).rejects.toBeInstanceOf(UnauthorizedException);
+      expect(prisma.user.update).not.toHaveBeenCalled();
+    });
+
+    it('rejects a new password longer than bcrypt’s 72-byte limit', async () => {
+      prisma.user.findFirst.mockResolvedValue({
+        id: 'u1',
+        passwordHash: currentHash,
+        isDeleted: false,
+      });
+      await expect(
+        service.changeOwnPassword('u1', {
+          currentPassword: 'CorrectPass123!',
+          newPassword: 'ą'.repeat(37),
+        }),
+      ).rejects.toBeInstanceOf(ForbiddenException);
       expect(prisma.user.update).not.toHaveBeenCalled();
     });
 

@@ -48,7 +48,7 @@ export class StudentsService {
         },
       });
 
-      // الحشو يخصّ الرقم التسلسلي وحده: STU_CHL_0001
+      // Only the sequence number is padded: STU_WAW_0001
       const studentCode = `STU_${updatedBranch.code}_${String(
         updatedBranch.studentSequence,
       ).padStart(4, '0')}`;

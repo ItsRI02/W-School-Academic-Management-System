@@ -11,11 +11,11 @@ const MARGIN = { top: 56, bottom: 62, side: 50 };
 const CONTENT_WIDTH = A4.width - 2 * MARGIN.side;
 
 const COLORS = {
-  text: '#17343b',
-  muted: '#5d7479',
-  accent: '#075d68',
-  rule: '#d5e3e5',
-  band: '#eef6f6',
+  text: '#0F172A',
+  muted: '#64748B',
+  accent: '#4F46E5',
+  rule: '#E2E8F0',
+  band: '#EEF2FF',
 };
 
 type FontName = 'regular' | 'bold';
@@ -62,7 +62,7 @@ export class PdfLayout {
       size: 'A4',
       margin: 0, // every position is computed here
       bufferPages: true, // page numbers are written once the page count is known
-      info: { Title: info.title, Creator: 'Daradjat Academy' },
+      info: { Title: info.title, Creator: 'W School' },
     });
     this.doc.registerFont('regular', fontPath('Cairo-Regular.ttf'));
     this.doc.registerFont('bold', fontPath('Cairo-Bold.ttf'));

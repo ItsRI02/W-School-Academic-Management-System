@@ -51,6 +51,8 @@ describe('GmailClient', () => {
     (gmail as jest.Mock).mockClear();
   });
 
+  afterEach(() => jest.restoreAllMocks());
+
   it('reads the account from an ID token, and only a verified address', () => {
     expect(
       emailFromIdToken(
@@ -123,6 +125,9 @@ describe('GmailClient', () => {
 
   it('refuses a token issued without the "openid email" permissions', async () => {
     getAccessToken.mockResolvedValue({});
+    jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValue(new Response('', { status: 403 }));
     await expect(
       new GmailClient().send(credentials, 'academy@gmail.com', 'cmF3'),
     ).rejects.toMatchObject({
@@ -132,6 +137,47 @@ describe('GmailClient', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it('verifies the authorized sender using UserInfo when refresh omits the ID token', async () => {
+    getAccessToken.mockResolvedValue({});
+    const lookup = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValue(
+        new Response(
+          JSON.stringify({ email: 'Academy@gmail.com', email_verified: true }),
+        ),
+      );
+    send.mockResolvedValue({ data: { id: 'gmail-id' } });
+    await expect(
+      new GmailClient().send(credentials, 'academy@gmail.com', 'cmF3'),
+    ).resolves.toBe('gmail-id');
+    expect(lookup).toHaveBeenCalledWith(
+      'https://openidconnect.googleapis.com/v1/userinfo',
+      expect.objectContaining({
+        headers: { Authorization: 'Bearer ya29.access-token' },
+      }),
+    );
+  });
+  it('rejects unverified or mismatched UserInfo addresses', async () => {
+    getAccessToken.mockResolvedValue({});
+    const lookup = jest.spyOn(global, 'fetch');
+    lookup.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({ email: 'academy@gmail.com', email_verified: false }),
+      ),
+    );
+    await expect(
+      new GmailClient().send(credentials, 'academy@gmail.com', 'cmF3'),
+    ).rejects.toMatchObject({ permanent: true });
+    lookup.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({ email: 'another@gmail.com', email_verified: true }),
+      ),
+    );
+    await expect(
+      new GmailClient().send(credentials, 'academy@gmail.com', 'cmF3'),
+    ).rejects.toMatchObject({ permanent: true });
+    expect(send).not.toHaveBeenCalled();
+  });
   it('turns a revoked authorization into a permanent, actionable error', async () => {
     getAccessToken.mockRejectedValue(
       Object.assign(new Error('invalid_grant'), {

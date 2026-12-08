@@ -1,7 +1,7 @@
 {
-  "name": "daradjat_academy_backend",
-  "version": "0.0.1",
-  "description": "",
+  "name": "w-school-academic-management",
+  "version": "3.0.0",
+  "description": "W School academic management and self-service platform",
   "author": "",
   "private": true,
   "license": "UNLICENSED",
@@ -25,7 +25,9 @@
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "test:e2e:cov": "jest --config ./test/jest-e2e.json --coverage --coverageDirectory=coverage-e2e",
     "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e",
-    "gmail:authorize": "tsx scripts/gmail-authorize.ts"
+    "gmail:authorize": "tsx scripts/gmail-authorize.ts",
+    "release:check": "tsx scripts/release-check.ts",
+    "gmail:test": "tsx scripts/gmail-test.ts"
   },
   "dependencies": {
     "@googleapis/gmail": "^16.1.2",

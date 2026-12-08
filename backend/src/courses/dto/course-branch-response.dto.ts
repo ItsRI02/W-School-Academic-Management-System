@@ -4,7 +4,7 @@ export class CourseBranchResponseDto {
   @ApiProperty({ description: 'Branch unique identifier.', format: 'uuid' })
   branchId!: string;
 
-  @ApiProperty({ description: 'Branch display name.', example: 'Chlef Branch' })
+  @ApiProperty({ description: 'Branch display name.', example: 'Warsaw Branch' })
   branchName!: string;
 
   @ApiProperty({

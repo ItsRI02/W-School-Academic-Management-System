@@ -1,5 +1,5 @@
 /**
- * The emails of the weekly-report workflow. Arabic, right-to-left, plain inline
+ * The emails of the weekly-report workflow. English, left-to-right, plain inline
  * styles (mail clients ignore stylesheets). Every value interpolated into HTML
  * goes through esc(): names, group names and review notes are user input.
  *
@@ -72,19 +72,19 @@ function layout(
     )
     .join('');
   const button = cta
-    ? `<p style="margin:22px 0 6px;"><a href="${esc(cta.url)}" style="display:inline-block;background:#0f8f8c;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:11px 26px;border-radius:24px;">${esc(cta.label)}</a></p>`
+    ? `<p style="margin:22px 0 6px;"><a href="${esc(cta.url)}" style="display:inline-block;background:#4F46E5;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:11px 26px;border-radius:24px;">${esc(cta.label)}</a></p>`
     : '';
   return `<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
-<body style="margin:0;padding:0;background:#f2f7f7;">
-<div dir="rtl" style="max-width:600px;margin:0 auto;padding:24px 16px;font-family:Tahoma,Arial,sans-serif;text-align:right;">
-  <div style="background:#075d68;color:#ffffff;border-radius:16px 16px 0 0;padding:18px 24px;font-size:18px;font-weight:700;">أكاديمية درجات · Daradjat Academy</div>
-  <div style="background:#ffffff;border:1px solid #dbe9ea;border-top:none;border-radius:0 0 16px 16px;padding:24px;">
-    <h1 style="margin:0 0 16px;font-size:19px;color:#075d68;">${esc(title)}</h1>
+<body style="margin:0;padding:0;background:#F8FAFC;">
+<div dir="ltr" style="max-width:600px;margin:0 auto;padding:24px 16px;font-family:Tahoma,Arial,sans-serif;text-align:left;">
+  <div style="background:#0F172A;color:#ffffff;border-radius:16px 16px 0 0;padding:18px 24px;font-size:18px;font-weight:700;">W School</div>
+  <div style="background:#ffffff;border:1px solid #E2E8F0;border-top:none;border-radius:0 0 16px 16px;padding:24px;">
+    <h1 style="margin:0 0 16px;font-size:19px;color:#0F172A;">${esc(title)}</h1>
     ${body}${button}
   </div>
-  <p style="margin:14px 4px 0;font-size:12px;color:#6b8388;">رسالة آلية من منصة أكاديمية درجات — لا تردّ عليها.</p>
+  <p style="margin:14px 4px 0;font-size:12px;color:#6b8388;">This is an automated message from W School. Please do not reply.</p>
 </div>
 </body>
 </html>`;
@@ -97,7 +97,7 @@ function itemsList(items: NotificationData['items']): string {
         `<li style="margin:0 0 6px;">${item.teacherName ? `<strong>${esc(item.teacherName)}</strong> — ` : ''}${esc(item.groupName)} · ${esc(item.subjectName)}${item.courseName ? ` (${esc(item.courseName)})` : ''}</li>`,
     )
     .join('');
-  return `<ul style="margin:0 0 14px;padding:0 20px 0 0;font-size:15px;line-height:1.9;color:#243b42;">${rows}</ul>`;
+  return `<ul style="margin:0 0 14px;padding:0 0 0 20px;font-size:15px;line-height:1.9;color:#243b42;">${rows}</ul>`;
 }
 
 function itemsText(items: NotificationData['items']): string {
@@ -127,22 +127,22 @@ export function renderEmail(
   appUrl: string | null,
 ): RenderedEmail {
   const hello = data.recipientName
-    ? `السلام عليكم ${esc(data.recipientName)}،`
-    : 'السلام عليكم،';
-  const week = `أسبوع ${esc(data.weekStart)}`;
+    ? `Hello ${esc(data.recipientName)},`
+    : 'Hello,';
+  const week = `week of ${esc(data.weekStart)}`;
   const where = `<strong>${esc(data.groupName)}</strong> · ${esc(data.subjectName)}`;
   const deadline = data.deadlineText
     ? `${esc(data.deadlineText)}${data.timezone ? ` (${esc(data.timezone)})` : ''}`
     : '';
   const teacherCta = appUrl
     ? {
-        label: 'فتح التقرير الأسبوعي',
+        label: 'Open weekly report',
         // Opens the teacher platform directly on its weekly-report page.
         url: `${appUrl}/pages/teacher.html#weekly-report`,
       }
     : null;
   const reviewerCta = appUrl
-    ? { label: 'فتح المنصة', url: `${appUrl}/index.html` }
+    ? { label: 'Open W School', url: `${appUrl}/index.html` }
     : null;
 
   let subject: string;
@@ -154,104 +154,104 @@ export function renderEmail(
   switch (type) {
     case NOTIFICATION_TYPES.REMINDER:
       subject =
-        `تذكير: أكمل تقريرك الأسبوعي — آخر أجل ${data.deadlineText ?? ''}`.trim();
-      title = 'تذكير بالتقرير الأسبوعي';
+        `Reminder: complete your weekly report — deadline ${data.deadlineText ?? ''}`.trim();
+      title = 'Weekly report reminder';
       paragraphs = [
         hello,
-        `يُرجى إكمال وإرسال التقرير الأسبوعي (${week}) لكل مجموعة من المجموعات التالية:`,
+        `Please complete and submit your weekly report (${week}) for each of the following groups:`,
         itemsList(data.items),
-        `آخر أجل للإرسال: <strong>${deadline}</strong>.`,
-        'يتضمن التقرير ما تم تدريسه في الحصة السابقة وخطة الحصة القادمة. اضغط الزر أدناه لفتح صفحة التقرير مباشرة.',
+        `Submission deadline: <strong>${deadline}</strong>.`,
+        'The report covers the previous session and the plan for the upcoming session. Use the button below to open the report page.',
       ];
       listText = itemsText(data.items);
       break;
     case NOTIFICATION_TYPES.OVERDUE:
-      subject = `تقرير أسبوعي متأخر — ${data.weekStart ?? ''}`.trim();
-      title = 'تقرير أسبوعي متأخر';
+      subject = `Overdue weekly report — ${data.weekStart ?? ''}`.trim();
+      title = 'Overdue weekly report';
       paragraphs = [
         hello,
-        `انقضى أجل التقرير الأسبوعي (${week}) يوم <strong>${deadline}</strong> ولم يُرسَل بعد للمجموعات التالية:`,
+        `The weekly report deadline (${week}) passed on <strong>${deadline}</strong>. Reports are still missing for the following groups:`,
         itemsList(data.items),
-        'يُرجى إرساله في أقرب وقت؛ سيُسجَّل كتقرير متأخر.',
+        'Please submit the report as soon as possible. It will be recorded as late.',
       ];
       listText = itemsText(data.items);
       break;
     case NOTIFICATION_TYPES.SUBMITTED:
-      subject = `${data.isResubmission ? 'إعادة إرسال تقرير أسبوعي' : 'تقرير أسبوعي جديد'} — ${data.teacherName ?? ''} · ${data.groupName ?? ''}`;
+      subject = `${data.isResubmission ? 'Weekly report resubmitted' : 'New weekly report'} — ${data.teacherName ?? ''} · ${data.groupName ?? ''}`;
       title = data.isResubmission
-        ? 'أُعيد إرسال تقرير أسبوعي بعد التصحيح'
-        : 'تم إرسال تقرير أسبوعي';
+        ? 'Weekly report resubmitted after correction'
+        : 'Weekly report submitted';
       paragraphs = [
         hello,
-        `${data.isResubmission ? 'أعاد' : 'أرسل'} الأستاذ <strong>${esc(data.teacherName)}</strong> تقريره الأسبوعي (${week}) لـ ${where}.`,
+        `Teacher <strong>${esc(data.teacherName)}</strong> ${data.isResubmission ? 'resubmitted' : 'submitted'} a weekly report (${week}) for ${where}.`,
         ...(data.isLate
-          ? ['<strong>ملاحظة:</strong> أُرسل هذا التقرير بعد انقضاء الأجل.']
+          ? ['<strong>Note:</strong> This report was submitted after the deadline.']
           : []),
-        'يمكنكم الاطلاع عليه ومراجعته من المنصة.',
+        'You can view and review it on the platform.',
       ];
       cta = reviewerCta;
       break;
     case NOTIFICATION_TYPES.CONFIRMATION:
-      subject = `تم استلام تقريرك الأسبوعي — ${data.groupName ?? ''}`;
-      title = 'تم استلام تقريرك الأسبوعي';
+      subject = `Your weekly report has been received — ${data.groupName ?? ''}`;
+      title = 'Your weekly report has been received';
       paragraphs = [
         hello,
-        `استلمنا تقريرك الأسبوعي (${week}) لـ ${where}.`,
+        `We received your weekly report (${week}) for ${where}.`,
         ...(data.isLate
-          ? ['سُجّل هذا التقرير كتقرير متأخر لأنه أُرسل بعد الأجل.']
+          ? ['This report was recorded as late because it was submitted after the deadline.']
           : []),
-        'ستصلك رسالة إن احتاج التقرير إلى تصحيح.',
+        'You will receive a message if the report needs correction.',
       ];
       break;
     case NOTIFICATION_TYPES.RETURNED:
-      subject = `تقريرك الأسبوعي يحتاج إلى تصحيح — ${data.groupName ?? ''}`;
-      title = 'أُعيد تقريرك الأسبوعي للتصحيح';
+      subject = `Your weekly report needs correction — ${data.groupName ?? ''}`;
+      title = 'Your weekly report was returned for correction';
       paragraphs = [
         hello,
-        `أعاد ${esc(data.reviewerName ?? 'المراجِع')} تقريرك الأسبوعي (${week}) لـ ${where} للتصحيح.`,
-        `<strong>ملاحظة المراجِع:</strong> ${esc(data.note ?? '—')}`,
-        'يُرجى تصحيح التقرير ثم إعادة إرساله من المنصة.',
+        `${esc(data.reviewerName ?? 'The reviewer')} returned your weekly report (${week}) for ${where} for correction.`,
+        `<strong>Reviewer note:</strong> ${esc(data.note ?? '—')}`,
+        'Please correct the report and resubmit it on the platform.',
       ];
       break;
     case NOTIFICATION_TYPES.RETURNED_COPY:
-      subject = `أُعيد تقرير أسبوعي للتصحيح — ${data.teacherName ?? ''} · ${data.groupName ?? ''}`;
-      title = 'أُعيد تقرير أسبوعي للتصحيح';
+      subject = `Weekly report returned for correction — ${data.teacherName ?? ''} · ${data.groupName ?? ''}`;
+      title = 'Weekly report returned for correction';
       paragraphs = [
         hello,
-        `أعاد ${esc(data.reviewerName ?? 'المراجِع')} التقرير الأسبوعي (${week}) للأستاذ <strong>${esc(data.teacherName)}</strong> — ${where} — للتصحيح.`,
-        `<strong>ملاحظة المراجِع:</strong> ${esc(data.note ?? '—')}`,
+        `${esc(data.reviewerName ?? 'The reviewer')} returned the weekly report (${week}) from teacher <strong>${esc(data.teacherName)}</strong> — ${where} — for correction.`,
+        `<strong>Reviewer note:</strong> ${esc(data.note ?? '—')}`,
       ];
       cta = reviewerCta;
       break;
     case NOTIFICATION_TYPES.REVIEWED:
-      subject = `تمت مراجعة تقريرك الأسبوعي — ${data.groupName ?? ''}`;
-      title = 'تمت مراجعة تقريرك الأسبوعي';
+      subject = `Your weekly report has been reviewed — ${data.groupName ?? ''}`;
+      title = 'Your weekly report has been reviewed';
       paragraphs = [
         hello,
-        `راجع ${esc(data.reviewerName ?? 'المراجِع')} تقريرك الأسبوعي (${week}) لـ ${where}.`,
+        `${esc(data.reviewerName ?? 'The reviewer')} reviewed your weekly report (${week}) for ${where}.`,
         ...(data.note
-          ? [`<strong>ملاحظة المراجِع:</strong> ${esc(data.note)}`]
+          ? [`<strong>Reviewer note:</strong> ${esc(data.note)}`]
           : []),
       ];
       break;
     case NOTIFICATION_TYPES.MISSING_DIGEST:
-      subject = `تقارير أسبوعية ناقصة (${(data.items ?? []).length}) — ${data.weekStart ?? ''}`;
-      title = 'تقارير أسبوعية لم تُرسَل في الأجل';
+      subject = `Missing weekly reports (${(data.items ?? []).length}) — ${data.weekStart ?? ''}`;
+      title = 'Weekly reports not submitted by the deadline';
       paragraphs = [
         hello,
-        `انقضى أجل التقارير الأسبوعية (${week}) يوم <strong>${deadline}</strong>. التقارير التالية لم تُرسَل بعد:`,
+        `The weekly report deadline (${week}) passed on <strong>${deadline}</strong>. The following reports have not yet been submitted:`,
         itemsList(data.items),
       ];
       listText = itemsText(data.items);
       cta = reviewerCta;
       break;
     case NOTIFICATION_TYPES.TEST:
-      subject = 'رسالة تجريبية — أكاديمية درجات';
-      title = 'رسالة تجريبية';
+      subject = 'Test email — W School';
+      title = 'Test email';
       paragraphs = [
         hello,
-        'هذه رسالة تجريبية أُرسلت من لوحة المسؤول الأعلى للتأكد من أن إعدادات البريد الإلكتروني تعمل.',
-        'إذا وصلتك هذه الرسالة فالإرسال يعمل. لا حاجة لأي إجراء.',
+        'This test email was sent from the Super Admin dashboard to verify email configuration.',
+        'If you received this email, delivery is working. No action is required.',
       ];
       cta = reviewerCta;
       break;

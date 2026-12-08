@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Req, Res } from '@nestjs/common';
+import { Body, Controller, Get, Header, Post, Req, Res } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import {
   ApiBadRequestResponse,
@@ -54,6 +54,7 @@ export class AuthController {
 
   @Public()
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @Header('Cache-Control', 'no-store')
   @Post('login')
   @ApiOperation({
     summary: 'Authenticate with email and password',
@@ -117,6 +118,7 @@ export class AuthController {
 
   @Public() // يعمل بالكوكي، لا بالـ access token
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  @Header('Cache-Control', 'no-store')
   @Post('refresh')
   @ApiCookieAuth('refresh-token')
   @ApiOperation({
@@ -168,6 +170,7 @@ export class AuthController {
   }
 
   @Public()
+  @Header('Cache-Control', 'no-store')
   @Post('logout')
   @ApiCookieAuth('refresh-token')
   @ApiOperation({
@@ -196,6 +199,7 @@ export class AuthController {
     return { success: true };
   }
 
+  @Header('Cache-Control', 'no-store')
   @Post('logout-all')
   @Roles(...ALL_ROLES)
   @ApiBearerAuth('access-token')
@@ -229,6 +233,7 @@ export class AuthController {
     return { success: true };
   }
 
+  @Header('Cache-Control', 'no-store')
   @Get('me')
   @Roles(...ALL_ROLES)
   @ApiBearerAuth('access-token')

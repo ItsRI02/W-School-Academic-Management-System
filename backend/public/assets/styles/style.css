@@ -1,22 +1,12 @@
-/* ============================================================
-   نظام الألوان — مشتق من الشعار (assets/imges/logo.jpeg) ومن صفحة تسجيل
-   الدخول (style_login.css) ليكون النظام موحّداً عبر التطبيق كله:
-     فيروزي فاتح  #28b8b5  (لون الشعار الأساسي)
-     بترولي متوسط #087b7f
-     بترولي داكن  #075d68  (الأشكال الداكنة في الشعار / الشريط الجانبي)
-     برتقالي      #f6a51c  (برتقالي الشعار)
-     أصفر         #ffc32b
-     أحمر         #ef3c31  (أحمر الشعار)
-     حبر          #173f48   ورمادي #789097   وحدود #dfeaea
-   ============================================================ */
+
 :root {
-    --teal-900: #075d68;
-    --teal-800: #087b7f;
-    --teal-700: #0d9391;
-    --teal-500: #28b8b5;
-    --teal-300: #7fd8d6;
-    --teal-200: #b8ebe9;
-    --teal-100: #e8f8f7;
+    --teal-900: #0F172A;
+    --teal-800: #4338CA;
+    --teal-700: #4F46E5;
+    --teal-500: #4F46E5;
+    --teal-300: #A5B4FC;
+    --teal-200: #C7D2FE;
+    --teal-100: #EEF2FF;
     --coral-500: #ef3c31;
     --coral-200: #f7b3ad;
     --coral-100: #fff4f2;
@@ -24,30 +14,29 @@
     --amber-400: #ffc32b;
     --amber-200: #ffd98a;
     --amber-100: #fdf0d7;
-    --ink: #173f48;
-    --ink-soft: #789097;
-    --ink-faint: #9aadaf;
-    --line: #dfeaea;
+    --ink: #0F172A;
+    --ink-soft: #64748B;
+    --ink-faint: #94A3B8;
+    --line: #E2E8F0;
     --radius: 14px;
-    --shadow: 0 1px 2px rgba(7,93,104,.05), 0 6px 18px rgba(7,93,104,.06);
+    --shadow: 0 1px 2px rgba(15,23,42,.05), 0 6px 18px rgba(15,23,42,.06);
 
-    --bg-surface: #f7fbfb;
+    --bg-surface: #F8FAFC;
     --bg-paper: #FFFFFF;
     --text-main: var(--ink);
     --text-muted: var(--ink-soft);
     --border-color: var(--line);
-    --primary: #28b8b5;
-    --primary-hover: #087b7f;
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
 }
 
-/* الوضع الداكن بنفس درجات الإضاءة السابقة لكن بميل بترولي بدل الرمادي الأزرق،
-   حتى يبقى متناسقاً مع ألوان الشعار. */
+
 body.dark-mode {
-    --bg-surface: #062a30;
-    --bg-paper: #0c3b43;
-    --text-main: #eaf7f7;
-    --text-muted: #9dbabd;
-    --border-color: #14535c;
+    --bg-surface: #0F172A;
+    --bg-paper: #1E293B;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --border-color: #334155;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.4);
     --coral-200: #7f3428;
     --amber-200: #7a5410;
@@ -59,10 +48,7 @@ body.dark-mode {
     box-sizing: border-box;
 }
 
-/* توحيد مؤشر التركيز عبر كل عناصر التحكم — العناصر التفاعلية كانت تُلغي
-   outline الافتراضي دون بديل مرئي، فلا يظهر أي تركيز عند التنقل بلوحة
-   المفاتيح. focus-visible لا يظهر عند النقر بالفأرة، فقط عند التنقل الحقيقي
-   بلوحة المفاتيح. */
+
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -143,12 +129,12 @@ body {
 }
 
 .sidebar.collapsed .navitem.active {
-    background: #49a78533;
-    border-color: #49a7854d;
+    background: #4F46E533;
+    border-color: #4F46E54D;
 }
 
 .sidebar.collapsed .navitem:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255,255,255, 0.1);
     transform: none;
 }
 
@@ -157,7 +143,7 @@ body {
 }
 
 .sidebar.collapsed .sidebar-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(255,255,255, 0.05);
     padding-top: 8px;
 }
 
@@ -252,14 +238,14 @@ nav.navlist {
 
 .navlist::-webkit-scrollbar { width: 4px; }
 .navlist::-webkit-scrollbar-track { background: transparent; }
-.navlist::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
-.navlist::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
+.navlist::-webkit-scrollbar-thumb { background: rgba(255,255,255, 0.15); border-radius: 4px; }
+.navlist::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255, 0.25); }
 
 .navlabel {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 1.2px;
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255,255,255, 0.3);
     padding: 12px 12px 6px;
     transition: opacity 0.3s, width 0.3s;
 }
@@ -288,15 +274,15 @@ nav.navlist {
 
 .navitem:hover {
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255,255,255, 0.07);
     transform: translateX(-3px);
 }
 
 .navitem.active {
-    background: #49a78533;
+    background: #4F46E533;
     color: #ffffff;
     font-weight: 600;
-    border: 1px solid rgba(86, 76, 243, 0.3);
+    border: 1px solid rgba(79,70,229, 0.3);
 }
 
 .navitem.active i { color: #fff; }
@@ -462,7 +448,7 @@ nav.navlist {
     background: var(--primary);
     color: white;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(86, 76, 243, 0.3);
+    box-shadow: 0 4px 12px rgba(79,70,229, 0.3);
 }
 
 .lang-btn .lang-icon { font-size: 16px; order: 2; }
@@ -563,7 +549,7 @@ nav.navlist {
     opacity: 0.25;
 }
 
-.stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 20, 40, 0.06); }
+.stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,20,40, 0.06); }
 
 .stat-card .label {
     font-size: 13px;
@@ -769,7 +755,7 @@ nav.navlist {
     min-height: 8px;
     transition: height 0.3s ease, background 0.2s;
     position: relative;
-    box-shadow: 0 2px 6px rgba(42, 109, 244, 0.2);
+    box-shadow: 0 2px 6px rgba(42,109,244, 0.2);
 }
 
 .bar-item:nth-child(1) .bar { background: var(--primary); }
@@ -824,7 +810,7 @@ nav.navlist {
     transition: transform 0.2s ease, box-shadow 0.3s ease;
 }
 
-.card-groupes:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(42, 109, 244, 0.10); }
+.card-groupes:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(42,109,244, 0.10); }
 
 .card-groupes h2 {
     font-size: 1.5rem;
@@ -963,7 +949,7 @@ nav.navlist {
     transition: box-shadow 0.3s ease;
 }
 
-.nav-bottom:hover { box-shadow: 0 12px 40px rgba(42, 109, 244, 0.08); }
+.nav-bottom:hover { box-shadow: 0 12px 40px rgba(42,109,244, 0.08); }
 
 .nav-item {
     display: flex;
@@ -1011,7 +997,7 @@ nav.navlist {
     box-shadow: var(--shadow);
 }
 
-.teacher-card:hover { border-color: var(--teal-300); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06); }
+.teacher-card:hover { border-color: var(--teal-300); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0, 0.06); }
 
 .teacher-card .card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding-left: 70px; }
 
@@ -1167,7 +1153,7 @@ nav.navlist {
     white-space: nowrap;
 }
 
-.btn-add:hover { background: var(--primary-hover); transform: scale(1.03); box-shadow: 0 8px 20px rgba(86, 76, 243, 0.3); }
+.btn-add:hover { background: var(--primary-hover); transform: scale(1.03); box-shadow: 0 8px 20px rgba(79,70,229, 0.3); }
 .btn-add:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 .btn-add i { font-size: 16px; }
 
@@ -1230,7 +1216,7 @@ tr:hover td { background: var(--bg-surface); }
 .badge.green { background: var(--teal-100); color: var(--teal-800); border: 1px solid var(--teal-200); }
 .badge.yellow { background: var(--amber-100); color: var(--amber-500); border: 1px solid var(--amber-500); }
 .badge.red { background: var(--coral-100); color: var(--coral-500); border: 1px solid var(--coral-500); }
-.badge.blue { background: #dff1f3; color: #075d68; border: 1px solid #b7dde2; }
+.badge.blue { background: #dff1f3; color: #0F172A; border: 1px solid #b7dde2; }
 .badge.gray { background: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border-color); }
 .badge.paid { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
 .badge.unpaid { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
@@ -1254,22 +1240,22 @@ tr:hover td { background: var(--bg-surface); }
 .btn-delete:hover { background: var(--coral-500); color: white; }
 .action-btns .btn-view { background: var(--bg-surface); color: var(--primary); }
 .action-btns .btn-view:hover { background: var(--primary); color: white; }
-.btn-print { background: #dff1f3; color: #075d68; }
-.btn-print:hover { background: #075d68; color: #fff; }
+.btn-print { background: #dff1f3; color: #0F172A; }
+.btn-print:hover { background: #0F172A; color: #fff; }
 .btn-barcode { background: var(--amber-100); color: #92610b; }
 .btn-barcode:hover { background: var(--amber-500); color: #fff; }
 
 .btn-mark {
     background: linear-gradient(135deg, var(--teal-700), var(--teal-800));
     color: #fff;
-    box-shadow: 0 2px 8px rgba(25, 59, 71, 0.28);
+    box-shadow: 0 2px 8px rgba(25,59,71, 0.28);
     display: inline-flex;
     align-items: center;
     gap: 6px;
 }
 .btn-mark i { font-size: 11px; }
-.btn-mark:hover { background: linear-gradient(135deg, var(--teal-800), var(--teal-900)); box-shadow: 0 4px 12px rgba(25, 59, 71, 0.35); transform: translateY(-1px); }
-.btn-mark:active { transform: translateY(0); box-shadow: 0 2px 6px rgba(25, 59, 71, 0.28); }
+.btn-mark:hover { background: linear-gradient(135deg, var(--teal-800), var(--teal-900)); box-shadow: 0 4px 12px rgba(25,59,71, 0.35); transform: translateY(-1px); }
+.btn-mark:active { transform: translateY(0); box-shadow: 0 2px 6px rgba(25,59,71, 0.28); }
 
 .attendance-marked {
     display: inline-flex;
@@ -1306,7 +1292,7 @@ tr:hover td { background: var(--bg-surface); }
     transition: 0.25s;
 }
 
-.group-card:hover { transform: translateY(-4px); border-color: var(--teal-300); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06); }
+.group-card:hover { transform: translateY(-4px); border-color: var(--teal-300); box-shadow: 0 12px 30px rgba(0,0,0, 0.06); }
 .group-card .group-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
 .group-card .group-name { font-family: 'Baloo 2', sans-serif; font-size: 17px; color: var(--text-main); }
 
@@ -1341,7 +1327,7 @@ tr:hover td { background: var(--bg-surface); }
     transition: 0.25s;
 }
 
-.program-card:hover { transform: translateY(-4px); border-color: var(--teal-300); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06); }
+.program-card:hover { transform: translateY(-4px); border-color: var(--teal-300); box-shadow: 0 12px 30px rgba(0,0,0, 0.06); }
 .program-card .program-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
 
 .program-card .program-icon {
@@ -1375,12 +1361,12 @@ tr:hover td { background: var(--bg-surface); }
     transition: 0.25s;
 }
 
-.module-card:hover { transform: translateY(-4px); border-color: var(--teal-300); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06); }
+.module-card:hover { transform: translateY(-4px); border-color: var(--teal-300); box-shadow: 0 12px 30px rgba(0,0,0, 0.06); }
 .module-card .module-top { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 8px; }
 
 .module-card .module-icon {
     width: 40px; height: 40px; border-radius: 10px;
-    background: #dff1f3; color: #075d68;
+    background: #dff1f3; color: #0F172A;
     display: flex; align-items: center; justify-content: center;
     font-size: 18px; flex-shrink: 0;
 }
@@ -1489,7 +1475,7 @@ tr:hover td { background: var(--bg-surface); }
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0,0,0, 0.5);
     backdrop-filter: blur(6px);
     z-index: 1000;
     justify-content: center;
@@ -1505,7 +1491,7 @@ tr:hover td { background: var(--bg-surface); }
     width: 100%;
     padding: 30px 35px;
     border-radius: 28px;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 30px 60px rgba(0,0,0, 0.3);
     animation: slideUp 0.3s ease;
     max-height: 90vh;
     overflow-y: auto;
@@ -1673,7 +1659,7 @@ tr:hover td { background: var(--bg-surface); }
 }
 .empty-state i { font-size: 48px; display: block; margin-bottom: 16px; opacity: 0.4; }
 
-/* ================= ADDED: حالات API (تحميل / خطأ / لا بيانات) ================= */
+
 .state-box {
     grid-column: 1/-1;
     text-align: center;
@@ -1690,7 +1676,7 @@ tr:hover td { background: var(--bg-surface); }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ================= ADDED: نماذج ================= */
+
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 5px; display: block; line-height: 1.5; }
 .readonly-code {
@@ -1755,9 +1741,9 @@ body.dark-mode .readonly-code { color: var(--teal-300) !important; }
     padding: 3px 10px; border-radius: 20px;
 }
 .chip.teal { background: var(--teal-100); color: var(--teal-800); border-color: var(--teal-200); }
-.chip.blue { background: #dff1f3; color: #075d68; border-color: #b7dde2; }
+.chip.blue { background: #dff1f3; color: #0F172A; border-color: #b7dde2; }
 
-/* ================= ADDED: قسم الحضور ================= */
+
 .scan-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 24px; align-items: start; }
 
 .scan-box {
@@ -1787,7 +1773,7 @@ body.dark-mode .readonly-code { color: var(--teal-300) !important; }
     outline: none;
     transition: 0.2s;
 }
-.scan-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(86,76,243,0.12); }
+.scan-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79,70,229,0.12); }
 
 .scan-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
 
@@ -1817,18 +1803,18 @@ body.dark-mode .result-info .r-time { color: var(--teal-300); }
 
 .att-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 22px; }
 
-/* ================= ADDED: الرسائل ================= */
+
 .msg-text-cell { max-width: 420px; color: var(--text-muted); font-size: 13.5px; line-height: 1.7; }
 
-/* ================= ADDED: الطباعة ================= */
+
 #printArea { display: none; }
 
 .print-sheet { direction: rtl; font-family: 'Cairo', sans-serif; color: #000; background: #fff; padding: 6mm; }
-.print-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #075d68; padding-bottom: 10px; margin-bottom: 20px; }
-.print-header .p-brand { font-size: 22px; font-weight: 800; color: #075d68; }
+.print-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #0F172A; padding-bottom: 10px; margin-bottom: 20px; }
+.print-header .p-brand { font-size: 22px; font-weight: 800; color: #0F172A; }
 .print-header .p-sub { font-size: 12px; color: #444; margin-top: 2px; }
 .print-header .p-meta { font-size: 12px; color: #444; text-align: left; }
-.print-title { font-size: 18px; font-weight: 800; text-align: center; margin: 6px 0 18px; color: #075d68; }
+.print-title { font-size: 18px; font-weight: 800; text-align: center; margin: 6px 0 18px; color: #0F172A; }
 
 .print-top { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 18px; }
 .print-photo { width: 110px; height: 130px; border: 1px solid #999; object-fit: cover; flex-shrink: 0; }
@@ -1847,118 +1833,89 @@ table.print-table td.lbl { background: #eef6f6; font-weight: 700; width: 34%; wh
 .print-sign .dots { margin-top: 10px; font-weight: 400; letter-spacing: 1px; color: #333; word-break: break-all; }
 .print-footer { margin-top: 26px; border-top: 1px solid #999; padding-top: 8px; font-size: 11px; color: #555; text-align: center; }
 
-/* ------- بطاقة معلومات الطالب (مطابقة لنموذج form_daradjat.pdf) -------
-   مضغوطة عمداً (هوامش صغيرة) لتبقى الاستمارة كاملة — بما فيها الإمضاء —
-   في صفحة A4 واحدة دائماً. */
-/* 186mm = عرض A4 القابل للطباعة (210mm − هامشَي @page 12mm). كان 190mm أي
-   أعرض من الورقة بـ4mm، ما يسبب فيضاً أفقياً يُقصّ بـ overflow:hidden. */
+
+
 .pc-sheet { position: relative; max-width: 186mm; margin: 0 auto; overflow: hidden; padding-bottom: 8mm; }
 
-.pc-corner-tl { position: absolute; top: -28mm; left: -30mm; width: 62mm; height: 62mm; border-radius: 50%; background: #28b8b5; z-index: 0; }
-.pc-corner-br { position: absolute; bottom: -6mm; right: -10mm; width: 38mm; height: 38mm; border-radius: 50%; background: #28b8b5; z-index: 0; }
+.pc-corner-tl { position: absolute; top: -28mm; left: -30mm; width: 62mm; height: 62mm; border-radius: 50%; background: #4F46E5; z-index: 0; }
+.pc-corner-br { position: absolute; bottom: -6mm; right: -10mm; width: 38mm; height: 38mm; border-radius: 50%; background: #4F46E5; z-index: 0; }
 .pc-corner-br::before { content: ''; position: absolute; bottom: 10mm; right: -4mm; width: 24mm; height: 24mm; border-radius: 50%; background: #ef3c31; }
 .pc-corner-br::after { content: ''; position: absolute; bottom: -4mm; right: 10mm; width: 17mm; height: 17mm; border-radius: 50%; background: #f6a51c; }
 
 .pc-header { position: relative; z-index: 1; direction: ltr; display: flex; justify-content: space-between; align-items: flex-start; min-height: 18mm; padding-top: 3mm; }
-.pc-country { direction: rtl; font-size: 11px; font-weight: 600; color: #789097; margin-top: 4mm; }
-/* مربع الصورة الشخصية: مساحة فارغة تُلصق فيها الصورة يدوياً بعد الطباعة —
-   لا صورة رقمية ولا نص بداخله، فقط إطار واضح للطباعة. يشغل موضع "الجزائر"
-   السابق أعلى يسار الاستمارة (‎.pc-header‎ بـ direction:ltr، فأول عنصر يقع
-   يساراً). المقاس 35×45mm = مقاس صورة جواز السفر القياسي. الخلفية بيضاء
-   لأنه يقع فوق الدائرة الزخرفية ‎.pc-corner-tl‎. */
-.pc-photo-box { width: 35mm; height: 45mm; border: 1px solid #789097; border-radius: 2mm; background: #fff; flex-shrink: 0; }
+.pc-country { direction: rtl; font-size: 11px; font-weight: 600; color: #64748B; margin-top: 4mm; }
+
+.pc-photo-box { width: 35mm; height: 45mm; border: 1px solid #64748B; border-radius: 2mm; background: #fff; flex-shrink: 0; }
 .pc-brand-row { direction: ltr; display: flex; align-items: flex-start; gap: 8px; }
 .pc-logo-badge { width: 18mm; height: 18mm; margin-top: 2mm; background: #fff; border-radius: 4mm; box-shadow: 0 2px 6px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .pc-logo-badge img { width: 13mm; height: 13mm; object-fit: contain; }
 .pc-brand-block { direction: rtl; text-align: right; padding-top: 2mm; }
-.pc-brand-ar { font-size: 19px; font-weight: 800; color: #075d68; line-height: 1.2; }
+.pc-brand-ar { font-size: 19px; font-weight: 800; color: #0F172A; line-height: 1.2; }
 .pc-brand-en { font-size: 12px; font-weight: 700; color: #ef3c31; margin-top: 1px; }
 
 .pc-bar { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; height: 4px; margin: 5mm 0 4mm; }
 .pc-bar .seg-red { width: 26px; height: 100%; border-radius: 3px; background: #ef3c31; }
 .pc-bar .seg-orange { width: 26px; height: 100%; border-radius: 3px; background: #f6a51c; }
-.pc-bar .seg-teal { flex: 1; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #087b7f, #28b8b5); }
+.pc-bar .seg-teal { flex: 1; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #4338CA, #4F46E5); }
 
 .pc-title-wrap { position: relative; z-index: 1; text-align: right; margin: 0 0 4mm; }
-.pc-title { font-size: 19px; font-weight: 800; color: #173f48; }
+.pc-title { font-size: 19px; font-weight: 800; color: #0F172A; }
 .pc-dots { display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px; }
 .pc-dots span { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
-.pc-dots span:nth-child(1) { background: #28b8b5; }
+.pc-dots span:nth-child(1) { background: #4F46E5; }
 .pc-dots span:nth-child(2) { background: #f6a51c; }
 .pc-dots span:nth-child(3) { background: #ef3c31; }
 
 .pc-section { position: relative; z-index: 1; margin-bottom: 5mm; }
-.pc-section-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #173f48; margin-bottom: 2.5mm; }
+.pc-section-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #0F172A; margin-bottom: 2.5mm; }
 .pc-section-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
-.pc-section-dot.teal { background: #28b8b5; }
+.pc-section-dot.teal { background: #4F46E5; }
 .pc-section-dot.orange { background: #f6a51c; }
 .pc-section-dot.red { background: #ef3c31; }
-.pc-section-line { height: 1px; background: #dfeaea; margin: -1mm 0 2.5mm; }
+.pc-section-line { height: 1px; background: #E2E8F0; margin: -1mm 0 2.5mm; }
 
 .pc-fields { display: flex; flex-wrap: wrap; gap: 10px; }
 .pc-field { flex: 1 1 45%; min-width: 150px; }
 .pc-field.full { flex: 1 1 100%; }
-.pc-field-label { font-size: 11px; font-weight: 700; color: #789097; margin-bottom: 3px; }
-.pc-field-box { border: 1px solid #dfeaea; border-radius: 7px; padding: 6px 12px; min-height: 14px; font-size: 13px; font-weight: 700; color: #173f48; background: #f8fbfb; }
+.pc-field-label { font-size: 11px; font-weight: 700; color: #64748B; margin-bottom: 3px; }
+.pc-field-box { border: 1px solid #E2E8F0; border-radius: 7px; padding: 6px 12px; min-height: 14px; font-size: 13px; font-weight: 700; color: #0F172A; background: #F8FAFC; }
 
 .pc-rules-list { display: flex; flex-direction: column; gap: 6px; }
-.pc-rule-item { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: #173f48; }
-.pc-rule-box { flex-shrink: 0; width: 12px; height: 12px; margin-top: 1px; border: 1.4px solid #789097; border-radius: 3px; }
+.pc-rule-item { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: #0F172A; }
+.pc-rule-box { flex-shrink: 0; width: 12px; height: 12px; margin-top: 1px; border: 1.4px solid #64748B; border-radius: 3px; }
 
 .pc-confirm-note { font-size: 11.5px; color: #777; text-align: center; margin-bottom: 4mm; }
 .pc-sign-grid { display: flex; justify-content: space-between; gap: 30px; }
 .pc-sign-field { flex: 1; }
-.pc-sign-field .pc-sign-label { font-size: 12.5px; font-weight: 800; color: #173f48; margin-bottom: 14px; }
+.pc-sign-field .pc-sign-label { font-size: 12.5px; font-weight: 800; color: #0F172A; margin-bottom: 14px; }
 .pc-sign-line { border-bottom: 1px solid #999; height: 1px; }
 
 .pc-footer { position: relative; z-index: 1; margin-top: 4mm; border-top: 1px solid #eee; padding-top: 6px; text-align: center; }
 .pc-footer .pc-footer-tagline { font-size: 10.5px; color: #9AA0A4; }
 
-/* بطاقة الباركود: ملصق فعلي أفقي 55×25mm (مقاس الصفحة يُحقن من doPrint)،
-   لا A4 — الحجم هنا ثابت بالمليمتر بدل عرض A4 الفضفاض السابق. الباركود
-   SVG متجهي وليس صورة نقطية، فتصغيره عبر CSS هنا لا يفقده أي دقة طباعة:
-   الطابعة ترسمه من جديد بحجمه الفعلي على الصفحة تماماً كما لو أُنشئ بهذا
-   الحجم مباشرة من JsBarcode — لذلك بقيت إعدادات BarcodeGen.toSvg كما هي
-   بلا أي تعديل. الارتفاع هو الثابت هنا (لا العرض) كي يبقى ارتفاع الباركود
-   متسقاً بين كل الطلاب مهما اختلف طول "رمز الطالب"، والعرض يتبعه تلقائياً
-   بنفس نسبة الأبعاد الأصلية (بلا أي تشويه لعرض الأعمدة يضرّ بقابلية المسح).
-   ثلاثة عناصر منفصلة تماماً (باركود / اسم / رمز) كما كانت. */
-/* بلا "page: label": اسم الصفحة المختلف كان يفرض فاصلاً قبل الملصق فيولّد صفحة
-   A4 فارغة. مقاس صفحة الملصق يُحقن الآن من doPrint('...','label') وقت الطباعة. */
+
+
 .print-sheet.barcode-sheet { width: 55mm; height: 25mm; padding: 0; margin: 0; }
 .barcode-card { width: 55mm; height: 25mm; margin: 0; padding: 1mm 2mm; box-sizing: border-box; border: none; text-align: center; overflow: hidden; display: flex; flex-direction: column; align-items: stretch; justify-content: center; }
 .barcode-card .barcode-img { display: flex; justify-content: center; }
-/* max-width = 51mm = 55mm − هامشَي .barcode-card (2mm يميناً و2mm يساراً).
-   الارتفاع وحده كان يحدّد الحجم، والعرض يتبع نسبة الأبعاد؛ فكلما طال "رمز
-   الطالب" ازداد عدد أعمدة CODE128 وازداد العرض الناتج. عند تجاوزه 51mm كان
-   overflow:hidden في .barcode-card يقصّ طرف الباركود فيصبح غير قابل للمسح
-   (يبدأ القصّ عند رمز بطول ~15 محرفاً، أي فرع برمز من 6 أحرف). مع max-width
-   يتقلّص الباركود كاملاً بنفس نسبة الأبعاد بدل أن يُقصّ — لا تشويه لعرض
-   الأعمدة، ولا فقدان لأي جزء من الرمز. الرموز الحالية (STU_CHL_0001 ≈ 43mm)
-   لا تبلغ هذا الحدّ أصلاً، فلا يتغيّر شيء في مظهرها. */
+
 .barcode-card .barcode-img svg { height: 13.5mm; width: auto; max-width: 51mm; display: block; margin: 0 auto; }
 .barcode-card .barcode-name { font-size: 2.6mm; font-weight: 800; color: #000; margin-top: 0.6mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; }
-.barcode-card .barcode-code { font-size: 2.2mm; font-weight: 700; color: #075d68; direction: ltr; letter-spacing: 0.2mm; margin-top: 0.4mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barcode-card .barcode-code { font-size: 2.2mm; font-weight: 700; color: #0F172A; direction: ltr; letter-spacing: 0.2mm; margin-top: 0.4mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media print {
     .app, .toast, .modal-overlay, .confirm-dialog, .toggle-btn-wrapper, .sidebar-backdrop { display: none !important; }
     #printArea { display: block !important; }
-    /* السبب الجذري للصفحة الثانية الفارغة: تخطيط الشاشة يفرض
-       min-height:100vh على body، وهذه القيمة تبقى سارية في وسائط الطباعة
-       فيُجبَر صندوق body على ارتفاع صفحة كامل مهما كان المحتوى أقصر. النتيجة:
-       فيض بضعة مليمترات خارج ورقة A4 (صفحة ثانية شبه فارغة للاستمارة)، وفيض
-       حادّ في ملصق الباركود الذي ارتفاع صفحته 25mm فقط. تحييدها هنا داخل
-       @media print لا يمسّ تخطيط الشاشة إطلاقاً. */
+    
     html, body { min-height: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
     #printArea { margin: 0 !important; padding: 0 !important; }
     body { background: #fff !important; color: #000 !important; }
     body.dark-mode { background: #fff !important; color: #000 !important; }
-    /* الافتراضي الساكن = A4. طباعة الملصق تحقن @page بمقاس 55×25mm من doPrint
-       فتتغلّب عليها (‏<style> يُضاف آخر <head>)، ثم تُزال بعد afterprint. */
+    
     @page { size: A4; margin: 12mm; }
     .print-sheet { padding: 0; margin: 0; }
 }
 
-/* خلفية القائمة الجانبية على الهاتف */
+
 .sidebar-backdrop {
     display: none;
     position: fixed;

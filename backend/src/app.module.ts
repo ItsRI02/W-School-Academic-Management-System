@@ -30,6 +30,7 @@ import { RolesGuard } from './auth/guards/roles.guard';
 
 import { PdfModule } from './pdf/pdf.module';
 import { WeeklyReportsModule } from './weekly-reports/weekly-reports.module';
+import { RegistrationModule } from './registration/registration.module';
 
 @Module({
   imports: [
@@ -37,8 +38,8 @@ import { WeeklyReportsModule } from './weekly-reports/weekly-reports.module';
       isGlobal: true,
     }),
 
-    // يقدّم ملفات الواجهة من backend/public على نفس الدومين.
-    // exclude ضرورية وإلا ابتلع الـ wildcard مسارات الـ API وأرجع HTML بدل JSON.
+    // Serve the frontend from backend/public on the same origin.
+    // Exclusions prevent the wildcard from returning HTML for API routes.
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
       exclude: [
@@ -62,10 +63,11 @@ import { WeeklyReportsModule } from './weekly-reports/weekly-reports.module';
         '/observations/{*splat}',
         '/teacher-ranks/{*splat}',
         '/weekly-reports/{*splat}',
+        '/registration/{*splat}',
       ],
     }),
 
-    // الحد الافتراضي لكل المسارات؛ @Throttle يشدّده على login/refresh
+    // Default rate limit for all routes; @Throttle tightens it for login/refresh.
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     PrismaModule,
     AuthModule,
@@ -86,12 +88,13 @@ import { WeeklyReportsModule } from './weekly-reports/weekly-reports.module';
     ObservationsModule,
     TeacherRanksModule,
     WeeklyReportsModule,
+    RegistrationModule,
     PdfModule,
   ],
   controllers: [AppController],
   providers: [
     AppService,
-    // مغلق افتراضياً: كل مسار محمي إلا ما عُلّم بـ @Public()
+    // Protected by default; only routes marked @Public() are public.
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },

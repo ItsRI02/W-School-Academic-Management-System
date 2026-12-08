@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>W School — Registration Requests</title>
+    <link rel="icon" href="../assets/imges/school_logo.png" />
+    <link rel="stylesheet" href="../assets/styles/review.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../assets/imges/school_logo.png" alt="W School" />
+      <div>
+        <strong>W School</strong
+        ><small>Admissions and account activation</small>
+      </div>
+      <a id="back" href="../index.html">Back to dashboard</a>
+    </header>
+    <main>
+      <h1>Registration Requests</h1>
+      <p class="muted">
+        Review verified applications, manage decisions, and activate existing
+        student accounts.
+      </p>
+      <div class="tabs">
+        <button id="requestsTab" aria-pressed="true">Applications</button
+        ><button id="studentsTab" aria-pressed="false">
+          Existing students
+        </button>
+      </div>
+      <section class="panel">
+        <form id="filters">
+          <label id="statusLabel"
+            >Status<select id="status">
+              <option value="PENDING">Pending approval</option>
+              <option value="AWAITING_EMAIL_VERIFICATION">
+                Awaiting email verification
+              </option>
+              <option value="APPROVED">Approved</option>
+              <option value="DENIED">Denied</option>
+              <option value="">All statuses</option>
+            </select></label
+          ><label id="searchLabel" hidden
+            >Search<input
+              id="search"
+              maxlength="100"
+              placeholder="Name or student code" /></label
+          ><button type="submit">Refresh / Search</button>
+        </form>
+        <p id="message" role="status" aria-live="polite"></p>
+        <div id="results"></div>
+        <div class="pager">
+          <button id="prev">Previous</button><span id="pageLabel"></span
+          ><button id="next">Next</button>
+        </div>
+      </section>
+      <dialog id="detail">
+        <div class="dialog-header">
+          <h2 id="detailTitle">Application details</h2>
+          <button id="close" type="button" class="secondary">Close</button>
+        </div>
+        <div id="detailBody"></div>
+        <div id="detailActions" class="actions"></div>
+        <p id="detailMessage" role="status" aria-live="polite"></p>
+      </dialog>
+    </main>
+    <script src="../assets/scripts/review.js"></script>
+  </body>
+</html>

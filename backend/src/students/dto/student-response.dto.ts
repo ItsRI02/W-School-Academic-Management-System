@@ -12,7 +12,7 @@ export class StudentResponseDto {
   @ApiProperty({
     description:
       'Human-readable code generated as STU_<branchCode>_<4-digit branch-scoped sequence>, unique across the academy.',
-    example: 'STU_CHL_0001',
+    example: 'STU_WAW_0001',
   })
   studentCode!: string;
 
@@ -33,7 +33,7 @@ export class StudentResponseDto {
 
   @ApiProperty({
     description: "Student's home address.",
-    example: 'Chlef, Algeria',
+    example: 'Warsaw, Poland',
   })
   address!: string;
 

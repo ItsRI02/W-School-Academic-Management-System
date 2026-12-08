@@ -42,6 +42,17 @@ enum EducationLevel {
   SECONDARY_3
   UNIVERSITY
   EMPLOYEE
+  // V3: Polish education options; existing values are retained unchanged.
+  PRIMARY_6
+  PRIMARY_7
+  PRIMARY_8
+  GENERAL_SECONDARY
+  TECHNICAL_SECONDARY
+  VOCATIONAL_SCHOOL
+  BACHELOR
+  MASTER
+  PHD
+  ADULT_LEARNER
 }
 
 enum DiscoverySource {
@@ -136,6 +147,7 @@ enum UserRole {
   ROBOTICS_MANAGER
   CODING_MANAGER
   LANGUAGES_MANAGER
+  STUDENT
 }
 
 // ---------------------------------------------------------------------------
@@ -159,6 +171,7 @@ model Branch {
   teachers Teacher[]
   rooms    Room[]
   groups   Group[]
+  registrationRequests RegistrationRequest[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -198,8 +211,13 @@ model User {
 
   cancelledAttendances Attendance[]
 
-  // Set only for teacher accounts — see Teacher.userId.
+  // Optional one-to-one academic profiles. Role/profile consistency is
+  // enforced by the account provisioning and authentication services.
   teacher      Teacher?
+  student      Student?
+  accountActivation AccountActivation?
+  reviewedRegistrations RegistrationRequest[] @relation("RegistrationReviewer")
+  approvedRegistration RegistrationRequest? @relation("RegistrationApprovedUser")
 
   reviewedWeeklyReports WeeklyReport[]      @relation("WeeklyReportReviewer")
   weeklyReportEvents    WeeklyReportEvent[]
@@ -239,6 +257,10 @@ model Student {
   id               String           @id @default(uuid())
   studentCode      String           @unique
 
+  // Existing students have no account until an administrator activates one.
+  userId           String?          @unique
+  user             User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+
   branchId         String
   branch           Branch           @relation(fields: [branchId], references: [id], onDelete: Restrict)
 
@@ -250,11 +272,13 @@ model Student {
   studentPhone     String?
   guardianPhone    String?
 
+  // Legacy V1/V2 fields: retain stored values; hide from V3 forms.
   medicalCondition String?
   discoverySource  DiscoverySource?
 
   educationLevel EducationLevel
 
+  // Legacy V1/V2 fields: never required by V3 registration.
   note              String?
   frenchFirstName   String?
   frenchLastName    String?
@@ -358,6 +382,7 @@ model Subject {
   teachingAssignments  TeachingAssignment[]
   teachers             TeacherSubject[]
   weeklyReports        WeeklyReport[]
+  registrationSubjects RegistrationRequestSubject[]
 
   createdAt            DateTime             @default(now())
   updatedAt            DateTime             @updatedAt
@@ -519,6 +544,10 @@ model Teacher {
   lastName             String
   phone                String?
   email                String?
+  // V3 application profile fields; nullable to preserve existing teachers.
+  dateOfBirth          DateTime?             @db.Date
+  address              String?
+  teachingExperience   String?
   isActive             Boolean              @default(true)
 
   // Login account. Optional: a teacher registered by an admin has no account
@@ -869,4 +898,109 @@ model Notification {
   @@index([status, nextAttemptAt])
   @@index([reportId])
   @@index([type, createdAt])
+}
+
+
+// ---------------------------------------------------------------------------
+// V3 registration and account provisioning foundation.
+// This schema does not expose public registration or activate accounts by itself.
+// ---------------------------------------------------------------------------
+
+enum RegistrationApplicantRole {
+  STUDENT
+  TEACHER
+}
+
+enum RegistrationStatus {
+  AWAITING_EMAIL_VERIFICATION
+  PENDING
+  APPROVED
+  DENIED
+}
+
+model RegistrationRequest {
+  id                String @id @default(uuid())
+  applicantRole     RegistrationApplicantRole
+  status            RegistrationStatus @default(AWAITING_EMAIL_VERIFICATION)
+
+  // Store normalized email (trimmed, lowercase). The migration adds a partial
+  // unique index for non-denied requests; a denied applicant may reapply.
+  email             String
+  firstName         String
+  lastName          String
+  dateOfBirth       DateTime @db.Date
+  address           String
+  phone             String
+  branchId          String
+  branch            Branch @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  // Student-only data. Guardian details are required for minors in the
+  // registration service, using the calendar date in Europe/Warsaw.
+  educationLevel    EducationLevel?
+  discoverySource   DiscoverySource?
+  guardianFirstName String?
+  guardianLastName  String?
+  guardianPhone     String?
+  guardianEmail     String?
+  guardianRelationship GuardianRelationship?
+
+  // Teacher-only data. The CV is private storage, not a publicly served path.
+  teachingExperience String?
+  cvStorageKey       String? @unique
+  cvOriginalName     String?
+  cvSizeBytes        Int?
+  subjects           RegistrationRequestSubject[]
+
+  // Only the hash of a random, single-use verification token is persisted.
+  emailVerificationTokenHash String? @unique
+  emailVerificationExpiresAt DateTime?
+  emailVerifiedAt            DateTime?
+  verificationEmailStatus    NotificationStatus @default(PENDING)
+
+  reviewedById      String?
+  reviewedBy        User? @relation("RegistrationReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+  reviewedAt        DateTime?
+  decisionNote      String?
+  decisionEmailStatus NotificationStatus?
+  approvedUserId    String? @unique
+  approvedUser      User? @relation("RegistrationApprovedUser", fields: [approvedUserId], references: [id], onDelete: Restrict)
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([branchId, status, createdAt])
+  @@index([email])
+  @@index([reviewedById])
+}
+
+// The requested subjects are separate from approved teaching assignments.
+model RegistrationRequestSubject {
+  requestId String
+  subjectId String
+  request   RegistrationRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+
+  @@id([requestId, subjectId])
+  @@index([subjectId])
+}
+
+// One row per newly provisioned account, including existing student activation.
+// Password hashes remain exclusively in User.passwordHash. Do not put temporary
+// passwords or raw verification tokens into Notification.data, logs or storage.
+// Later services enforce the expiry, first-login password change and safe resend.
+model AccountActivation {
+  userId             String @id
+  user               User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mustChangePassword Boolean @default(true)
+  issuedAt           DateTime @default(now())
+  expiresAt          DateTime
+  passwordChangedAt  DateTime?
+  emailStatus        NotificationStatus @default(PENDING)
+  emailAttempts      Int @default(0)
+  emailSentAt        DateTime?
+  lastDeliveryError  String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([emailStatus, expiresAt])
 }

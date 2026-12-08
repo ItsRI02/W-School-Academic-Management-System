@@ -17,14 +17,8 @@
  * arithmetic of our own. No fixed offset is ever hard-coded here.
  */
 
-/**
- * Default zone for this deployment. Daradjat Academy is an Algerian academy
- * (branch codes/addresses, Arabic + French UI, "البليدة" in the frontend
- * constants), and Africa/Algiers is the zone its staff type times in.
- * Override with ACADEMY_TIMEZONE for any other deployment; the value is an
- * IANA zone id, never an offset.
- */
-export const DEFAULT_ACADEMY_TIMEZONE = 'Africa/Algiers';
+/** W School uses Warsaw local time, including daylight saving. Override with ACADEMY_TIMEZONE if needed. */
+export const DEFAULT_ACADEMY_TIMEZONE = 'Europe/Warsaw';
 
 /** Cache one formatter per zone — constructing Intl formatters is expensive. */
 const formatterCache = new Map<string, Intl.DateTimeFormat>();
@@ -59,7 +53,7 @@ function formatterFor(timeZone: string): Intl.DateTimeFormat {
     // reintroduce exactly the skew this module exists to remove, and would
     // corrupt the attendance ledger without any visible symptom.
     throw new Error(
-      `Invalid ACADEMY_TIMEZONE "${timeZone}" — expected an IANA time zone id such as "Africa/Algiers".`,
+      `Invalid ACADEMY_TIMEZONE "${timeZone}" — expected an IANA time zone id such as "Europe/Warsaw".`,
     );
   }
 

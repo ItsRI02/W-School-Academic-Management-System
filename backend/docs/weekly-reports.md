@@ -18,7 +18,7 @@ them.)
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `ACADEMY_TIMEZONE` | `Africa/Algiers` | IANA zone all wall-clock values below are in |
+| `ACADEMY_TIMEZONE` | `Europe/Warsaw` | IANA zone all wall-clock values below are in |
 | `ACADEMY_WEEK_START_DAY` | `6` | first day of the academy week, 0 = Sunday … 6 = Saturday |
 | `WEEKLY_REPORT_DEADLINE_DAY` | `2` | last day reports are due (2 = Tuesday) |
 | `WEEKLY_REPORT_DEADLINE_TIME` | *(unset)* | cutoff on that day; unset = the end of that day |
@@ -62,7 +62,7 @@ safely and troubleshooting are in **[email-setup.md](email-setup.md)**. In short
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | — | the OAuth client of the Google Cloud project |
 | `GMAIL_REFRESH_TOKEN` | — | the academy account's authorization (`npm run gmail:authorize`) |
 | `GMAIL_SENDER_EMAIL` | — | that account's address; every email is sent from it |
-| `EMAIL_FROM_NAME` | `Daradjat Academy` | display name next to it |
+| `EMAIL_FROM_NAME` | `W School` | display name next to it |
 | `APP_PUBLIC_URL` | — | public URL of the platform, for the button in each email |
 | `EMAIL_REDIRECT_ALL_TO` | — | send **every** email to this one address instead (safe testing) |
 | `EMAIL_MAX_ATTEMPTS` | `5` | attempts for a temporary failure before a message is marked failed |
@@ -85,7 +85,7 @@ with one that is not an email address, is recorded as *skipped* with the reason
 and flagged in the missing-reports list — the reminder for everyone else still
 goes out.
 
-Emails are Arabic, right-to-left. The reminder names each outstanding group,
+Emails are English, left-to-right. The reminder names each outstanding group,
 subject and course, gives the deadline, and its button opens the teacher
 platform directly on the weekly-report page
 (`<APP_PUBLIC_URL>/pages/teacher.html#weekly-report`). Emails never contain a
@@ -134,7 +134,7 @@ them:
 | Session observation | Observations page: each observation | Teacher follow-up page → *View* on an observation |
 | Group progress | My groups: each group card | Teacher follow-up page → *View* on an observation → *Group progress record* |
 
-The two buttons are **تحميل PDF / Download PDF** and **طباعة / Print**. Print
+The two buttons are **Download PDF** and **Print**. Print
 sends the very same PDF to the browser's print dialog, so paper and download
 are identical.
 

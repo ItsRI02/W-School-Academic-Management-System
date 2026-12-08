@@ -1,0 +1,10 @@
+# Phase 7 installation
+
+1. Stop NestJS. Confirm Phase 6 is installed. Back up your existing database and private CV folder. Copy the included `backend/` tree into the existing backend folder. Copy root `README.md`, `CHANGELOG.md` and `.github/` into the repository root (the folder containing `backend/`). Do not copy INSTALL_PHASE7.md into backend.
+2. Keep your existing `.env`, Prisma schema and migrations. No dependency changes, migration, reinstall or database reset are needed. Package metadata is now 3.0.0; dependencies are unchanged.
+3. Run `npm run build` in backend. Start and check Swagger `/api` and the NestJS terminal for the two duplicate DTO warnings.
+4. Install Poppler (pdftotext) using a trusted Windows distribution from https://poppler.freedesktop.org/ or an appropriate package manager. Add its bin folder to PATH or set `$env:PDFTOTEXT_PATH = 'C:\path\to\pdftotext.exe'`. Verify `pdftotext -v` if on PATH. Set `$env:REQUIRE_PDF_TEXT_TESTS = '1'` and run `npm run test:unit -- --runInBand`. This makes a missing extractor fail explicitly instead of skipping two PDF checks. Do not remove the Arabic/mixed-script test fixtures: they preserve legacy record readability.
+5. Follow `backend/docs/live-services.md` to enable real CAPTCHA and automatic Gmail. Keep test keys and local-preview until your real credentials are ready. Test with an isolated fictional database, not real applicant records. Run `npm run release:check`, `npm run gmail:test`, then start and submit a test registration.
+6. Follow the release checklist before merging/tagging/publishing GitHub. All root docs and CI are prepared; nothing was pushed or released remotely. The workflow is provided but not yet run on GitHub Actions.
+
+Internal legacy storage keys (`daradjat_access_token`, `daradjat_auth_user`), old branch identifiers, historical database fields, migration filenames, unused legacy logo and email diagnostic header are deliberately retained for compatibility. User-facing package/docs/Swagger branding is updated. No existing data is changed.

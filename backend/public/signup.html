@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>W School — Registration</title>
+  <link rel="icon" href="assets/imges/school_logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/styles/registration.css">
+  <script src="assets/scripts/registration.js" defer></script>
+</head>
+<body>
+  <header class="top"><a class="brand" href="index.html"><img src="assets/imges/school_logo.png" alt="W School"><span>Academic Management System</span></a><a href="index.html">Sign in</a></header>
+  <main class="registration-shell">
+    <aside class="intro"><span class="eyebrow">W SCHOOL · WARSAW</span><h1>Your next chapter starts here.</h1><p>Apply to join our academic community as a student or teacher.</p><ol><li>Submit your information</li><li>Verify your email address</li><li>Wait for administrator approval</li><li>Receive your login credentials</li></ol><p class="muted-light">No password is needed at this stage.</p></aside>
+    <section class="card" aria-labelledby="form-heading">
+      <span class="eyebrow accent">REGISTRATION</span><h2 id="form-heading">Join W School</h2><p class="muted">Choose your account type and complete the form.</p>
+      <div class="role-tabs" role="group" aria-label="Account type"><button id="studentTab" type="button" aria-pressed="true">Student</button><button id="teacherTab" type="button" aria-pressed="false">Teacher</button></div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <form id="signupForm">
+        <fieldset id="mainFields" disabled>
+          <legend>Personal information</legend>
+          <div class="fields">
+            <label>First name<input name="firstName" maxlength="100" autocomplete="given-name" required></label>
+            <label>Last name<input name="lastName" maxlength="100" autocomplete="family-name" required></label>
+            <label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+            <label>Phone number<input name="phone" type="tel" maxlength="40" placeholder="+48 123 456 789" autocomplete="tel" required></label>
+            <label>Date of birth<input name="dateOfBirth" type="date" autocomplete="bday" required></label>
+            <label>Branch<select name="branchId" required><option value="">Loading branches…</option></select></label>
+            <label class="wide">Home address<textarea name="address" rows="2" maxlength="500" autocomplete="street-address" required></textarea></label>
+          </div>
+        </fieldset>
+        <fieldset id="studentFields" disabled><legend>Student information</legend><div class="fields">
+          <label>Education level<select name="educationLevel" required><option value="">Select education level</option></select></label>
+          <label>How did you hear about us? <small>Optional</small><select name="discoverySource"><option value="">Select an option</option><option value="FRIEND">Friend or family</option><option value="FACEBOOK">Facebook</option><option value="INSTAGRAM">Instagram</option><option value="GOOGLE">Google</option><option value="ADVERTISEMENT">Advertisement</option><option value="ACADEMY_EVENT">School event</option><option value="OTHER">Other</option></select></label>
+        </div><div id="adultGuardian" hidden><label class="check"><input type="checkbox" id="includeGuardian"> Include optional guardian information</label></div>
+        <fieldset id="guardianFields" hidden disabled><legend>Guardian information</legend><p class="muted">Required for applicants under 18.</p><div class="fields">
+          <label>Guardian first name<input name="guardianFirstName" maxlength="100" required></label>
+          <label>Guardian last name<input name="guardianLastName" maxlength="100" required></label>
+          <label>Guardian phone<input name="guardianPhone" type="tel" maxlength="40" placeholder="+48 123 456 789" required></label>
+          <label>Relationship<select name="guardianRelationship" required><option value="">Select relationship</option><option value="FATHER">Father</option><option value="MOTHER">Mother</option><option value="PATERNAL_UNCLE">Paternal uncle</option><option value="PATERNAL_AUNT">Paternal aunt</option><option value="MATERNAL_UNCLE">Maternal uncle</option><option value="MATERNAL_AUNT">Maternal aunt</option><option value="GRANDFATHER">Grandfather</option><option value="GRANDMOTHER">Grandmother</option><option value="OTHER">Other guardian</option></select></label>
+          <label class="wide">Guardian email <small>Optional</small><input name="guardianEmail" type="email" maxlength="254"></label>
+        </div></fieldset></fieldset>
+        <fieldset id="teacherFields" hidden disabled><legend>Teaching information</legend><div class="fields">
+          <div class="wide"><label for="subjects">Teaching subjects</label><p class="muted small">Select one or more subjects.</p><div id="subjects" class="subject-list" role="group" aria-label="Teaching subjects"></div></div>
+          <label class="wide">Teaching experience<textarea name="teachingExperience" rows="4" maxlength="4000" placeholder="Describe your teaching experience, including years or relevant work." required></textarea></label>
+          <label class="wide upload">CV (PDF, max 5 MB)<input name="cv" type="file" accept="application/pdf,.pdf" required><small>Only authorized school staff will be able to review your CV.</small></label>
+        </div></fieldset>
+        <p class="privacy">Your information will be used to review your application and create your academic account if approved. If you did not initiate a request, ignore any verification email.</p>
+        <div id="captcha" aria-label="CAPTCHA challenge"></div>
+        <button id="submitBtn" class="primary" type="submit" disabled>Submit registration request</button>
+      </form>
+      <div class="bottom"><button id="resendBtn" class="link" type="button" disabled>Resend verification email</button><a href="index.html">Back to sign in</a></div>
+    </section>
+  </main><footer>© 2026 W School · Warsaw, Poland</footer>
+</body></html>

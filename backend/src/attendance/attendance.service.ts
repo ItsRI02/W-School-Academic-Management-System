@@ -173,7 +173,7 @@ export class AttendanceService {
     });
 
     if (!existingBefore) {
-      // ON CONFLICT DO NOTHING على القيد الفريد (studentId, courseSessionId) — يجعل السكانات المتزامنة آمنة بدون قفل يدوي
+      // ON CONFLICT DO NOTHING on the unique constraint (studentId, courseSessionId) makes concurrent scans safe without manual locking.
       await this.prisma.attendance.createMany({
         data: [
           {
@@ -611,7 +611,7 @@ export class AttendanceService {
         // the row and every Attendance record hanging off it survive. Filtering
         // this read on status: 'SCHEDULED' erased that recorded history from the
         // view, so a group whose sessions had been cancelled showed an empty
-        // "سجل الحضور" even though students had really scanned in. Live check-in
+        // "attendance register" even though students had really scanned in. Live check-in
         // and today's-session selection keep their own status: 'SCHEDULED'
         // filter — a cancelled session must not accept *new* attendance.
         ...(query.dateFrom || query.dateTo

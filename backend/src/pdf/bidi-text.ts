@@ -48,7 +48,7 @@ export type VisualRun = {
  * appear on the page.
  *
  * A PDF has no notion of text direction: glyphs go where they are put. Arabic
- * mixed with numbers or Latin words ("التقدم 85% في Python") therefore has to be
+ * mixed with numbers or Latin words ("progress 85% in Python") therefore has to be
  * reordered first, by the Unicode Bidirectional Algorithm, into runs of a single
  * direction. Each run keeps its characters in logical order — the font engine
  * shapes an Arabic run and lays it out right-to-left itself — and only the

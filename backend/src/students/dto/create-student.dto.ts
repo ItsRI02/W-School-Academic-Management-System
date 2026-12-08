@@ -43,7 +43,7 @@ export class CreateStudentDto {
   @ApiProperty({
     description: "Student's home address.",
     maxLength: 255,
-    example: 'Chlef, Algeria',
+    example: 'Warsaw, Poland',
   })
   @IsString()
   @MaxLength(255)
@@ -145,7 +145,7 @@ export class CreateStudentDto {
   @IsBoolean()
   carte?: boolean;
 
-  /** SUPER_ADMIN فقط: الفرع الذي يُسجَّل فيه الطالب. يُتجاهل من ADMIN. */
+  /** SUPER_ADMIN only: the branch where the student is registered. Ignored for ADMIN. */
   @ApiPropertyOptional({
     description:
       "Branch to register the student in. Required when the caller is SUPER_ADMIN, who has no default branch. Ignored when the caller is ADMIN — an ADMIN's own assigned branch is always used instead, regardless of this value.",

@@ -72,71 +72,8 @@ export type GroupProgressPdfData = {
 };
 
 const TEXT = {
-  ar: {
-    academy: 'أكاديمية درجات · Daradjat Academy',
-    weeklyReport: 'التقرير الأسبوعي',
-    week: 'أسبوع',
-    observation: 'ملاحظة حصة',
-    progress: 'سجل تقدم المجموعة',
-    teacher: 'الأستاذ',
-    group: 'المجموعة',
-    course: 'الدورة',
-    subject: 'المادة',
-    specialization: 'التخصص',
-    branch: 'الفرع',
-    status: 'الحالة',
-    late: 'متأخر',
-    yes: 'نعم',
-    no: 'لا',
-    firstSubmitted: 'تاريخ أول إرسال',
-    lastSubmitted: 'تاريخ آخر إرسال',
-    previous: 'الحصة السابقة',
-    sessionDate: 'تاريخ الحصة',
-    taught: 'ما تم تدريسه',
-    goals: 'أهداف الحصة',
-    progressAchieved: 'نسبة التقدم المحقق',
-    problems: 'مشاكل، ملاحظات أو صعوبات',
-    notes: 'ملاحظات إضافية',
-    next: 'الحصة القادمة',
-    plannedDate: 'التاريخ المبرمج',
-    plannedContent: 'ما سيُدرَّس',
-    plannedGoals: 'الأهداف المسطّرة',
-    materials: 'الوسائل وملاحظات التحضير',
-    review: 'المراجعة',
-    reviewer: 'المراجِع',
-    reviewedAt: 'تاريخ المراجعة',
-    reviewNote: 'ملاحظة المراجِع',
-    date: 'التاريخ',
-    session: 'الحصة',
-    content: 'محتوى الحصة',
-    goalsProgress: 'نسبة إنجاز الأهداف',
-    updatedAt: 'آخر تحديث',
-    groupProgress: 'تقدم المجموعة',
-    ruleAverage: 'متوسط نسب الإنجاز في الملاحظات المسجّلة',
-    ruleLatest: 'نسبة الإنجاز في آخر ملاحظة مسجّلة',
-    calculation: 'طريقة الحساب',
-    observationCount: 'عدد الملاحظات',
-    observations: 'الملاحظات المسجّلة',
-    noObservations: 'لا توجد ملاحظات مسجّلة لهذه المجموعة بعد.',
-    none: 'بدون تخصص',
-    page: 'صفحة',
-    generated: 'أُنشئ في',
-    statuses: {
-      DRAFT: 'مسودة',
-      SUBMITTED: 'مُرسَل',
-      RESUBMITTED: 'أُعيد إرساله',
-      RETURNED: 'أُعيد للتصحيح',
-      REVIEWED: 'تمت مراجعته',
-    } as Record<string, string>,
-    specializations: {
-      CODING: 'البرمجة',
-      ROBOTICS: 'الروبوتيك',
-      LANGUAGES: 'اللغات',
-    } as Record<string, string>,
-    separator: '، ',
-  },
   en: {
-    academy: 'Daradjat Academy',
+    academy: 'W School',
     weeklyReport: 'Weekly report',
     week: 'Week of',
     observation: 'Session observation',
@@ -236,7 +173,7 @@ const fullName = (p: { firstName: string; lastName: string }) =>
 @Injectable()
 export class RecordsPdfService {
   private specializations(values: string[], language: PdfLanguage): string {
-    const t = TEXT[language];
+    const t = TEXT.en;
     return values.length
       ? values
           .map((value) => t.specializations[value] ?? value)
@@ -245,7 +182,7 @@ export class RecordsPdfService {
   }
 
   private finish(pdf: PdfLayout, language: PdfLanguage): Promise<Buffer> {
-    const t = TEXT[language];
+    const t = TEXT.en;
     const stamp = `${instant(new Date())} (${academyTimezone()})`;
     return pdf.end(
       (page, pages) => `${t.page} ${page}/${pages} — ${t.generated} ${stamp}`,
@@ -257,8 +194,8 @@ export class RecordsPdfService {
     reports: WeeklyReportPdfData[],
     language: PdfLanguage,
   ): Promise<Buffer> {
-    const t = TEXT[language];
-    const pdf = new PdfLayout(language === 'ar', { title: t.weeklyReport });
+    const t = TEXT.en;
+    const pdf = new PdfLayout(false, { title: t.weeklyReport });
 
     reports.forEach((report, index) => {
       if (index > 0) pdf.newPage();
@@ -326,8 +263,8 @@ export class RecordsPdfService {
     observations: ObservationPdfData[],
     language: PdfLanguage,
   ): Promise<Buffer> {
-    const t = TEXT[language];
-    const pdf = new PdfLayout(language === 'ar', { title: t.observation });
+    const t = TEXT.en;
+    const pdf = new PdfLayout(false, { title: t.observation });
 
     observations.forEach((observation, index) => {
       if (index > 0) pdf.newPage();
@@ -364,8 +301,8 @@ export class RecordsPdfService {
     data: GroupProgressPdfData,
     language: PdfLanguage,
   ): Promise<Buffer> {
-    const t = TEXT[language];
-    const pdf = new PdfLayout(language === 'ar', { title: t.progress });
+    const t = TEXT.en;
+    const pdf = new PdfLayout(false, { title: t.progress });
 
     pdf.header(t.academy, t.progress, data.group.name);
     pdf.field(t.group, data.group.name);

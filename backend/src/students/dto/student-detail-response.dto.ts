@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 
 import { BranchResponseDto } from '../../branches/dto/branch-response.dto';
-import { EnrollmentResponseDto } from './enrollment-response.dto';
-import { StudentGuardianResponseDto } from './student-guardian-response.dto';
+import { EnrollmentResponseDto } from '../../enrollments/dto/enrollment-response.dto';
+import { StudentGuardianLinkResponseDto } from './student-guardian-response.dto';
 import { StudentResponseDto } from './student-response.dto';
 
 export class StudentDetailResponseDto extends StudentResponseDto {
@@ -14,13 +14,13 @@ export class StudentDetailResponseDto extends StudentResponseDto {
 
   @ApiProperty({
     description: 'Active (non soft-deleted) guardian links for this student.',
-    type: [StudentGuardianResponseDto],
+    type: [StudentGuardianLinkResponseDto],
   })
-  guardians!: StudentGuardianResponseDto[];
+  guardians!: StudentGuardianLinkResponseDto[];
 
   @ApiProperty({
     description:
-      'Active (non soft-deleted) course-session enrollments for this student.',
+      'Active (non soft-deleted) course enrollments for this student.',
     type: [EnrollmentResponseDto],
   })
   enrollments!: EnrollmentResponseDto[];

@@ -26,6 +26,19 @@ export class TeacherResponseDto {
   })
   email!: string | null;
 
+  @ApiPropertyOptional({
+    description: 'Date of birth.',
+    nullable: true,
+    format: 'date',
+  })
+  dateOfBirth?: Date | null;
+
+  @ApiPropertyOptional({ description: 'Home address.', nullable: true })
+  address?: string | null;
+
+  @ApiPropertyOptional({ description: 'Teaching experience.', nullable: true })
+  teachingExperience?: string | null;
+
   @ApiProperty({
     description: 'Whether the teacher is currently active.',
     example: true,

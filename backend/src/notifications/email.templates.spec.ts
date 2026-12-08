@@ -8,17 +8,17 @@ const data = {
   subjectName: 'Python',
   weekStart: '2026-10-10',
   deadlineText: '2026-10-13 00:00',
-  timezone: 'Africa/Algiers',
+  timezone: 'Europe/Warsaw',
   items: [{ groupName: 'Group A', subjectName: 'Python' }],
 };
 
 describe('weekly report emails', () => {
   it.each(Object.values(NOTIFICATION_TYPES))(
-    '%s renders as a right-to-left Arabic email with a subject and a text part',
+    '%s renders as a left-to-right English email with a subject and a text part',
     (type) => {
       const email = renderEmail(type, data, 'https://academy.example');
       expect(email.subject.length).toBeGreaterThan(5);
-      expect(email.html).toContain('<html lang="ar" dir="rtl">');
+      expect(email.html).toContain('<html lang="en" dir="ltr">');
       expect(email.html).toContain('https://academy.example/');
       expect(email.text).not.toMatch(/<[a-z]/i);
       expect(email.text.length).toBeGreaterThan(20);
@@ -49,7 +49,7 @@ describe('weekly report emails', () => {
       null,
     );
     expect(email.html).not.toContain('<a href');
-    expect(email.html).toContain('بعد انقضاء الأجل');
+    expect(email.html).toContain('after the deadline');
   });
 
   it('links only to pages of APP_PUBLIC_URL, with nothing secret in the link', () => {
@@ -98,7 +98,7 @@ describe('weekly report emails', () => {
   });
 
   it('masks addresses for logs', () => {
-    expect(maskEmail('sara.benali@daradjat.dz')).toBe('s***@daradjat.dz');
+    expect(maskEmail('sara.benali@example.pl')).toBe('s***@example.pl');
     expect(maskEmail('not-an-address')).toBe('***');
   });
 });

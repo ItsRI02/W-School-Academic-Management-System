@@ -22,7 +22,7 @@ export function emailFromIdToken(idToken: string): string | null {
     const payload = JSON.parse(
       Buffer.from(idToken.split('.')[1] ?? '', 'base64url').toString('utf8'),
     ) as { email?: string; email_verified?: boolean };
-    return payload.email && payload.email_verified !== false
+    return typeof payload.email === 'string' && payload.email_verified === true
       ? payload.email.toLowerCase()
       : null;
   } catch {
@@ -80,13 +80,55 @@ export class GmailClient {
     const session = this.sessionFor(credentials, sender);
     if (session.verifiedSender) return session.verifiedSender;
 
+    let accessToken: string | null | undefined;
     try {
-      await session.oauth.getAccessToken();
+      accessToken = (await session.oauth.getAccessToken()).token;
     } catch (error) {
       throw classifyGmailError(error);
     }
     const idToken = session.oauth.credentials.id_token;
-    const authorized = idToken ? emailFromIdToken(idToken) : null;
+    let authorized = idToken ? emailFromIdToken(idToken) : null;
+    // A refresh response need not include a new ID token. Verify the same
+    // authorized account via Google's UserInfo endpoint before sending.
+    if (!authorized && !idToken && accessToken) {
+      try {
+        const response = await fetch(
+          'https://openidconnect.googleapis.com/v1/userinfo',
+          {
+            headers: { Authorization: `Bearer ${accessToken}` },
+            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+            redirect: 'error',
+          },
+        );
+        if (response.status === 401 || response.status === 403) {
+          throw new EmailDeliveryError(
+            'Google refused sender identity verification. Run "npm run gmail:authorize" again and grant the requested permissions.',
+            true,
+          );
+        }
+        if (!response.ok)
+          throw new EmailDeliveryError(
+            'Google sender identity verification is temporarily unavailable.',
+            false,
+          );
+        const info = (await response.json()) as {
+          email?: unknown;
+          email_verified?: unknown;
+        };
+        if (
+          info &&
+          info.email_verified === true &&
+          typeof info.email === 'string'
+        )
+          authorized = info.email.toLowerCase();
+      } catch (error) {
+        if (error instanceof EmailDeliveryError) throw error;
+        throw new EmailDeliveryError(
+          'Google sender identity verification is temporarily unavailable.',
+          false,
+        );
+      }
+    }
     if (!authorized) {
       throw new EmailDeliveryError(
         'Cannot tell which Gmail account GMAIL_REFRESH_TOKEN belongs to: it was issued without the "openid email" permissions. Run "npm run gmail:authorize" again to get a new token.',

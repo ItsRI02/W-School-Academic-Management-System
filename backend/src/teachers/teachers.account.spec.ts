@@ -1,4 +1,8 @@
-import { BadRequestException, ConflictException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+} from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 
 import { TeachersService } from './teachers.service';
@@ -43,6 +47,7 @@ describe('TeachersService — account, rank, score', () => {
         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
       },
       teacherRank: { findUnique: jest.fn() },
+      accountActivation: { findUnique: jest.fn().mockResolvedValue(null) },
       user: {
         create: jest.fn().mockResolvedValue({ id: 'u-new' }),
         update: jest.fn(),
@@ -219,6 +224,16 @@ describe('TeachersService — account, rank, score', () => {
   describe('existing account', () => {
     beforeEach(() => {
       prisma.teacher.findFirst.mockResolvedValue(teacher({ userId: 'u1' }));
+    });
+
+    it('rejects legacy password resets while temporary credentials remain active', async () => {
+      prisma.accountActivation.findUnique.mockResolvedValue({
+        mustChangePassword: true,
+      });
+      await expect(
+        service.updateAccount('t1', { password: 'NewPass123!' }, superAdmin),
+      ).rejects.toBeInstanceOf(ForbiddenException);
+      expect(prisma.user.update).not.toHaveBeenCalled();
     });
 
     it('updates the role in place without ending sessions', async () => {

@@ -17,7 +17,7 @@ describe('academy-time.util', () => {
     it('defaults to the deployment zone when ACADEMY_TIMEZONE is unset', () => {
       delete process.env.ACADEMY_TIMEZONE;
       expect(academyTimezone()).toBe(DEFAULT_ACADEMY_TIMEZONE);
-      expect(DEFAULT_ACADEMY_TIMEZONE).toBe('Africa/Algiers');
+      expect(DEFAULT_ACADEMY_TIMEZONE).toBe('Europe/Warsaw');
     });
 
     it('is overridable with an IANA zone id', () => {
@@ -89,9 +89,9 @@ describe('academy-time.util', () => {
     });
 
     it('follows daylight saving in zones that observe it, without offset arithmetic', () => {
-      process.env.ACADEMY_TIMEZONE = 'Europe/Paris';
+      process.env.ACADEMY_TIMEZONE = 'Europe/Warsaw';
 
-      // Paris is UTC+1 in January and UTC+2 in July.
+      // Warsaw is UTC+1 in January and UTC+2 in July.
       expect(academyNow(new Date('2026-01-15T12:00:00.000Z')).time).toBe(
         '13:00',
       );

@@ -19,9 +19,9 @@ import { ResetPasswordDto } from './dto/reset-password.dto';
 import { UpdateOwnProfileDto } from './dto/update-own-profile.dto';
 import { ChangeOwnPasswordDto } from './dto/change-own-password.dto';
 
-// نفس عدد الجولات المستعمل في AuthService.DUMMY_HASH — لا نستورد من auth
-// لتفادي اعتماد دائري بين UsersModule وAuthModule (AuthModule يستورد
-// UsersModule أصلاً).
+// Same number of rounds as AuthService.DUMMY_HASH; do not import from auth
+// to avoid a circular dependency between UsersModule and AuthModule (AuthModule imports
+// UsersModule already).
 const BCRYPT_ROUNDS = 12;
 
 @Injectable()
@@ -38,7 +38,13 @@ export class UsersService {
         branch: true,
         // Only set for teacher accounts; login refuses a teacher account whose
         // Teacher record was deactivated or soft-deleted.
-        teacher: { select: { id: true, isActive: true, isDeleted: true } },
+        teacher: {
+          select: { id: true, branchId: true, isActive: true, isDeleted: true },
+        },
+        student: { select: { id: true, branchId: true, isDeleted: true } },
+        accountActivation: {
+          select: { mustChangePassword: true, expiresAt: true },
+        },
       },
     });
   }
@@ -81,6 +87,14 @@ export class UsersService {
         isActive: true,
         isDeleted: true,
         tokenVersion: true,
+        student: { select: { branchId: true, isDeleted: true } },
+        teacher: {
+          select: { branchId: true, isDeleted: true, isActive: true },
+        },
+        branch: { select: { isActive: true, isDeleted: true } },
+        accountActivation: {
+          select: { mustChangePassword: true, expiresAt: true },
+        },
       },
     });
   }
@@ -105,8 +119,8 @@ export class UsersService {
     };
   }
 
-  /** يبطل فوراً كل الجلسات الحالية لهذا المستخدم — نفس آلية AuthService.logoutAll،
-   * مكرَّرة هنا عمداً بدل حقن AuthService (لتفادي اعتماد دائري بين الموديولين). */
+  /** Immediately revoke all current sessions for this user, as AuthService.logoutAll does.
+   * Intentionally duplicated instead of injecting AuthService to avoid a circular dependency. */
   private async invalidateSessions(userId: string) {
     await this.prisma.$transaction([
       this.prisma.user.update({
@@ -208,8 +222,8 @@ export class UsersService {
   async softDeleteAdmin(id: string, currentUser: AuthUser) {
     const admin = await this.findAdminOrThrow(id);
 
-    // احتياط إضافي: لا يمكن أبداً لهذا المسار استهداف SUPER_ADMIN (مقيّد بـ
-    // role=ADMIN أعلاه)، لكن نمنع أيضاً أي محاولة لحذف حساب المستخدم الحالي نفسه.
+    // Additional protection: this route can never target SUPER_ADMIN (restricted to
+    // role=ADMIN above), but also prevent deleting the current user account.
     if (admin.id === currentUser.userId) {
       throw new ForbiddenException('You cannot delete your own account');
     }
@@ -225,6 +239,9 @@ export class UsersService {
   async resetAdminPassword(id: string, dto: ResetPasswordDto) {
     await this.findAdminOrThrow(id);
 
+    if (Buffer.byteLength(dto.newPassword, 'utf8') > 72) {
+      throw new ForbiddenException('Password must be at most 72 UTF-8 bytes.');
+    }
     const passwordHash = await bcrypt.hash(dto.newPassword, BCRYPT_ROUNDS);
     await this.prisma.user.update({
       where: { id },
@@ -253,22 +270,79 @@ export class UsersService {
   async changeOwnPassword(userId: string, dto: ChangeOwnPasswordDto) {
     const user = await this.prisma.user.findFirst({
       where: { id: userId, isDeleted: false },
+      include: { accountActivation: true },
     });
     if (!user) {
       throw new NotFoundException('User not found');
     }
 
-    const matches = await bcrypt.compare(dto.currentPassword, user.passwordHash);
+    const matches = await bcrypt.compare(
+      dto.currentPassword,
+      user.passwordHash,
+    );
     if (!matches) {
       throw new UnauthorizedException('Current password is incorrect');
     }
 
+    if (user.accountActivation?.mustChangePassword) {
+      if (user.accountActivation.expiresAt <= new Date())
+        throw new UnauthorizedException(
+          'Temporary password expired. Contact administration.',
+        );
+      if (
+        Buffer.byteLength(dto.newPassword, 'utf8') > 72 ||
+        dto.newPassword.length < 12 ||
+        dto.newPassword !== dto.newPassword.trim() ||
+        (await bcrypt.compare(dto.newPassword, user.passwordHash))
+      ) {
+        throw new ForbiddenException(
+          'Choose a different password of at least 12 characters and at most 72 UTF-8 bytes.',
+        );
+      }
+      const passwordHash = await bcrypt.hash(dto.newPassword, BCRYPT_ROUNDS);
+      await this.prisma.$transaction(async (tx) => {
+        const changed = await tx.user.updateMany({
+          where: {
+            id: userId,
+            passwordHash: user.passwordHash,
+            tokenVersion: user.tokenVersion,
+            isActive: true,
+            isDeleted: false,
+          },
+          data: { passwordHash, tokenVersion: { increment: 1 } },
+        });
+        if (!changed.count)
+          throw new UnauthorizedException(
+            'Credentials changed. Sign in again.',
+          );
+        const activation = await tx.accountActivation.updateMany({
+          where: {
+            userId,
+            mustChangePassword: true,
+            expiresAt: { gt: new Date() },
+          },
+          data: { mustChangePassword: false, passwordChangedAt: new Date() },
+        });
+        if (!activation.count)
+          throw new UnauthorizedException(
+            'Temporary credentials expired or changed.',
+          );
+        await tx.refreshToken.updateMany({
+          where: { userId, revokedAt: null },
+          data: { revokedAt: new Date() },
+        });
+      });
+      return { success: true };
+    }
+    if (Buffer.byteLength(dto.newPassword, 'utf8') > 72) {
+      throw new ForbiddenException('Password must be at most 72 UTF-8 bytes.');
+    }
     const passwordHash = await bcrypt.hash(dto.newPassword, BCRYPT_ROUNDS);
     await this.prisma.user.update({
       where: { id: userId },
       data: { passwordHash },
     });
-    // يشمل توكن الوصول الحالي لهذا الطلب نفسه — على العميل تسجيل الدخول من جديد بعدها.
+    // Includes the access token of this request; the client must sign in again afterward.
     await this.invalidateSessions(userId);
 
     return { success: true };
@@ -312,6 +386,21 @@ export class UsersService {
     userId: string,
     data: { email?: string; password?: string; role?: UserRole },
   ) {
+    // Pending credentials may only be replaced via the audited registration reissue flow.
+    if (
+      data.email !== undefined ||
+      data.password !== undefined ||
+      data.role !== undefined
+    ) {
+      const activation = await db.accountActivation.findUnique({
+        where: { userId },
+        select: { mustChangePassword: true },
+      });
+      if (activation?.mustChangePassword)
+        throw new ForbiddenException(
+          'Complete account activation or regenerate credentials from Registration Requests first.',
+        );
+    }
     const passwordHash = data.password
       ? await bcrypt.hash(data.password, BCRYPT_ROUNDS)
       : undefined;

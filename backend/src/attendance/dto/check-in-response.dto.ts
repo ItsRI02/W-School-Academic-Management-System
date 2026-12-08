@@ -6,7 +6,7 @@ export class CheckInStudentDto {
   @ApiProperty({ format: 'uuid' })
   id!: string;
 
-  @ApiProperty({ example: 'STU_CHL_0001' })
+  @ApiProperty({ example: 'STU_WAW_0001' })
   studentCode!: string;
 
   @ApiProperty()

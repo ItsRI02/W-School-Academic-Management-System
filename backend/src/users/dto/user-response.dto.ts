@@ -2,8 +2,8 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 import { UserRole } from '../../../generated/prisma/client';
 
-// عمداً لا passwordHash ولا tokenVersion ولا refreshToken هنا — لا يُعاد أي
-// حقل حساس من Prisma User مباشرة.
+// Intentionally omit passwordHash, tokenVersion and refreshToken; no
+// sensitive field is returned directly from Prisma User.
 export class UserResponseDto {
   @ApiProperty({ description: 'User unique identifier.', format: 'uuid' })
   id!: string;

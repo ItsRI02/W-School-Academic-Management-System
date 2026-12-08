@@ -32,30 +32,30 @@ describe('weekly report calendar', () => {
   );
 
   it('by default: week from Saturday, open through the whole of Tuesday, reminded on Monday at 09:00', () => {
-    // 2026-10-10 is a Saturday. Africa/Algiers is UTC+1.
+    // 2026-10-10 is a Saturday. Europe/Warsaw is UTC+2 on this date.
     const window = weeklyReportWindow(day('2026-10-10'));
 
     expect(window.weekEnd).toEqual(day('2026-10-16'));
     // Tuesday is the last day…
     expect(window.deadlineDate).toEqual(day('2026-10-13'));
-    // …and the cutoff is the instant it ends: Wednesday 00:00 in Algiers.
-    expect(window.deadline.toISOString()).toBe('2026-10-13T23:00:00.000Z');
+    // …and the cutoff is the instant it ends: Wednesday 00:00 in Warsaw.
+    expect(window.deadline.toISOString()).toBe('2026-10-13T22:00:00.000Z');
     expect(weeklyReportDeadlineDisplayTime()).toBe('23:59');
-    // Monday 09:00 in Algiers.
+    // Monday 09:00 in Warsaw.
     expect(window.reminders).toEqual([
-      { daysBefore: 1, at: new Date('2026-10-12T08:00:00.000Z') },
+      { daysBefore: 1, at: new Date('2026-10-12T07:00:00.000Z') },
     ]);
-    // Wednesday 09:00 in Algiers: the first reminder time after the cutoff.
-    expect(window.overdueAt!.toISOString()).toBe('2026-10-14T08:00:00.000Z');
-    expect(window.timezone).toBe('Africa/Algiers');
+    // Wednesday 09:00 in Warsaw: the first reminder time after the cutoff.
+    expect(window.overdueAt!.toISOString()).toBe('2026-10-14T07:00:00.000Z');
+    expect(window.timezone).toBe('Europe/Warsaw');
   });
 
   it.each([
-    ['Tuesday 00:00', '2026-10-12T23:00:00.000Z', false],
-    ['Tuesday 12:00', '2026-10-13T11:00:00.000Z', false],
-    ['Tuesday 23:59:59', '2026-10-13T22:59:59.999Z', false],
-    ['Wednesday 00:00:00', '2026-10-13T23:00:00.000Z', true],
-    ['Wednesday 08:00', '2026-10-14T07:00:00.000Z', true],
+    ['Tuesday 00:00', '2026-10-12T22:00:00.000Z', false],
+    ['Tuesday 12:00', '2026-10-13T10:00:00.000Z', false],
+    ['Tuesday 23:59:59', '2026-10-13T21:59:59.999Z', false],
+    ['Wednesday 00:00:00', '2026-10-13T22:00:00.000Z', true],
+    ['Wednesday 08:00', '2026-10-14T06:00:00.000Z', true],
   ])('%s (academy time) is %s → late = %s', (_label, instant, late) => {
     const { deadline } = weeklyReportWindow(day('2026-10-10'));
     expect(new Date(instant).getTime() >= deadline.getTime()).toBe(late);
@@ -75,13 +75,13 @@ describe('weekly report calendar', () => {
   it('an explicit cutoff time replaces the end of the day', () => {
     process.env.WEEKLY_REPORT_DEADLINE_TIME = '18:00';
     expect(weeklyReportWindow(day('2026-10-10')).deadline.toISOString()).toBe(
-      '2026-10-13T17:00:00.000Z',
+      '2026-10-13T16:00:00.000Z',
     );
     expect(weeklyReportDeadlineDisplayTime()).toBe('18:00');
     // "24:00" is another way of writing the default.
     process.env.WEEKLY_REPORT_DEADLINE_TIME = '24:00';
     expect(weeklyReportWindow(day('2026-10-10')).deadline.toISOString()).toBe(
-      '2026-10-13T23:00:00.000Z',
+      '2026-10-13T22:00:00.000Z',
     );
   });
 
@@ -89,11 +89,11 @@ describe('weekly report calendar', () => {
     expect(weekStartOf(day('2026-10-10'))).toEqual(day('2026-10-10'));
     expect(weekStartOf(day('2026-10-16'))).toEqual(day('2026-10-10'));
     expect(weekStartOf(day('2026-10-17'))).toEqual(day('2026-10-17'));
-    // Friday 23:30 UTC is already Saturday 00:30 in Algiers: the next week has begun.
-    expect(currentWeekStart(new Date('2026-10-16T23:30:00.000Z'))).toEqual(
+    // Friday 22:30 UTC is already Saturday 00:30 in Warsaw: the next week has begun.
+    expect(currentWeekStart(new Date('2026-10-16T22:30:00.000Z'))).toEqual(
       day('2026-10-17'),
     );
-    expect(currentWeekStart(new Date('2026-10-16T22:30:00.000Z'))).toEqual(
+    expect(currentWeekStart(new Date('2026-10-16T21:30:00.000Z'))).toEqual(
       day('2026-10-10'),
     );
   });
@@ -105,15 +105,15 @@ describe('weekly report calendar', () => {
     process.env.WEEKLY_REPORT_REMINDER_TIME = '08:30';
 
     const window = weeklyReportWindow(day('2026-10-10'));
-    // Monday 18:00 Algiers.
-    expect(window.deadline.toISOString()).toBe('2026-10-12T17:00:00.000Z');
+    // Monday 18:00 Warsaw.
+    expect(window.deadline.toISOString()).toBe('2026-10-12T16:00:00.000Z');
     // Saturday 08:30 and Monday 08:30 — earliest first, duplicates removed.
     expect(window.reminders.map((r) => r.at.toISOString())).toEqual([
-      '2026-10-10T07:30:00.000Z',
-      '2026-10-12T07:30:00.000Z',
+      '2026-10-10T06:30:00.000Z',
+      '2026-10-12T06:30:00.000Z',
     ]);
     // 08:30 on the deadline day is before the cutoff, so "overdue" waits for the next morning.
-    expect(window.overdueAt!.toISOString()).toBe('2026-10-13T07:30:00.000Z');
+    expect(window.overdueAt!.toISOString()).toBe('2026-10-13T06:30:00.000Z');
   });
 
   it('drops a reminder that would fall after the cutoff, and can disable reminders', () => {
@@ -123,7 +123,7 @@ describe('weekly report calendar', () => {
       weeklyReportWindow(day('2026-10-10')).reminders.map((r) =>
         r.at.toISOString(),
       ),
-    ).toEqual(['2026-10-13T08:00:00.000Z']);
+    ).toEqual(['2026-10-13T07:00:00.000Z']);
     // …but not once an explicit cutoff has already passed that morning.
     process.env.WEEKLY_REPORT_DEADLINE_TIME = '08:00';
     expect(weeklyReportWindow(day('2026-10-10')).reminders).toEqual([]);
@@ -159,22 +159,29 @@ describe('weekly report calendar', () => {
     ).toBe('2026-12-01T08:00:00.000Z');
   });
 
-  it('every week of 2026–2027 in Algiers: Monday 09:00 reminder, cutoff as Tuesday ends, overdue Wednesday 09:00', () => {
-    // Algeria keeps UTC+1 all year, so every week must give the same wall clock.
-    let weekStart = day('2026-01-03'); // a Saturday
+  it('every week of 2026–2027 in Warsaw preserves local reminder and deadline times across DST', () => {
+    const fmt = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Warsaw',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    });
+    let weekStart = day('2026-01-03');
     for (let i = 0; i < 104; i += 1) {
       const window = weeklyReportWindow(weekStart);
-      const monday = new Date(weekStart.getTime() + 2 * 86_400_000);
-      const wednesday = new Date(weekStart.getTime() + 4 * 86_400_000);
-      expect(window.reminders.map((r) => r.at.toISOString())).toEqual([
-        `${monday.toISOString().slice(0, 10)}T08:00:00.000Z`,
-      ]);
-      expect(window.deadline.toISOString()).toBe(
-        new Date(wednesday.getTime() - 3_600_000).toISOString(),
-      );
-      expect(window.overdueAt!.toISOString()).toBe(
-        `${wednesday.toISOString().slice(0, 10)}T08:00:00.000Z`,
-      );
+      const monday = new Date(weekStart.getTime() + 2 * 86_400_000)
+        .toISOString()
+        .slice(0, 10);
+      const wednesday = new Date(weekStart.getTime() + 4 * 86_400_000)
+        .toISOString()
+        .slice(0, 10);
+      expect(fmt.format(window.reminders[0].at)).toBe(`${monday} 09:00:00`);
+      expect(fmt.format(window.deadline)).toBe(`${wednesday} 00:00:00`);
+      expect(fmt.format(window.overdueAt!)).toBe(`${wednesday} 09:00:00`);
       weekStart = new Date(weekStart.getTime() + 7 * 86_400_000);
     }
   });
@@ -197,12 +204,12 @@ describe('weekly report calendar', () => {
   );
 
   it('the reporting week changes at Saturday 00:00 academy time, not UTC', () => {
-    // Friday 23:59 in Algiers is still the week of 2026-10-10…
-    expect(currentWeekStart(new Date('2026-10-16T22:59:00.000Z'))).toEqual(
+    // Friday 23:59 in Warsaw is still the week of 2026-10-10…
+    expect(currentWeekStart(new Date('2026-10-16T21:59:00.000Z'))).toEqual(
       day('2026-10-10'),
     );
-    // …and Saturday 00:00 in Algiers (still Friday in UTC) starts the next one.
-    expect(currentWeekStart(new Date('2026-10-16T23:00:00.000Z'))).toEqual(
+    // …and Saturday 00:00 in Warsaw (still Friday in UTC) starts the next one.
+    expect(currentWeekStart(new Date('2026-10-16T22:00:00.000Z'))).toEqual(
       day('2026-10-17'),
     );
   });

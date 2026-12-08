@@ -1,0 +1,74 @@
+W School V3.0.0 — Phase 7 verification
+
+Reconstructed local source + Phase 1–6 patches. Node 22.16.0, installed dependencies.
+TypeScript noEmit: PASS
+NestJS build: PASS
+All 727 tests in 56 suites passed with REQUIRE_PDF_TEXT_TESTS=1 (Poppler on Linux).
+Prisma schema byte-identical to Phase 1; 14 migration SQL files; dependencies unchanged.
+Swagger regression test covers the affected DTOs; production startup still requires local verification.
+Gmail/Turnstile tests mock network providers. Live external calls, real PostgreSQL integration, Windows Poppler and GitHub Actions not tested.
+Dependency audit: BLOCKED (npm registry DNS EAI_AGAIN). Run locally.
+
+PASS src/common/swagger-schema.spec.ts
+PASS src/registration/review.service.spec.ts
+PASS src/pdf/records-pdf.service.spec.ts
+PASS src/teachers/teachers.account.spec.ts
+PASS src/users/users.service.spec.ts
+PASS src/common/uuid-validation.spec.ts
+PASS src/auth/auth.service.spec.ts
+PASS src/auth/activation-auth.spec.ts
+PASS src/auth/guards/roles.guard.spec.ts
+PASS src/auth/auth.controller.spec.ts
+PASS src/auth/guards/activation.guard.spec.ts
+PASS src/auth/v3-security.http.spec.ts
+PASS src/registration/registration.controller.spec.ts
+PASS src/students/student-self.http.spec.ts
+PASS src/registration/registration.service.spec.ts
+[33m[Nest] 8410  - [39m12/05/2026, 3:30:51 PM [33m   WARN[39m [38;5;3m[RegistrationService] [39m[33mRegistration verification delivery failed.[39m
+PASS src/students/student-self.controller.spec.ts
+PASS src/attendance/attendance.service.spec.ts
+PASS src/users/users.controller.spec.ts
+PASS src/attendance/attendance.checkin-timezone.spec.ts
+PASS src/registration/management.service.spec.ts
+PASS src/teaching-assignments/teaching-assignments.service.spec.ts
+PASS src/guardians/guardians.branch-isolation.spec.ts
+PASS src/courses/courses.service.spec.ts
+PASS src/course-sessions/course-sessions.atomicity.spec.ts
+PASS src/registration/registration.validation.spec.ts
+PASS src/groups/groups.teacher-sync.spec.ts
+PASS src/students/students.service.spec.ts
+PASS src/enrollments/enrollments.service.spec.ts
+PASS src/registration/registration.config.spec.ts
+PASS src/schedules/schedules.validation-parity.spec.ts
+PASS src/notifications/email.templates.spec.ts
+PASS src/teachers/teachers.service.spec.ts
+PASS src/notifications/email.transport.spec.ts
+PASS src/observations/observations.service.spec.ts
+PASS src/groups/groups.service.spec.ts
+PASS src/attendance/attendance.roster-integrity.spec.ts
+PASS src/prisma/prisma.service.spec.ts
+PASS src/schedules/schedules.service.spec.ts
+PASS src/rooms/rooms.service.spec.ts
+PASS src/guardians/guardians.service.spec.ts
+PASS src/course-sessions/course-sessions.service.spec.ts
+PASS src/teachers/teachers.subject-sync.spec.ts
+PASS src/students/student-self.service.spec.ts
+PASS src/branches/branches.services.spec.ts
+PASS src/subjects/subjects.service.spec.ts
+PASS src/common/weekly-report-rules.util.spec.ts
+PASS src/app.controller.spec.ts
+PASS src/teachers/teacher-self.service.spec.ts
+PASS src/prisma/migration-status.service.spec.ts
+PASS src/notifications/gmail.client.spec.ts
+PASS src/notifications/email.errors.spec.ts
+PASS src/common/academy-time.util.spec.ts
+PASS src/common/transaction-retry.util.spec.ts
+PASS src/pdf/bidi-text.spec.ts
+PASS src/notifications/mime.spec.ts
+PASS src/common/business-rules.util.spec.ts
+
+Test Suites: 56 passed, 56 total
+Tests:       727 passed, 727 total
+Snapshots:   0 total
+Time:        21.018 s, estimated 22 s
+Ran all test suites.

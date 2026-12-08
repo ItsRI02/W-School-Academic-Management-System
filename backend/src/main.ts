@@ -3,19 +3,40 @@ import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser = require('cookie-parser');
+import type { Request, Response, NextFunction } from 'express';
 
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Trust the first proxy hop (Railway's reverse proxy) so req.ip reflects
-  // the real client IP instead of the proxy's — otherwise ThrottlerGuard
-  // sees every client as the same IP and rate-limits them together.
-  app.getHttpAdapter().getInstance().set('trust proxy', 1);
+  // Direct local requests must not trust a spoofed X-Forwarded-For header.
+  // When deployed behind a controlled reverse proxy, set the verified hop count.
+  const proxyHops = Number(process.env.TRUST_PROXY_HOPS ?? '0');
+  if (!Number.isInteger(proxyHops) || proxyHops < 0 || proxyHops > 10)
+    throw new Error('Invalid TRUST_PROXY_HOPS');
+  app
+    .getHttpAdapter()
+    .getInstance()
+    .set('trust proxy', proxyHops || false);
 
-  // يسمح للـ frontend (يُقدَّم من أصل مختلف) بإرسال/استقبال الكوكي httpOnly rt.
-  // القيمة الافتراضية تغطي VS Code Live Server؛ عدّلها عبر FRONTEND_ORIGIN إذا لزم.
+  const server = app.getHttpAdapter().getInstance();
+  server.disable('x-powered-by');
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    if (
+      req.headers.authorization ||
+      /^\/(auth|registration|management)(?:\/|$)/.test(req.path)
+    ) {
+      res.setHeader('Cache-Control', 'no-store');
+    }
+    next();
+  });
+
+  // Allow a frontend from another origin to send and receive the httpOnly rt cookie.
+  // The default covers VS Code Live Server; adjust FRONTEND_ORIGIN if needed.
   const frontendOrigins = (
     process.env.FRONTEND_ORIGIN || 'http://127.0.0.1:5500,http://localhost:5500'
   )
@@ -27,30 +48,30 @@ async function bootstrap() {
     credentials: true,
   });
 
-  // بدونه req.cookies تبقى undefined فينكسر refresh/logout
+  // Without this, req.cookies is undefined and refresh/logout fail.
   app.use(cookieParser());
 
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true, // يحذف الحقول غير المعرّفة في الـ DTO
+      whitelist: true, // Remove fields not declared in the DTO.
       forbidNonWhitelisted: true,
       transform: true,
     }),
   );
 
   const config = new DocumentBuilder()
-    .setTitle('Daradjat Academy API')
+    .setTitle('W School API')
     .setDescription(
-      'API documentation for Daradjat Academy — a multi-branch school-management backend. ' +
+      'API documentation for W School — a multi-branch school-management backend. ' +
         'Every endpoint requires a Bearer access token unless explicitly marked "Public" in its ' +
         'description; POST /auth/login is the entry point for obtaining one. Staff roles: ' +
         'SUPER_ADMIN (manages every branch) and ADMIN (scoped to a single assigned branch). Teacher ' +
         'accounts carry TEACHER, or one of the monitoring roles PEDAGOGIES, ROBOTICS_MANAGER, ' +
-        'CODING_MANAGER, LANGUAGES_MANAGER. A route that does not state otherwise is staff-only. ' +
+        'CODING_MANAGER, LANGUAGES_MANAGER. STUDENT accounts may access only their own academic data. ' +
         'The default rate limit is 100 requests/minute per client, tightened further on the ' +
         'login and refresh endpoints.',
     )
-    .setVersion('1.0')
+    .setVersion('3.0.0')
     .addBearerAuth(
       {
         type: 'http',
@@ -134,6 +155,15 @@ async function bootstrap() {
       'Teaching Assignments',
       'Teacher + subject + group assignments, required before creating Schedules or Course Sessions.',
     )
+    .addTag('Registration', 'Public signup, CAPTCHA and email verification.')
+    .addTag(
+      'Registration review',
+      'Branch-scoped approval and account activation.',
+    )
+    .addTag(
+      'Student self-service',
+      'Student self-service: own profile, courses, groups, teachers, schedule, attendance and card.',
+    )
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
@@ -144,7 +174,7 @@ async function bootstrap() {
     },
   });
 
-  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
+  await app.listen(process.env.PORT ?? 3000, process.env.HOST || '0.0.0.0');
 }
 
 bootstrap();

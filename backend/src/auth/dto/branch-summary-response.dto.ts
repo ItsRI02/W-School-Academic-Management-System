@@ -8,6 +8,9 @@ export class BranchSummaryResponseDto {
   })
   id!: string;
 
-  @ApiProperty({ description: 'Branch display name.', example: 'Chlef Branch' })
+  @ApiProperty({
+    description: 'Branch display name.',
+    example: 'Warsaw Branch',
+  })
   name!: string;
 }

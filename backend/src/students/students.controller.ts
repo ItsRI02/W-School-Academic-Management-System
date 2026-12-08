@@ -88,7 +88,7 @@ export class StudentsController {
     let branchId: string;
 
     if (user.role === UserRole.SUPER_ADMIN) {
-      // السوبر أدمن لا فرع له، فيأخذه من الـ body
+      // Super Admin has no assigned branch; use the branch from the request body.
       if (!createStudentDto.branchId) {
         throw new ForbiddenException('Superadmin must specify a branch');
       }
@@ -98,7 +98,7 @@ export class StudentsController {
       if (!user.branchId) {
         throw new ForbiddenException('Admin user is not assigned to a branch');
       }
-      // الأدمن محصور بفرعه: لا يُسمح بتجاوزه من الـ body
+      // Admin is restricted to their branch; the request body cannot override it.
       branchId = user.branchId;
     }
 

@@ -142,9 +142,9 @@ export class TeachingAssignmentsService {
             const subject = await this.loadSubject(dto.subjectId, tx);
             await this.assertTeacherTeachesSubject(teacher.id, subject.id, tx);
 
-            // القيد الفريد على [teacherId, subjectId, groupId] ليس شرطياً (بخلاف
-            // Enrollment) — صف محذوف-منطقياً بنفس الثلاثية يمنع أي INSERT خام، لذلك
-            // نتحقق يدوياً ونُعيد التفعيل بدل محاولة إدراج ستفشل بصمت (نفس نمط
+            // The unique constraint on [teacherId, subjectId, groupId] is unconditional (unlike
+            // Enrollment). A soft-deleted row with the same triple prevents a raw INSERT, so
+            // check manually and reactivate instead of attempting an insert that would fail (same pattern as
             // GuardiansService.link).
             const existing = await tx.teachingAssignment.findFirst({
               where: {

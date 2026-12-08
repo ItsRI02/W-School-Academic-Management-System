@@ -1,13 +1,16 @@
+
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>أكاديمية درجات — تسجيل الدخول</title>
-  <link rel="stylesheet" href="assets/styles/style_login.css">
-  <link rel="icon" href="assets/imges/logo.jpeg" type="image/x-icon">
 
+  <title>W School — Sign In</title>
+
+  <link rel="stylesheet" href="assets/styles/style_login.css">
+  <link rel="stylesheet" href="assets/styles/w-school-theme.css">
+  <link rel="icon" href="assets/imges/school_logo.png" type="image/png">
 </head>
 
 <body>
@@ -15,71 +18,145 @@
 
     <section class="brand-panel">
       <div class="brand-content">
+
         <div class="logo-shell">
-          <img src="assets/imges/logo.jpeg" alt="Daradjat Academy Logo">
+          <img src="assets/imges/school_logo.png" alt="W School Logo">
         </div>
-        <h1 class="brand-title">Daradjat Academy<span>منصة الإدارة الأكاديمية</span></h1>
+
+        <h1 class="brand-title">
+          W School
+          <span>Academic Management System</span>
+        </h1>
+
         <div class="brand-line"></div>
-        <p class="brand-description">منصة موحدة لإدارة الأكاديميات والطلاب والمعلمين والمجموعات.</p>
-        <div class="brand-footer">نبني جيلاً من المبتكرين</div>
+
+        <p class="brand-description">
+          A unified platform for managing students, teachers,
+          academic programs and groups.
+        </p>
+
+        <div class="brand-footer">
+          Empowering the next generation of innovators.
+        </div>
+
       </div>
-      <div class="dot-cluster" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <div class="dot-cluster" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
     </section>
 
     <main class="login-panel">
       <div class="login-container">
         <div class="login-card">
 
-          <div class="heading-marker" aria-hidden="true"><i></i><i></i><i></i></div>
-          <h2 class="welcome">مرحباً بعودتك <span>👋</span></h2>
-          <p class="subtitle">سجّل الدخول إلى مساحة إدارة أكاديمية درجات.</p>
+          <div class="heading-marker" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </div>
 
-          <div class="error-msg" id="errorMsg">يرجى إدخال البريد الإلكتروني وكلمة المرور.</div>
+          <h2 class="welcome">Welcome back <span>👋</span></h2>
+
+          <p class="subtitle">
+            Sign in to your W School management workspace.
+          </p>
+
+          <div class="error-msg" id="errorMsg">
+            Please enter your email or username and password.
+          </div>
 
           <form id="loginForm">
+
             <div class="field">
-              <label class="field-label" for="email">البريد الإلكتروني / اسم المستخدم</label>
+              <label class="field-label" for="email">
+                Email / Username
+              </label>
+
               <div class="field-wrap">
-                <input type="text" id="email" placeholder="أدخل بريدك الإلكتروني أو اسم المستخدم"
+                <input
+                  type="text"
+                  id="email"
+                  placeholder="Enter your email or username"
                   autocomplete="username">
-                <span class="field-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
+
+                <span class="field-icon">
+                  <svg width="19" height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2">
+
                     <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z" />
                     <path d="M13.5 8.5L15.5 6.5M15.5 6.5L19 3M15.5 6.5L19 10" />
-                  </svg></span>
+
+                  </svg>
+                </span>
               </div>
             </div>
 
             <div class="field">
-              <label class="field-label" for="password">كلمة المرور</label>
+              <label class="field-label" for="password">
+                Password
+              </label>
+
               <div class="field-wrap password">
-                <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
-                <span class="eye-icon" id="togglePassword" tabindex="0" role="button"
-                  aria-label="إظهار كلمة المرور"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
+
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="••••••••"
+                  autocomplete="current-password">
+
+                <span class="eye-icon"
+                  id="togglePassword"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Show password">
+
+                  <svg width="19" height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2">
+
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z" />
                     <circle cx="12" cy="12" r="3" />
-                  </svg></span>
-                <span class="field-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
+
+                  </svg>
+                </span>
+
+                <span class="field-icon">
+                  <svg width="19" height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2">
+
                     <rect x="5" y="10" width="14" height="10" rx="2" />
                     <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                  </svg></span>
+
+                  </svg>
+                </span>
+
               </div>
             </div>
 
+            <button type="submit" class="btn-login">
+              Sign In
+            </button>
 
-            <button type="submit" class="btn-login">تسجيل الدخول</button>
           </form>
-
-
+          <p style="text-align:center;margin-top:20px;font-size:14px;">New to W School? <a href="signup.html" style="color:#4F46E5;font-weight:700;">Create an account</a></p>
         </div>
-        <p class="footer-note">© 2026 Daradjat Academy. جميع الحقوق محفوظة.</p>
+
+        <p class="footer-note">
+          © 2026 W School. All rights reserved.
+        </p>
+
       </div>
     </main>
   </div>
 
-  <div class="help-fab" title="Aide">?</div>
+  <div class="help-fab" title="Help">?</div>
 
   <script src="assets/scripts/script_login.js"></script>
 </body>

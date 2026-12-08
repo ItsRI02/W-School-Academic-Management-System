@@ -14,6 +14,7 @@ import {
   resolveBranchId,
 } from '../common/branch-scope.util';
 import { rethrowAsConflict } from '../common/prisma-error.util';
+import { academyNow } from '../common/academy-time.util';
 import { teacherScoreRange } from '../common/business-rules.util';
 import { UsersService } from '../users/users.service';
 import { CreateTeacherDto } from './dto/create-teacher.dto';
@@ -78,9 +79,7 @@ export class TeachersService {
       const foundIds = new Set(subjects.map((s) => s.id));
       const missing = uniqueIds.filter((id) => !foundIds.has(id));
       if (missing.length > 0) {
-        throw new NotFoundException(
-          `Subject not found: ${missing.join(', ')}`,
-        );
+        throw new NotFoundException(`Subject not found: ${missing.join(', ')}`);
       }
       const inactive = subjects.filter((s) => !s.isActive);
       if (inactive.length > 0) {
@@ -175,6 +174,12 @@ export class TeachersService {
 
   async update(id: string, dto: UpdateTeacherDto, user: AuthUser) {
     await this.findById(id, user);
+    if (
+      dto.dateOfBirth &&
+      dto.dateOfBirth > academyNow().date.toISOString().slice(0, 10)
+    ) {
+      throw new BadRequestException('Date of birth cannot be in the future.');
+    }
 
     return this.prisma.$transaction(async (tx) => {
       const teacher = await tx.teacher.update({
@@ -185,6 +190,14 @@ export class TeachersService {
           phone: dto.phone,
           email: dto.email,
           isActive: dto.isActive,
+          dateOfBirth:
+            dto.dateOfBirth === undefined
+              ? undefined
+              : dto.dateOfBirth === null
+                ? null
+                : new Date(dto.dateOfBirth + 'T00:00:00.000Z'),
+          address: dto.address,
+          teachingExperience: dto.teachingExperience,
         },
       });
 

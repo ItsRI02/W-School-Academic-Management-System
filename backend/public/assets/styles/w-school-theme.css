@@ -1,0 +1,313 @@
+
+:root {
+    /* W School brand identity */
+    --ws-primary: #0F172A;
+    --ws-accent: #4F46E5;
+    --ws-background: #F8FAFC;
+    --ws-white: #FFFFFF;
+
+    --ws-accent-hover: #4338CA;
+    --ws-accent-light: #EEF2FF;
+    --ws-border: #E2E8F0;
+    --ws-muted: #64748B;
+
+    /* Existing application color variables */
+    --teal-900: #0F172A;
+    --teal-800: #4338CA;
+    --teal-700: #4F46E5;
+    --teal-500: #4F46E5;
+    --teal-300: #A5B4FC;
+    --teal-200: #C7D2FE;
+    --teal-100: #EEF2FF;
+
+    --teal: #4F46E5;
+    --teal-dark: #4338CA;
+    --teal-deep: #0F172A;
+
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+
+    --ink: #0F172A;
+    --ink-soft: #64748B;
+    --ink-faint: #94A3B8;
+    --line: #E2E8F0;
+
+    --bg-surface: #F8FAFC;
+    --bg-paper: #FFFFFF;
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --text: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --soft: #EEF2FF;
+
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15,23,42, 0.06);
+}
+
+html,
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: var(--bg-surface);
+    color: var(--text-main);
+}
+
+.sidebar,
+.brand-panel {
+    background: #0F172A;
+    color: #FFFFFF;
+}
+
+.brand-panel {
+    background: linear-gradient(
+        145deg,
+        #0F172A,
+        #1E1B4B,
+        #312E81
+    );
+}
+
+.logo-shell {
+    width: min(320px, 100%);
+    height: auto;
+    padding: 16px;
+    border-radius: 16px;
+    background: #FFFFFF;
+}
+
+.logo-shell img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+.logo,
+.brand-logo {
+    object-fit: contain;
+    background: #FFFFFF;
+    border-radius: 8px;
+}
+
+.btn-login,
+.btn-primary,
+.primary-btn,
+.btn-add {
+    background: #4F46E5;
+    color: #FFFFFF;
+}
+
+.btn-login:hover,
+.btn-primary:hover,
+.primary-btn:hover,
+.btn-add:hover {
+    background: #4338CA;
+}
+
+.navitem.active,
+.nav-item.active {
+    background: #4F46E5;
+    color: #FFFFFF;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #4F46E5;
+    box-shadow: 0 0 0 3px rgba(79,70,229, 0.12);
+}
+
+html[dir="ltr"] .table-wrap th,
+html[dir="ltr"] .table-wrap td {
+    text-align: left;
+}
+
+body.dark-mode {
+    --bg-surface: #0F172A;
+    --bg-paper: #1E293B;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --border-color: #334155;
+
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --border: #334155;
+    --teal-100: #312E81;
+    --shadow: 0 4px 20px rgba(0,0,0, 0.2);
+}
+
+::selection {
+    background: #4F46E5;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   W SCHOOL - LEFT SIDEBAR / ENGLISH LAYOUT
+   ========================================= */
+
+html[dir="ltr"] .sidebar {
+    left: 0;
+    right: auto;
+    box-shadow: 5px 0 20px rgba(15,23,42, 0.12);
+}
+
+/* Admin and Super Admin */
+
+html[dir="ltr"] .app .main-content {
+    margin-left: 260px;
+    margin-right: 0;
+    transition: margin-left 0.4s ease;
+}
+
+html[dir="ltr"] .app .sidebar.collapsed ~ .main-content {
+    margin-left: 85px;
+    margin-right: 0;
+}
+
+html[dir="ltr"] .toggle-btn-wrapper {
+    left: 228px;
+    right: auto;
+    transition: left 0.4s ease;
+}
+
+html[dir="ltr"] .sidebar.collapsed ~ .toggle-btn-wrapper {
+    left: 53px;
+    right: auto;
+}
+
+html[dir="ltr"] .toggle-btn i {
+    rotate: 180deg;
+}
+
+html[dir="ltr"] .navitem:hover {
+    transform: translateX(3px);
+}
+
+/* Teacher dashboard */
+
+html[dir="ltr"] .app-shell .main-content {
+    margin-left: var(--sidebar);
+    margin-right: 0;
+}
+
+html[dir="ltr"] .nav-item,
+html[dir="ltr"] .logout-btn {
+    text-align: left;
+}
+
+html[dir="ltr"] .search-box i {
+    left: 12px;
+    right: auto;
+}
+
+html[dir="ltr"] .search-box input {
+    padding-left: 36px;
+    padding-right: 12px;
+}
+
+html[dir="ltr"] .schedule-item {
+    border-left: 3px solid var(--teal-500);
+    border-right: 0;
+}
+
+/* Mobile - Admin and Super Admin */
+
+@media (max-width: 768px) {
+
+    html[dir="ltr"] .app .sidebar,
+    html[dir="ltr"] .app .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+
+    html[dir="ltr"] .app .sidebar.open,
+    html[dir="ltr"] .app .sidebar.collapsed.open {
+        transform: translateX(0);
+    }
+
+    html[dir="ltr"] .app .main-content,
+    html[dir="ltr"] .app .sidebar.collapsed ~ .main-content {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    html[dir="ltr"] .toggle-btn-wrapper {
+        left: 20px !important;
+        right: auto !important;
+    }
+
+    html[dir="ltr"] .sidebar.open ~ .toggle-btn-wrapper {
+        left: 228px !important;
+        right: auto !important;
+    }
+}
+
+/* Mobile - Teacher */
+
+@media (max-width: 800px) {
+
+    html[dir="ltr"] .app-shell .sidebar {
+        transform: translateX(-105%);
+    }
+
+    html[dir="ltr"] .app-shell .sidebar.open {
+        transform: translateX(0);
+    }
+
+    html[dir="ltr"] .app-shell .main-content {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+
+/* W School: final English layout and branding. */
+html[dir="ltr"] .app .sidebar { left:0; right:auto; }
+html[dir="ltr"] .app-shell .sidebar { inset:0 auto 0 0; }
+html[dir="ltr"] .app .main-content { margin-left:260px; margin-right:0; }
+html[dir="ltr"] .app .sidebar.collapsed ~ .main-content { margin-left:85px; margin-right:0; }
+html[dir="ltr"] .app-shell .main-content { margin-left:var(--sidebar); margin-right:0; }
+html[dir="ltr"] .app .toggle-btn-wrapper { left:228px; right:auto; }
+html[dir="ltr"] .app .sidebar.collapsed ~ .toggle-btn-wrapper { left:53px; right:auto; }
+html[dir="ltr"] .app .table-card th, html[dir="ltr"] .app .table-card td { text-align:left; }
+html[dir="ltr"] .app-shell .nav-item, html[dir="ltr"] .app-shell .logout-btn { text-align:left; }
+.sidebar .brand-name, .topbar .page-title h2 { font-family:Inter,"Segoe UI",Arial,sans-serif; }
+.sidebar .brand-sub { color:#A5B4FC; }
+.sidebar .academy-chip { background:rgba(79,70,229,.13); border-color:rgba(165,180,252,.25); }
+.sidebar .chip-crown { color:#A5B4FC; }
+.sidebar .navitem.active, .sidebar .nav-item.active { background:#4F46E5; border-color:#4F46E5; color:#fff; }
+.avatar-lg { background:#4F46E5; }
+.login-panel { background:#F8FAFC; }
+.brand-line { background:linear-gradient(90deg,#4F46E5,#A5B4FC); }
+.heading-marker i:nth-child(1), .dot-cluster i:nth-child(1) { background:#4F46E5; }
+.heading-marker i:nth-child(2), .dot-cluster i:nth-child(2) { background:#818CF8; }
+.heading-marker i:nth-child(3), .dot-cluster i:nth-child(3) { background:#A5B4FC; }
+.dot-cluster i:nth-child(4) { background:#C7D2FE; }
+/* Original dashboard search boxes are flex layouts, unlike the teacher search field. */
+html[dir="ltr"] .app .search-box input { padding-left:12px; padding-right:12px; }
+html[dir="ltr"] .app-shell .search-box i { left:12px; right:auto; }
+html[dir="ltr"] .app-shell .search-box input { padding-left:36px; padding-right:12px; }
+@media (max-width:768px) {
+ html[dir="ltr"] .app .sidebar, html[dir="ltr"] .app .sidebar.collapsed { transform:translateX(-100%); }
+ html[dir="ltr"] .app .sidebar.open, html[dir="ltr"] .app .sidebar.collapsed.open { transform:translateX(0); }
+ html[dir="ltr"] .app .main-content, html[dir="ltr"] .app .sidebar.collapsed ~ .main-content { margin-left:0!important; margin-right:0!important; }
+ html[dir="ltr"] .app .toggle-btn-wrapper { left:20px!important; right:auto!important; }
+ html[dir="ltr"] .app .sidebar.open ~ .toggle-btn-wrapper { left:228px!important; right:auto!important; }
+}
+@media (max-width:800px) {
+ html[dir="ltr"] .app-shell .sidebar { transform:translateX(-105%); width:280px; }
+ html[dir="ltr"] .app-shell .sidebar.open { transform:none; }
+ html[dir="ltr"] .app-shell .main-content { margin-left:0; margin-right:0; }
+}
+
+/* Branch management actions */
+#branchesManagementGrid button.btn-edit, #branchesManagementGrid button.btn-delete { flex:1; padding:9px 14px; border:0; border-radius:10px; font-weight:600; cursor:pointer; }
+#branchesManagementGrid button.btn-delete { background:#FEF2F2!important; color:#DC2626!important; }

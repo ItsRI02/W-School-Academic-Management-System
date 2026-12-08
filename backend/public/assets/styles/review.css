@@ -1,0 +1,262 @@
+:root {
+  color-scheme: light;
+  --navy: #0f172a;
+  --indigo: #4f46e5;
+  --bg: #f8fafc;
+  --line: #e2e8f0;
+  --muted: #64748b;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--navy);
+  font:
+    15px/1.5 Inter,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+}
+header {
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px clamp(16px, 5vw, 60px);
+}
+header img {
+  width: 80px;
+  height: 46px;
+  object-fit: contain;
+  background: white;
+  border-radius: 8px;
+}
+header strong,
+header small {
+  display: block;
+}
+header small {
+  color: #c7d2fe;
+}
+header a {
+  margin-left: auto;
+  color: white;
+}
+main {
+  max-width: 1180px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+h1 {
+  font-size: clamp(24px, 4vw, 32px);
+  margin: 0;
+}
+h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.muted {
+  color: var(--muted);
+}
+.panel,
+dialog {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 8px 26px #0f172a0b;
+}
+.tabs,
+.actions,
+.pager,
+.dialog-header,
+#filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tabs {
+  margin: 22px 0 12px;
+}
+.tabs button[aria-pressed='false'],
+.secondary {
+  background: #eef2ff;
+  color: #3730a3;
+}
+button {
+  background: var(--indigo);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button.danger {
+  background: #b91c1c;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 600;
+}
+label[hidden] {
+  display: none;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: white;
+  color: var(--navy);
+  max-width: 100%;
+}
+textarea {
+  width: 100%;
+  min-height: 80px;
+}
+#filters {
+  align-items: flex-end;
+}
+.record {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.record > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.record strong {
+  display: block;
+}
+.record small {
+  color: var(--muted);
+}
+.status {
+  font-size: 12px;
+  color: #4338ca;
+  background: #eef2ff;
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  display: inline-block;
+}
+.pager {
+  justify-content: center;
+  margin-top: 18px;
+}
+.dialog-header {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+dialog {
+  width: min(720px, 94vw);
+  max-height: 88vh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #0f172a88;
+}
+dl {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) 2fr;
+  gap: 8px 16px;
+  overflow-wrap: anywhere;
+}
+dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+#message,
+#detailMessage {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#detailActions {
+  margin-top: 16px;
+}
+form.stack {
+  display: grid;
+  gap: 14px;
+}
+.narrow {
+  max-width: 500px;
+  margin: 60px auto;
+}
+.notice {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 14px;
+  border-radius: 10px;
+}
+.field-note {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .record {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .panel,
+  dialog {
+    padding: 16px;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+  header a {
+    margin-left: 0;
+  }
+  dl {
+    grid-template-columns: 1fr;
+  }
+  dd {
+    margin-bottom: 8px;
+  }
+}
+
+/* Embedded registration panel in the existing admin dashboards. */
+.embedded-review header[hidden],
+.embedded-review .tabs[hidden] {
+  display: none;
+}
+.embedded-review main {
+  max-width: none;
+  margin: 0;
+  padding: 8px 2px 20px;
+}
+.embedded-review h1 {
+  font-size: 23px;
+}
+.embedded-review .panel {
+  box-shadow: none;
+}

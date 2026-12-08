@@ -9,7 +9,7 @@
  * | GOOGLE_CLIENT_SECRET  | —                | its secret (gmail)                                             |
  * | GMAIL_REFRESH_TOKEN   | —                | the academy account's authorization, from `npm run gmail:authorize` |
  * | GMAIL_SENDER_EMAIL    | —                | the academy Gmail address that token belongs to                |
- * | EMAIL_FROM_NAME       | Daradjat Academy | display name shown next to that address                        |
+ * | EMAIL_FROM_NAME       | W School | display name shown next to that address                        |
  * | EMAIL_MAX_ATTEMPTS    | 5                | delivery attempts before a message is marked FAILED            |
  * | APP_PUBLIC_URL        | —                | base URL of the platform, used for the link in each email      |
  * | EMAIL_REDIRECT_ALL_TO | —                | send EVERY email to this one address instead (safe testing)    |
@@ -145,7 +145,7 @@ export function emailConfig(): EmailConfig {
   return {
     provider,
     sender,
-    fromName: env('EMAIL_FROM_NAME') ?? 'Daradjat Academy',
+    fromName: env('EMAIL_FROM_NAME') ?? 'W School',
     maxAttempts: attemptsRaw ? Number(attemptsRaw) : 5,
     appUrl,
     redirectAllTo,

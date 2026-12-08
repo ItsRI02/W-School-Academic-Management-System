@@ -6,6 +6,7 @@ import { ConfigService } from '@nestjs/config';
 import { UsersService } from '../../users/users.service';
 import { UserRole } from '../../../generated/prisma/client';
 import { AuthUser } from '../types/auth-user.type';
+import { isTeacherRole } from '../roles.constants';
 
 interface JwtPayload {
   sub: string;
@@ -37,10 +38,43 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       throw new UnauthorizedException();
     }
 
-    if (user.tokenVersion !== payload.tv) {
+    if (
+      user.role !== UserRole.SUPER_ADMIN &&
+      (!user.branchId || !user.branch?.isActive || user.branch.isDeleted)
+    ) {
       throw new UnauthorizedException();
     }
+
+    if (user.tokenVersion !== payload.tv || user.role !== payload.role) {
+      throw new UnauthorizedException();
+    }
+    if (
+      user.accountActivation?.mustChangePassword &&
+      user.accountActivation.expiresAt <= new Date()
+    )
+      throw new UnauthorizedException();
+    if (
+      user.role === UserRole.STUDENT &&
+      (!user.student ||
+        user.student.isDeleted ||
+        user.student.branchId !== user.branchId ||
+        !user.branch?.isActive ||
+        user.branch.isDeleted)
+    )
+      throw new UnauthorizedException();
+    if (
+      isTeacherRole(user.role) &&
+      (!user.teacher?.isActive ||
+        user.teacher.isDeleted ||
+        user.teacher.branchId !== user.branchId ||
+        !user.branch?.isActive ||
+        user.branch.isDeleted)
+    )
+      throw new UnauthorizedException();
     return {
+      ...(user.accountActivation?.mustChangePassword
+        ? { mustChangePassword: true }
+        : {}),
       userId: user.id,
       email: user.email,
       role: user.role,

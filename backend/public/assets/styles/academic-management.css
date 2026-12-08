@@ -1,0 +1,11 @@
+/* Shared V3 profile controls, scoped to the details dialog. */
+.ws-management{display:grid;gap:14px;margin-top:18px;text-align:left;color:var(--text-main,#0f172a)}
+.ws-manage-block{border:1px solid var(--border-color,#e2e8f0);background:var(--bg-paper,#fff);border-radius:12px;padding:14px;min-width:0;display:grid;gap:9px}
+.ws-manage-block h3{margin:0 0 3px;color:var(--primary,#4f46e5);font-size:15px}
+.ws-manage-block p{margin:0;font-size:12px;line-height:1.55;color:var(--text-muted,#64748b)}
+.ws-manage-detail{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;font-size:12px;border-bottom:1px solid var(--border-color,#e2e8f0);padding:5px 0}
+.ws-manage-detail span{color:var(--text-muted,#64748b);flex:0 0 40%}.ws-manage-detail strong{font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap;text-align:right;min-width:0}
+.ws-manage-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ws-manage-actions input{flex:1;min-width:120px}
+.ws-manage-block input,.ws-manage-block select{width:100%;min-width:0;padding:9px;border:1px solid var(--border-color,#e2e8f0);border-radius:8px;background:var(--bg-surface,#f8fafc);color:var(--text-main,#0f172a);font:inherit;font-size:12px}
+.ws-manage-btn{border:0;background:#4f46e5;color:white;font:inherit;font-size:12px;font-weight:600;padding:9px 13px;border-radius:8px;cursor:pointer;justify-self:start}.ws-manage-btn:hover{background:#4338ca}.ws-manage-btn:disabled{opacity:.5;cursor:not-allowed}.ws-manage-status{overflow-wrap:anywhere}
+@media(max-width:520px){.ws-manage-detail{display:grid;gap:4px}.ws-manage-detail strong{text-align:left}}
